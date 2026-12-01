@@ -1,3 +1,20 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/*@tailwind base;*/
+/*@tailwind components;*/
+/*@tailwind utilities;*/
+
+@import 'tailwindcss';
+
+@import "components/button.css" layer(components);
+
+@source '../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../**/*.blade.php';
+
+
+@theme {
+    --color-background: oklch(1 0 0);
+    --color-foreground: oklch(0.9734 0.0045 214.33);
+    --color-primary: oklch(0.2623 0.0559 236.73);
+    --color-secondary: oklch(0.7707 0.1326 208.56);
+    --color-input: oklch(0.8074 0.0209 229.11);
+    --color-interactable: oklch(0.4585 0.0434 234.48);
+}
