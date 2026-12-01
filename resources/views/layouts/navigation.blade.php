@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
+<nav x-data="{ open: false }" class="bg-gray-800 border-b border-gray-100">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -13,25 +13,24 @@
 
                 <!-- Navigation Links -->
                 <div class="flex w-full items-center justify-between gap-4 ">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                    <x-laravel.nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
-                    </x-nav-link>
+                    </x-laravel.nav-link>
 
-                    <x-nav-link :href="route('about')" :active="request()->routeIs('about')">
+                    <x-laravel.nav-link :href="route('about')" :active="request()->routeIs('about')">
                         {{ __('About') }}
-                    </x-nav-link>
+                    </x-laravel.nav-link>
 
-                    <x-nav-link :href="route('impact')" :active="request()->routeIs('impact')">
+                    <x-laravel.nav-link :href="route('impact')" :active="request()->routeIs('impact')">
                         {{ __('Impact') }}
-                    </x-nav-link>
+                    </x-laravel.nav-link>
 
-                    <x-nav-link :href="route('projects')" :active="request()->routeIs('project')">
+                    <x-laravel.nav-link :href="route('projects')" :active="request()->routeIs('project')">
                         {{ __('Projects') }}
-                    </x-nav-link>
+                    </x-laravel.nav-link>
 
-                    <x-nav-link :href="route('donation')" :active="request()->routeIs('donation')">
+                    <x-laravel.nav-link :href="route('donation')" :active="request()->routeIs('donation')">
                         {{ __('Donation') }}
-                    </x-nav-link>
                     </x-laravel.nav-link>
                 </div>
             </div>
@@ -59,9 +58,9 @@
                             {{ __('Profile') }}
                         </x-laravel.dropdown-link>
 
-                        <x-dropdown-link :href="route('receipts')">
+                        <x-laravel.dropdown-link :href="route('receipts')">
                             {{ __('Receipts') }}
-                        </x-dropdown-link>
+                        </x-laravel.dropdown-link>
 
                         <!-- Authentication -->
                         <form method="POST" action="{{ route('logout') }}">
