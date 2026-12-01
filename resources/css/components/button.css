@@ -3,16 +3,30 @@ button {
     cursor: pointer;
 }
 
-.btn {
-    background-color: var(--color-background);
-    border-radius: var(--radius-lg);
-    color: var(--color-interactable);
-    font-size: var(--text-sm);
-    font-weight: var(--font-weight-medium);
+.btn-medium {
+    background-color: var(--color-secondary);
     border-color: var(--color-foreground);
+    border-radius: var(--radius-lg);
+    border-width: 2px;
+    color: var(--color-primary);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+
+    /*height: calc(var(--spacing) * 8);*/
+    padding: calc(var(--spacing) * 2.5);
+
+    transition: background-color, border-width;
+    transition-timing-function: var(--default-transition-timing-function);
+    transition-duration: var(--default-transition-duration);
+
 }
 
-.btn:hover {
+.btn-medium:hover {
+    transition: background-color, border-width;
+    transition-timing-function: var(--default-transition-timing-function);
+    transition-duration: var(--default-transition-duration);
     background-color: var(--color-foreground);
     color: var(--color-primary);
+    border-color: var(--color-primary);
+    border-width: 2px;
 }

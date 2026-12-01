@@ -5,6 +5,7 @@
     <meta name="viewport"
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <title>Home</title>
 </head>
 <body>
@@ -12,12 +13,12 @@
 {{--    introduction   --}}
 
 <header>
-    <h1>Join our cause</h1>
+    <h1 class="hbig hprimary">Join our cause</h1>
     <p>We rid our waters of plastic to create a cleaner world.</p>
 
     <div>
-        <button type="submit" class="btn">Donate</button>
-        <button type="submit" class="btn">Past Projects</button>
+        <button type="submit" class="btn-medium">Donate</button>
+        <button type="submit" class="btn-medium">Past Projects</button>
     </div>
 </header>
 <main>
@@ -27,7 +28,7 @@
     <section>
 
         <div>
-            <h2>65M</h2>
+            <h2 class="text-red-600">65M</h2>
             <p>KG trash removed</p>
         </div>
 
@@ -63,7 +64,7 @@
 
     <section>
         <h4>The latest news</h4>
-        <button type="submit" class="btn">Read</button>
+        <button type="submit" class="btn-medium">Read</button>
     </section>
 
 
