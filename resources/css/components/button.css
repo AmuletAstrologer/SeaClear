@@ -1,0 +1,18 @@
+
+button {
+    cursor: pointer;
+}
+
+.btn {
+    background-color: var(--color-background);
+    border-radius: var(--radius-lg);
+    color: var(--color-interactable);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    border-color: var(--color-foreground);
+}
+
+.btn:hover {
+    background-color: var(--color-foreground);
+    color: var(--color-primary);
+}
