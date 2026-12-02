@@ -3,3 +3,5 @@
 .vscode
 .vite
 .node_module
+/public/hot
+/public/build/
