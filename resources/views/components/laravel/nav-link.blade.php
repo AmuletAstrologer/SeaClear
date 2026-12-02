@@ -1,4 +1,4 @@
-@props(['active' => false])
+@props(['active'])
 
 <a
         {{ $attributes }}
