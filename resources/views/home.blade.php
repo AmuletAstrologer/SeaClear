@@ -1,74 +1,211 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <title>Home</title>
-</head>
-<body>
-@include('components.navigation')
+<x-layout title="Home">
 
-{{--    introduction   --}}
+    {{-- Introduction --}}
 
-<header>
-    <h1 class="hbig hprimary">Join our cause</h1>
-    <p>We rid our waters of plastic to create a cleaner world.</p>
+    <header class="relative overflow-hidden bg-[#012B3C] text-white">
 
-    <div>
-        <button type="submit" class="btn-medium">Donate</button>
-        <button type="submit" class="btn-medium">Past Projects</button>
-    </div>
-</header>
-<main>
+        {{-- Background image --}}
+        <img
+                src="{{ asset('images/EuropaBackground.png') }}"
+                alt="Map van Europa achtergrond"
+                class="absolute inset-0 h-full w-full object-cover object-right"
+        >
 
-    {{--    statistics   --}}
+        {{-- Dark overlay --}}
+        <div class="absolute inset-0 bg-gradient-to-r from-[#012B3C] via-[#012B3C]/90 to-[#012B3C]/30"></div>
 
-    <section>
+        <div class="relative mx-auto max-w-7xl px-6 py-24 md:px-12 md:py-32 lg:py-40">
 
-        <x-box>
-            <h2 class="text-red-600">65M</h2>
-            <p>KG trash removed</p>
-        </x-box>
+            <div class="max-w-xl">
 
-        <div>
-            <h2>1M</h2>
-            <p>donations worldwide</p>
+                <h1 class="mb-5 text-4xl font-bold md:text-5xl lg:text-6xl">
+                    Join our cause
+                </h1>
+
+                <p class="mb-4 text-lg leading-relaxed md:text-xl">
+                    SeaClear is an international non-profit organisation
+                    dedicated to removing plastic from oceans and rivers worldwide.
+                </p>
+
+                <p class="mb-8 text-lg leading-relaxed">
+                    Together, we can create cleaner waters and a healthier
+                    future for our planet.
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+
+                    <a
+                            href="{{ url('/donation') }}"
+                            class="inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] bg-[#01CBE1] px-6 py-3 font-bold text-[#012B3C] transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    >
+                        Donate
+                    </a>
+
+                    <a
+                            href="{{ url('/projects') }}"
+                            class="inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] px-6 py-3 font-bold text-white transition hover:bg-[#01CBE1] hover:text-[#012B3C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    >
+                        Past Projects
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div>
-            <h2>2.5 - 3%</h2>
-            <p>of waters cleaned</p>
+    </header>
+
+
+    {{-- Statistics --}}
+
+    <section class="border-t-4 border-[#01CBE1] bg-white text-[#012B3C]">
+
+        <div class="mx-auto max-w-7xl px-6 py-12 md:px-12">
+
+            <h2 class="sr-only">Our impact in numbers</h2>
+
+            <div class="grid grid-cols-1 gap-10 text-center md:grid-cols-3">
+
+                {{-- Statistic 1 --}}
+                <div class="flex flex-col items-center">
+
+                    <p class="text-5xl font-bold lg:text-6xl">
+                        65M
+                    </p>
+
+                    <p class="mt-2 text-lg">
+                        KG trash removed
+                    </p>
+
+                    <div class="mt-4 h-0.5 w-32 bg-[#012B3C]"></div>
+
+                </div>
+
+
+                {{-- Statistic 2 --}}
+                <div class="flex flex-col items-center">
+
+                    <p class="text-5xl font-bold lg:text-6xl">
+                        1M
+                    </p>
+
+                    <p class="mt-2 text-lg">
+                        Donations worldwide
+                    </p>
+
+                    <div class="mt-4 h-0.5 w-32 bg-[#012B3C]"></div>
+
+                </div>
+
+
+                {{-- Statistic 3 --}}
+                <div class="flex flex-col items-center">
+
+                    <p class="text-5xl font-bold lg:text-6xl">
+                        2.5 - 3%
+                    </p>
+
+                    <p class="mt-2 text-lg">
+                        Of waters cleaned
+                    </p>
+
+                    <div class="mt-4 h-0.5 w-32 bg-[#012B3C]"></div>
+
+                </div>
+
+            </div>
+
         </div>
 
     </section>
 
-    {{--    information   --}}
 
-    <section>
-        <div>
-            <h3>A worldwide problem</h3>
-            <p>Trillions of pieces of plastic pollute our oceans today, and the problem is worsening. This plastic has a
-                devastating impact on marine wildlife and ecosystems. </p>
+    {{-- Information --}}
 
-            <p>Plastics can persist for many decades, continuously degrading into microplastics. These can be ingested
-                by
-                wildlife and later enter the human food chain. </p>
+    <section class="bg-[#012B3C] text-white">
+
+        <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 py-16 md:px-12 lg:grid-cols-2 lg:py-24">
+
+            {{-- Information text --}}
+            <div>
+
+                <div class="mb-5 h-1 w-24 bg-[#01CBE1]"></div>
+
+                <h2 class="mb-6 text-3xl font-bold text-[#01CBE1] md:text-4xl">
+                    A worldwide problem
+                </h2>
+
+                <p class="mb-5 text-lg leading-relaxed">
+                    Plastic pollution threatens oceans and rivers across
+                    the world, harming marine wildlife and ecosystems.
+                </p>
+
+                <p class="mb-8 text-lg leading-relaxed">
+                    Plastics can persist for decades, breaking down into
+                    microplastics that can enter the human food chain.
+                </p>
+
+                <h3 class="mb-4 text-2xl font-bold text-[#01CBE1]">
+                    How we make a difference
+                </h3>
+
+                <p class="mb-5 text-lg leading-relaxed">
+                    SeaClear combines technology, research and cleanup
+                    projects to remove plastic from polluted waters.
+                </p>
+
+                <p class="text-lg leading-relaxed">
+                    With the support of our donors, we can contribute
+                    to cleaner oceans and rivers worldwide.
+                </p>
+
+            </div>
+
+
+            {{-- Information image --}}
+            <div>
+
+                <img
+                        src="{{ asset('images/PlasticZooi.png') }}"
+                        alt="A collection of plastic waste removed from polluted waters"
+                        loading="lazy"
+                        class="aspect-square w-full rounded-xl border-2 border-[#01CBE1] object-cover"
+                >
+
+            </div>
+
         </div>
 
-        <img src="" alt="">
-    </section>
-
-    {{--    interactable   --}}
-
-    <section>
-        <h4>The latest news</h4>
-        <button type="submit" class="btn-medium">Read</button>
     </section>
 
 
-</main>
-</body>
-</html>
+    {{-- Latest news --}}
+
+    <section class="bg-[#F3F7F8] text-[#012B3C]">
+
+        <div class="mx-auto max-w-7xl px-6 py-16 text-center md:px-12">
+
+            <h2 class="text-3xl font-bold md:text-4xl">
+                The latest news
+            </h2>
+
+            <div class="mx-auto mt-4 h-0.5 w-32 bg-[#012B3C]"></div>
+
+            <p class="mx-auto mb-8 mt-6 max-w-2xl text-lg leading-relaxed">
+                Discover our latest cleanup projects, progress and
+                developments in the fight against plastic pollution.
+            </p>
+
+            <a
+                    href="{{ url('/projects') }}"
+                    class="inline-flex items-center justify-center rounded-lg bg-[#01CBE1] px-8 py-3 font-bold text-[#012B3C] transition hover:bg-[#012B3C] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#012B3C]"
+            >
+                Read more
+            </a>
+
+        </div>
+
+    </section>
+
+</x-layout>
