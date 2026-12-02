@@ -27,10 +27,10 @@
 
     <section>
 
-        <div>
+        <x-box>
             <h2 class="text-red-600">65M</h2>
             <p>KG trash removed</p>
-        </div>
+        </x-box>
 
         <div>
             <h2>1M</h2>

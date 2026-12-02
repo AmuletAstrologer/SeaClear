@@ -6,6 +6,7 @@
 
 @import "components/button.css" layer(components);
 @import "components/headings.css" layer(components);
+@import "components/box.css" layer(components);
 
 @source '../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../**/*.blade.php';
