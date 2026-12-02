@@ -1,0 +1,244 @@
+
+.card-sm {
+    margin: calc(var(--spacing) * 2);
+    max-width: 25rem;
+    padding: calc(var(--spacing) * 4);
+    color: var(--color-background);
+    justify-items: center;
+    border-radius: var(--radius-md);
+    transition: color, border-color, border-width;
+    transition-timing-function: var(--default-transition-timing-function);
+    transition-duration: var(--default-transition-duration);
+    display: flex;
+}
+
+.card-sm:has(img) {
+
+
+    flex-flow: row nowrap;
+    align-items: center;
+
+
+    & img {
+        flex: 0 0 5rem;
+        width: 5rem;
+        height: 5rem;
+        object-fit: fill;
+        justify-self: flex-start;
+        align-self: center;
+    }
+
+    & div {
+        padding: calc(var(--spacing) * 2);
+    }
+}
+
+.card-sm-hover {
+    margin: calc(var(--spacing) * 2);
+    max-width: 25rem;
+    padding: calc(var(--spacing) * 4);
+    color: var(--color-background);
+    justify-content: center;
+    border-radius: var(--radius-md);
+    transition: color, border-color, border-width;
+    transition-timing-function: var(--default-transition-timing-function);
+    transition-duration: var(--default-transition-duration);
+
+    &:hover {
+        border-width: 3px;
+        transition: border-color, border-width;
+        transition-timing-function: var(--default-transition-timing-function);
+        transition-duration: var(--default-transition-duration);
+        border-color: var(--color-secondary);
+
+        & h1, h2, h3, h4, h5, h6 {
+            color: var(--color-secondary);
+            transition: color;
+            transition-timing-function: var(--default-transition-timing-function);
+            transition-duration: var(--default-transition-duration);
+        }
+    }
+}
+
+.card-sm-hover:has(img) {
+
+
+    flex-flow: row nowrap;
+    align-items: center;
+
+
+    & img {
+        flex: 0 0 5rem;
+        width: 5rem;
+        height: 5rem;
+        object-fit: fill;
+        justify-self: flex-start;
+        align-self: center;
+    }
+
+    & div {
+        padding: calc(var(--spacing) * 2);
+    }
+}
+
+.card-me {
+    margin: calc(var(--spacing) * 2);
+    max-width: 35rem;
+    padding: calc(var(--spacing) * 6);
+    color: var(--color-background);
+    justify-content: center;
+    border-radius: var(--radius-md);
+}
+
+.card-me:has(img) {
+
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+
+
+    & img {
+        flex: 0 0 10rem;
+        width: 10rem;
+        height: 10rem;
+        object-fit: fill;
+        justify-self: flex-start;
+        align-self: center;
+    }
+
+    & div {
+        padding: calc(var(--spacing) * 4);
+    }
+}
+
+.card-me-hover {
+    margin: calc(var(--spacing) * 2);
+    max-width: 35rem;
+    padding: calc(var(--spacing) * 6);
+    color: var(--color-background);
+    justify-content: center;
+    border-radius: var(--radius-md);
+
+    &:hover {
+        border-width: 3px;
+        transition: border-color, border-width;
+        transition-timing-function: var(--default-transition-timing-function);
+        transition-duration: var(--default-transition-duration);
+        border-color: var(--color-secondary);
+
+        & h1, h2, h3, h4, h5, h6 {
+            color: var(--color-secondary);
+            transition: color;
+            transition-timing-function: var(--default-transition-timing-function);
+            transition-duration: var(--default-transition-duration);
+        }
+    }
+}
+
+.card-me-hover:has(img) {
+
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+
+
+    & img {
+        flex: 0 0 10rem;
+        width: 10rem;
+        height: 10rem;
+        object-fit: fill;
+        justify-self: flex-start;
+        align-self: center;
+    }
+
+    & div {
+        padding: calc(var(--spacing) * 4);
+    }
+}
+
+.card-lg {
+    margin: calc(var(--spacing) * 2);
+    max-width: 45rem;
+    padding: calc(var(--spacing) * 8);
+    color: var(--color-background);
+    justify-content: center;
+    border-radius: var(--radius-md);
+}
+
+.card-lg:has(img) {
+
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+
+
+    & img {
+        flex: 0 0 15rem;
+        width: 15rem;
+        height: 15rem;
+        object-fit: fill;
+        justify-self: flex-start;
+        align-self: center;
+    }
+
+    & div {
+        padding: calc(var(--spacing) * 6);
+    }
+}
+
+.card-lg-hover {
+    margin: calc(var(--spacing) * 2);
+    max-width: 45rem;
+    padding: calc(var(--spacing) * 8);
+    color: var(--color-background);
+    justify-content: center;
+    border-radius: var(--radius-md);
+
+    &:hover {
+        border-width: 3px;
+        transition: border-color, border-width;
+        transition-timing-function: var(--default-transition-timing-function);
+        transition-duration: var(--default-transition-duration);
+        border-color: var(--color-secondary);
+
+        & h1, h2, h3, h4, h5, h6 {
+            color: var(--color-secondary);
+            transition: color;
+            transition-timing-function: var(--default-transition-timing-function);
+            transition-duration: var(--default-transition-duration);
+        }
+    }
+}
+
+.card-lg-hover:has(img) {
+
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+
+
+    & img {
+        flex: 0 0 15rem;
+        width: 15rem;
+        height: 15rem;
+        object-fit: fill;
+        justify-self: flex-start;
+        align-self: center;
+    }
+
+    & div {
+        padding: calc(var(--spacing) * 6);
+    }
+}
+
+.card-primary {
+    background-color: var(--color-primary);
+}
+
+.card-secondary {
+    background-color: var(--color-secondary);
+}
+
+.card-input {
+    background-color: var(--color-input);
+}
