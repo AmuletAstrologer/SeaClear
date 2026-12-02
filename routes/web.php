@@ -7,15 +7,41 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+//Home
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::view('/about', 'about')->name('about');
-Route::view('/impact', 'page-unavailable', ['title' => 'Impact'])->name('impact');
-Route::view('/projects', 'page-unavailable', ['title' => 'Projects'])->name('projects');
-Route::view('/donation', 'page-unavailable', ['title' => 'Donation'])->name('donation');
-Route::view('/receipts', 'page-unavailable', ['title' => 'Receipts'])->name('receipts');
+
+//Home
+Route::get('/home', function () {
+    return view('home');
+})-> name('home');
+
+//About
+Route::get('/about', function () {
+    return view('about');
+})-> name('about');
+
+//Impact
+Route::get('/impact', function () {
+    return view('impact');
+})-> name('impact');
+
+//Projects
+Route::get('/project', function () {
+    return view('project');
+})-> name('project');
+
+//Donate
+Route::get('/donation', function () {
+    return view('donation');
+})-> name('donation');
+
+//Receipts
+Route::get('/receipt', function () {
+    return view('receipt');
+})-> name('receipt');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -27,4 +53,4 @@ Route::get('/home', function () {
     return view('home');
 })->name('home');
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
