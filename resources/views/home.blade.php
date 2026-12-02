@@ -9,6 +9,7 @@
     <title>Home</title>
 </head>
 <body>
+@include('components.navigation')
 
 {{--    introduction   --}}
 
