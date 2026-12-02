@@ -29,9 +29,9 @@ Route::get('/impact', function () {
 })-> name('impact');
 
 //Projects
-Route::get('/projects', function () {
-    return view('projects');
-})-> name('projects');
+Route::get('/project', function () {
+    return view('project');
+})-> name('project');
 
 //Donate
 Route::get('/donation', function () {
@@ -39,9 +39,9 @@ Route::get('/donation', function () {
 })-> name('donation');
 
 //Receipts
-Route::get('/receipts', function () {
-    return view('receipts');
-})-> name('receipts');
+Route::get('/receipt', function () {
+    return view('receipt');
+})-> name('receipt');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

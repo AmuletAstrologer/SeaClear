@@ -29,8 +29,8 @@
                     {{ __('Impact') }}
                 </x-laravel.nav-link>
 
-                <x-laravel.nav-link :href="route('projects')" :active="request()->routeIs('projects')">
-                    {{ __('Projects') }}
+                <x-laravel.nav-link :href="route('project')" :active="request()->routeIs('project')">
+                    {{ __('Project') }}
                 </x-laravel.nav-link>
 
                 <x-laravel.nav-link :href="route('donation')" :active="request()->routeIs('donation')">
@@ -65,8 +65,8 @@
                             {{ __('Profile') }}
                         </x-laravel.dropdown-link>
 
-                        <x-laravel.dropdown-link :href="route('receipts')">
-                            {{ __('Receipts') }}
+                        <x-laravel.dropdown-link :href="route('receipt')">
+                            {{ __('Receipt') }}
                         </x-laravel.dropdown-link>
 
                         <!-- Authentication -->
@@ -143,8 +143,8 @@
                 {{ __('Impact') }}
             </x-laravel.responsive-nav-link>
 
-            <x-laravel.responsive-nav-link :href="route('projects')" :active="request()->routeIs('projects')">
-                {{ __('Projects') }}
+            <x-laravel.responsive-nav-link :href="route('project')" :active="request()->routeIs('project')">
+                {{ __('Project') }}
             </x-laravel.responsive-nav-link>
 
             <x-laravel.responsive-nav-link :href="route('donation')" :active="request()->routeIs('donation')">
@@ -175,8 +175,8 @@
                     {{ __('Profile') }}
                 </x-laravel.responsive-nav-link>
 
-                <x-laravel.responsive-nav-link :href="route('receipts')">
-                    {{ __('Receipts') }}
+                <x-laravel.responsive-nav-link :href="route('receipt')">
+                    {{ __('Receipt') }}
                 </x-laravel.responsive-nav-link>
 
                 <!-- Authentication -->
