@@ -25,4 +25,8 @@ Route::get('/test', function () {
     return view('test');
 })->name('test');
 
+Route::get('/user-impact', function () {
+    return view('user-impact');
+})->name('user-impact');
+
 require __DIR__ . '/auth.php';
