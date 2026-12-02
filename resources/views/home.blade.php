@@ -42,7 +42,7 @@
                     </a>
 
                     <a
-                            href="{{ url('/projects') }}"
+                            href="{{ url('/project') }}"
                             class="inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] px-6 py-3 font-bold text-white transition hover:bg-[#01CBE1] hover:text-[#012B3C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                     >
                         Past Projects
@@ -198,7 +198,7 @@
             </p>
 
             <a
-                    href="{{ url('/projects') }}"
+                    href="{{ url('/about') }}"
                     class="inline-flex items-center justify-center rounded-lg bg-[#01CBE1] px-8 py-3 font-bold text-[#012B3C] transition hover:bg-[#012B3C] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#012B3C]"
             >
                 Read more
