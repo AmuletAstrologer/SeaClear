@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-   <div class="text-white font-semibold text-xl py-4 ml-4 mb-5 uppercase tracking-[0.35em]">
+   <div class="text-black font-semibold text-4xl py-4 ml-4 mb-5 uppercase tracking-[0.35em]">
        <h1>Projects</h1>
    </div>
 
@@ -21,9 +21,9 @@
 
 
     <div class="py-10">
-    <section class="relative mx-auto w-full max-w-3xl overflow-hidden border-2 border-cyan-400 bg-slate-950 p-6 shadow-xl shadow-indigo-950/40 sm:p-8">
-       <h2 class="text-cyan-300">OUR MISSION</h2>
-        <div class="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+    <section class="relative mx-auto w-full max-w-6xl overflow-hidden border-2 border-cyan-400 bg-slate-950 p-6 shadow-xl shadow-indigo-950/40 sm:p-8">
+       <h2 class="text-cyan-300 text-4xl font-semibold">OUR MISSION</h2>
+        <div class="mx-auto mt-6 max-w-5xl text-base leading-8 text-white sm:text-lg">
         <p>
             At SeaClear we strive to rid the oceans of trash and transform it into usable everyday items.
             A world left for future generations to come for as many countries as our reach allows it.
@@ -41,8 +41,8 @@
 
 
     <div class="py-8">
-        <section class="relative mx-auto w-full max-w-3xl overflow-hidden border-2 border-cyan-400 bg-slate-950 p-6 shadow-xl shadow-indigo-950/40 sm:p-8">
-            <h2 class="text-cyan-300">PAST PROJECTS</h2>
+        <section class="relative mx-auto w-full max-w-4xl overflow-hidden border-2 border-cyan-400 bg-slate-950 p-6 shadow-xl shadow-indigo-950/40 sm:p-8">
+            <h2 class="text-cyan-300 text-4xl font-semibold">PAST PROJECTS</h2>
             <div class="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
                 <x-laravel.dropdown align="right" width="48">
                     <x-slot name="trigger">
