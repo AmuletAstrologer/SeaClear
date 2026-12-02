@@ -1,0 +1,42 @@
+
+.hextrabig {
+
+    font-size: var(--text-4xl);
+    font-weight: var(--font-weight-bold);
+}
+
+.hbig {
+
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-bold);
+}
+
+.hmedium {
+
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-bold);
+}
+
+.hsmall {
+
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-bold);
+}
+
+.hextrasmall {
+
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-bold);
+}
+
+.hprimary {
+    color: var(--color-primary);
+}
+
+.hsecondary {
+    color: var(--color-secondary);
+}
+
+.hwhite {
+    color: var(--color-background);
+}
