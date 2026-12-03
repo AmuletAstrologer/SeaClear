@@ -242,3 +242,7 @@
 .card-input {
     background-color: var(--color-input);
 }
+
+.background-offwhite {
+    background-color: var(--color-background);
+}
