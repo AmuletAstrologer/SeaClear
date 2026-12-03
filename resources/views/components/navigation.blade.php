@@ -26,8 +26,8 @@
                     {{ __('About') }}
                 </x-laravel.nav-link>
 
-                <x-laravel.nav-link :href="route('impact')" :active="request()->routeIs('impact')">
-                    {{ __('Impact') }}
+                <x-laravel.nav-link :href="route('user-impact')" :active="request()->routeIs('user-impact')">
+                    {{ __('user-impact') }}
                 </x-laravel.nav-link>
 
                 <x-laravel.nav-link :href="route('project')" :active="request()->routeIs('project')">
@@ -163,8 +163,8 @@
                 {{ __('About') }}
             </x-laravel.responsive-nav-link>
 
-            <x-laravel.responsive-nav-link :href="route('impact')" :active="request()->routeIs('impact')">
-                {{ __('Impact') }}
+            <x-laravel.responsive-nav-link :href="route('user-impact')" :active="request()->routeIs('user-impact')">
+                {{ __('user-impact') }}
             </x-laravel.responsive-nav-link>
 
             <x-laravel.responsive-nav-link :href="route('project')" :active="request()->routeIs('project')">
