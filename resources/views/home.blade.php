@@ -35,7 +35,7 @@
                 <div class="flex flex-wrap gap-4">
 
                     <a
-                            href="{{ url('/donation') }}"
+                            href="{{ url('/donate') }}"
                             class="inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] bg-[#01CBE1] px-6 py-3 font-bold text-[#012B3C] transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                     >
                         Donate
