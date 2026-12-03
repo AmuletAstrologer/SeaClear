@@ -194,6 +194,55 @@
 
         </section>
 
+
+        <section class="mt-12 grid gap-6 sm:grid-cols-3">
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+                <h2 class="mt-4 text-lg font-semibold text-white">Sweden</h2>
+                <p class="mt-2 text-sm leading-6 text-slate-400">
+                    -
+                </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+                <h2 class="mt-4 text-lg font-semibold text-white">Amsterdam</h2>
+                <p class="mt-2 text-sm leading-6 text-slate-400">
+                    -
+                </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+                <h2 class="mt-4 text-lg font-semibold text-white">England</h2>
+                <p class="mt-2 text-sm leading-6 text-slate-400">
+                    -
+                </p>
+            </div>
+
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+                <h2 class="mt-4 text-lg font-semibold text-white">-</h2>
+                <p class="mt-2 text-sm leading-6 text-slate-400">
+                   -
+                </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+                <h2 class="mt-4 text-lg font-semibold text-white">-</h2>
+                <p class="mt-2 text-sm leading-6 text-slate-400">
+                    -
+                </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+                <h2 class="mt-4 text-lg font-semibold text-white">-</h2>
+                <p class="mt-2 text-sm leading-6 text-slate-400">
+                    -
+                </p>
+            </div>
+
+
+        </section>
+
     </div>
 
 </x-app-layout>
