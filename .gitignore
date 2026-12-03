@@ -1,3 +1,7 @@
 .idea
 .gitignore
 .vscode
+.vite
+node_modules/.
+/public/hot
+/public/build/
