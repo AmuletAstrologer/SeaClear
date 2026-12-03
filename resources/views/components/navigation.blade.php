@@ -32,8 +32,8 @@
                     {{ __('Project') }}
                 </x-laravel.nav-link>
 
-                <x-laravel.nav-link :href="route('donation')" :active="request()->routeIs('donation')">
-                    {{ __('Donation') }}
+                <x-laravel.nav-link :href="route('donate.create')" :active="request()->routeIs('donate.create')">
+                    {{ __('Donate') }}
                 </x-laravel.nav-link>
 
             </div>
@@ -148,7 +148,7 @@
                 {{ __('Project') }}
             </x-laravel.responsive-nav-link>
 
-            <x-laravel.responsive-nav-link :href="route('donation')" :active="request()->routeIs('donation')">
+            <x-laravel.responsive-nav-link :href="route('donate.create')" :active="request()->routeIs('donate.create')">
                 {{ __('Donation') }}
             </x-laravel.responsive-nav-link>
 
