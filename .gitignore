@@ -2,6 +2,6 @@
 .gitignore
 .vscode
 .vite
-.node_module
+node_modules/.
 /public/hot
 /public/build/
