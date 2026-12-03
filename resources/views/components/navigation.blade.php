@@ -1,4 +1,3 @@
-
 <nav x-data="{ open: false }" class="bg-gray-800 border-b border-gray-100">
 
     <!-- Primary Navigation Menu -->
