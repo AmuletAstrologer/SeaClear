@@ -3,25 +3,49 @@ button {
     cursor: pointer;
 }
 
-.btn-medium {
-    background-color: var(--color-secondary);
-    border-color: var(--color-foreground);
-    border-radius: var(--radius-lg);
-    border-width: 2px;
-    color: var(--color-primary);
-    font-size: var(--text-base);
+.btn-small {
+    font-size: var(--text-sm);
     font-weight: var(--font-weight-medium);
-
-    /*height: calc(var(--spacing) * 8);*/
-    padding: calc(var(--spacing) * 2.5);
-
+    margin-top: calc(var(--spacing) * 1);
+    margin-bottom: calc(var(--spacing) * 1);
+    padding: calc(var(--spacing) * 1.7);
     transition: background-color, border-width;
     transition-timing-function: var(--default-transition-timing-function);
     transition-duration: var(--default-transition-duration);
-
 }
 
-.btn-medium:hover {
+.btn-medium {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    margin-top: calc(var(--spacing) * 1);
+    margin-bottom: calc(var(--spacing) * 1);
+    padding: calc(var(--spacing) * 2.5);
+    transition: background-color, border-width;
+    transition-timing-function: var(--default-transition-timing-function);
+    transition-duration: var(--default-transition-duration);
+}
+
+.btn-big {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    margin-top: calc(var(--spacing) * 1);
+    margin-bottom: calc(var(--spacing) * 1);
+    padding: calc(var(--spacing) * 4);
+    transition: background-color, border-width;
+    transition-timing-function: var(--default-transition-timing-function);
+    transition-duration: var(--default-transition-duration);
+}
+
+
+.btn-style1 {
+    background-color: var(--color-secondary);
+    border-color: var(--color-foreground);
+    color: var(--color-primary);
+    border-radius: var(--radius-lg);
+    border-width: 2px;
+}
+
+.btn-style1:hover {
     transition: background-color, border-width;
     transition-timing-function: var(--default-transition-timing-function);
     transition-duration: var(--default-transition-duration);
@@ -29,4 +53,25 @@ button {
     color: var(--color-primary);
     border-color: var(--color-primary);
     border-width: 2px;
+}
+
+.btn-style2 {
+    background-color: var(--color-foreground);
+    color: var(--color-primary);
+}
+
+.btn-style2:hover {
+    transition: background-color;
+    transition-timing-function: var(--default-transition-timing-function);
+    transition-duration: var(--default-transition-duration);
+    background-color: var(--color-input);
+    color: var(--color-primary);
+}
+
+.btn-style2-selected {
+    transition: background-color, color;
+    transition-timing-function: var(--default-transition-timing-function);
+    transition-duration: var(--default-transition-duration);
+    background-color: var(--color-primary);
+    color: var(--color-background);
 }
