@@ -65,5 +65,29 @@
     <img src="https://file.garden/aCHSjVU4PCQNDvKI/Placeholder_view_vector.svg.png" alt="placeholder">
 </section>
 
+{{--button+modal--}}
+<div x-data="{ open: false }" @click.outside="open = false"
+     @keydown.escape.window="open = false"
+     class="relative inline-block">
+    <button type="button" class="question-btn m-1"
+            @click="open = !open"
+            :aria-expanded="open"
+            aria-controls="question-help">?
+    </button>
+
+    <div id="question-help" x-show="open" role="dialog"
+         aria-labelledby="question-help-title"
+         class="absolute left-full top-0 z-10 ml-2">
+        <div class="card-sm card-utilities m-0 mb-2 max-w-none w-80">
+            <div>
+                <h2 id="question-help-title" class="hsmall text-primary">Info</h2>
+                <p class="p-regular text-primary">This is the help text.</p>
+                <button type="button" class="btn-small btn-style2-selected"
+                        @click="open = false">Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>

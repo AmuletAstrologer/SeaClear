@@ -75,3 +75,16 @@ button {
     background-color: var(--color-primary);
     color: var(--color-background);
 }
+
+.question-btn {
+    background-color: var(--color-utilities);
+    color: var(--color-white);
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    width: calc(var(--spacing) * 7);
+    height: calc(var(--spacing) * 7.5);
+    border-radius: calc(infinity * 1px);
+    display: flex;
+    align-content: center;
+    justify-content: center;
+}
