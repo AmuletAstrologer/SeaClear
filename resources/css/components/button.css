@@ -78,7 +78,7 @@ button {
 
 .question-btn {
     background-color: var(--color-utilities);
-    color: var(--color-white);
+    color: var(--color-primary);
     font-size: var(--text-xl);
     font-weight: var(--font-weight-medium);
     width: calc(var(--spacing) * 7);
