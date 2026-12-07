@@ -1,3 +1,9 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-black leading-tight">
+            {{ __('Impact') }}
+        </h2>
+    </x-slot>
 <!doctype html>
 <html lang="en">
 <head>
@@ -166,3 +172,4 @@
 
 </body>
 </html>
+</x-app-layout>
