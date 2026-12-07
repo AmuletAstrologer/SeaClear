@@ -42,7 +42,7 @@
     <img src="https://file.garden/aCHSjVU4PCQNDvKI/Placeholder_view_vector.svg.png" alt="placeholder">
 </section>
 
-<section class="card-me card-primary" data-direction='flex-start'>
+<section class="card-me-hover card-primary" data-direction='flex-start'>
     <div>
         <h1 class="hmedium secondary-text">A worldwide problem</h1>
         <p class="p-regular">Trillions of pieces of plastic pollute our oceans today, and the problem is

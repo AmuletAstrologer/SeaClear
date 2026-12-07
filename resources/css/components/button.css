@@ -82,9 +82,13 @@ button {
     font-size: var(--text-xl);
     font-weight: var(--font-weight-medium);
     width: calc(var(--spacing) * 7);
-    height: calc(var(--spacing) * 7.5);
+    height: calc(var(--spacing) * 7);
     border-radius: calc(infinity * 1px);
     display: flex;
     align-content: center;
     justify-content: center;
+
+
+    justify-self: flex-end;
+    align-self: flex-start;
 }
