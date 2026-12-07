@@ -13,9 +13,11 @@
 <main>
 
     <article class="flex flex-col items-center max-lg:">
-        <section>
-            <h1 class="hbig primary-text p-1">My total impact</h1>
-            <p class="p-big primary-text p-3">With your €246 we have managed to accomplish the following:</p>
+        <section class="m-4">
+            <h1 class="hextrabig primary-text p-1 text-center">My total impact</h1>
+            <p class="p-big primary-text p-3">With your <span class="secondary-text hmedium">€{VALUE}</span> we have
+                managed to
+                accomplish the following:</p>
         </section>
 
         <section class="card-sm card-primary w-full">
@@ -23,6 +25,32 @@
             <div>
                 <h2 class="hmedium secondary-text">13.062</h2>
                 <p class="p-regular">bottles out of the sea</p>
+            </div>
+
+            {{--            help button                                           --}}
+            <div x-data="{ open: false }"
+                 @click.outside="open = false"
+                 @keydown.escape.window="open = false"
+                 class="relative inline-block ml-auto self-start">
+                <button type="button" class="question-btn m-1"
+                        @click="open = !open"
+                        :aria-expanded="open"
+                        aria-controls="question-help1">?
+                </button>
+
+                <div id="question-help1" x-show="open" role="dialog"
+                     aria-labelledby="question-help-title"
+                     class="absolute left-full -top-6 z-10 ml-4">
+                    <div class="card-sm card-utilities m-0 mb-2 max-w-none w-60 p-1">
+                        <div>
+                            <h2 id="question-help-title" class="hsmall text-primary">Info</h2>
+                            <p class="p-regular text-primary">This is the help text.</p>
+                            <button type="button" class="btn-small btn-style2-selected"
+                                    @click="open = false">Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -32,6 +60,33 @@
                 <h3 class="hmedium secondary-text">23</h3>
                 <p class="p-regular">animal lives saved</p>
             </div>
+
+            {{--            help button                                           --}}
+            <div x-data="{ open: false }"
+                 @click.outside="open = false"
+                 @keydown.escape.window="open = false"
+                 class="relative inline-block ml-auto self-start">
+                <button type="button" class="question-btn m-1"
+                        @click="open = !open"
+                        :aria-expanded="open"
+                        aria-controls="question-help2">?
+                </button>
+
+                <div id="question-help2" x-show="open" role="dialog"
+                     aria-labelledby="question-help-title"
+                     class="absolute left-full -top-6 z-10 ml-4">
+                    <div class="card-sm card-utilities m-0 mb-2 max-w-none w-60 p-1">
+                        <div>
+                            <h2 id="question-help-title" class="hsmall text-primary">Info</h2>
+                            <p class="p-regular text-primary">This is the help text.</p>
+                            <button type="button" class="btn-small btn-style2-selected"
+                                    @click="open = false">Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <section class="card-sm card-primary w-full">
@@ -40,6 +95,33 @@
                 <h4 class="hmedium secondary-text">Sweden</h4>
                 <p class="p-regular">is your biggest impact area</p>
             </div>
+
+            {{--            help button                                           --}}
+            <div x-data="{ open: false }"
+                 @click.outside="open = false"
+                 @keydown.escape.window="open = false"
+                 class="relative inline-block ml-auto self-start">
+                <button type="button" class="question-btn m-1"
+                        @click="open = !open"
+                        :aria-expanded="open"
+                        aria-controls="question-help3">?
+                </button>
+
+                <div id="question-help3" x-show="open" role="dialog"
+                     aria-labelledby="question-help-title"
+                     class="absolute left-full -top-6 z-10 ml-4">
+                    <div class="card-sm card-utilities m-0 mb-2 max-w-none w-60 p-1">
+                        <div>
+                            <h2 id="question-help-title" class="hsmall text-primary">Info</h2>
+                            <p class="p-regular text-primary">This is the help text.</p>
+                            <button type="button" class="btn-small btn-style2-selected"
+                                    @click="open = false">Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <section class="card-sm card-primary w-full">
@@ -48,9 +130,36 @@
                 <h5 class="hmedium secondary-text">100</h5>
                 <p class="p-regular">how many people have seen your impact</p>
             </div>
+
+            {{--            help button                                           --}}
+            <div x-data="{ open: false }"
+                 @click.outside="open = false"
+                 @keydown.escape.window="open = false"
+                 class="relative inline-block ml-auto self-start">
+                <button type="button" class="question-btn m-1"
+                        @click="open = !open"
+                        :aria-expanded="open"
+                        aria-controls="question-help4">?
+                </button>
+
+                <div id="question-help4" x-show="open" role="dialog"
+                     aria-labelledby="question-help-title"
+                     class="absolute left-full -top-6 z-10 ml-4">
+                    <div class="card-sm card-utilities m-0 mb-2 max-w-none w-60 p-1">
+                        <div>
+                            <h2 id="question-help-title" class="hsmall text-primary">Info</h2>
+                            <p class="p-regular text-primary">This is the help text.</p>
+                            <button type="button" class="btn-small btn-style2-selected"
+                                    @click="open = false">Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
-        <button type="submit" class="btn-big btn-style1">Share</button>
+        <button type="submit" class="btn-big btn-style1 w-35 mt-4">Share</button>
     </article>
 
 </main>
