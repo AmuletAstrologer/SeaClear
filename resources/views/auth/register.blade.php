@@ -49,7 +49,7 @@
                             id="country-button"
                             aria-expanded="false"
                             aria-controls="country-menu"
-                            class="hidden w-full h-6 min-h-0 items-center justify-between
+                            class="hidden w-full h-10 min-h-0 items-center justify-between
                rounded-md border border-gray-100 bg-white
                px-2 py-0 text-left text-sm text-gray-900 shadow-sm
                focus:outline-none focus:ring-2 focus:ring-black">
