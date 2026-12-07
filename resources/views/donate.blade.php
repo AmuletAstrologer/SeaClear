@@ -1,4 +1,3 @@
-<x-app-layout>
 <!doctype html>
 <html lang="nl">
 <head>
@@ -327,11 +326,7 @@
     </style>
 
 </head>
-<x-slot name="header">
-    <h2 class="font-semibold text-xl text-black leading-tight">
-        {{ __('Donation') }}
-    </h2>
-</x-slot>
+
 <body>
 <main>
     <form method="POST" action="{{ route('donate.store') }}">
@@ -496,6 +491,7 @@
             </ul>
         @endif
     </form>
+</main>
 
 <script>
     const form = document.querySelector('form');
@@ -610,4 +606,3 @@
 </script>
 </body>
 </html>
- </x-app-layout>

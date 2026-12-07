@@ -222,7 +222,7 @@
             <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
                 <h2 class="mt-4 text-lg font-semibold text-white">-</h2>
                 <p class="mt-2 text-sm leading-6 text-slate-400">
-                   -
+                    -
                 </p>
             </div>
 
