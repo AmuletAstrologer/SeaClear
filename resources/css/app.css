@@ -15,3 +15,8 @@
     --color-input: oklch(0.8074 0.0209 229.11);
     --color-interactable: oklch(0.4585 0.0434 234.48);
 }
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+}
