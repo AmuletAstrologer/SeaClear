@@ -43,6 +43,9 @@ Route::post('/donate', [DonateController::class, 'store'])
 Route::view('/thank-you', 'thank-you')
     ->name('donate.thank-you');
 
+Route::view('/user-impact', 'user-impact')
+    ->name('user-impact');
+
 
 //Receipts
 Route::get('/receipt', function () {
