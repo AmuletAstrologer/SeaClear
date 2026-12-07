@@ -28,7 +28,7 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'country' => ['required', 'string', 'max:255', Rule::in(Countries::getNames())],
+            'country' => ['required', 'string', 'size:2', Rule::in(array_keys(Countries::getNames('en')))],
         ]);
 
         $user = User::create([
