@@ -1,53 +1,46 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DonateController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\DonateController;
 
-
-//Dashboard
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
-
-//Home
+// Home
 Route::get('/', function () {
     return view('home');
 })->name('home');
 
-//About
+// About
 Route::get('/about', function () {
     return view('about');
 })->name('about');
 
-//Impact
+// Impact
 Route::get('/impact', function () {
     return view('impact');
 })->name('impact');
 
-//Projects
+// Projects
 Route::get('/project', function () {
     return view('project');
 })->name('project');
 
-//Donatieformulier tonen
+// Donatieformulier tonen
 Route::get('/donate', [DonateController::class, 'create'])
     ->name('donate.create');
 
-//Donatieformulier verwerken
+// Donatieformulier verwerken
 Route::post('/donate', [DonateController::class, 'store'])
     ->name('donate.store');
 
-//Bedankpagina
+// Bedankpagina
 Route::view('/thank-you', 'thank-you')
     ->name('donate.thank-you');
 
 Route::view('/user-impact', 'user-impact')
     ->name('user-impact');
 
-
-//Receipts
+// Receipts
 Route::get('/receipt', function () {
     return view('receipt');
 })->name('receipt');
@@ -56,6 +49,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    // Dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard/users', [DashboardController::class, 'users'])->name('dashboard.users');
+    Route::delete('/dashboard/users/{user}', [DashboardController::class, 'destroy'])->name('dashboard.delete');
+    Route::patch('/dashboard/users/{user}', [DashboardController::class, 'makesupport'])->name('dashboard.makesupport');
+
 });
 
 require __DIR__ . '/auth.php';
