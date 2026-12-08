@@ -6,8 +6,8 @@
     </x-slot>
 
 
-    <div class="flex h-[calc(100dvh-4rem)] items-stretch gap-5 px-4 pt-6 pb-2 sm:px-6 lg:px-8">
-        <nav class="flex h-full w-56 shrink-0 flex-col justify-evenly rounded-2xl bg-[#01283C] px-6 py-8">
+    <div class="bg-gray-100 flex h-[calc(100dvh-4rem)] items-stretch gap-5 px-4 pt-6 pb-2 sm:px-6 lg:px-8">
+        <nav class="flex h-full w-56 shrink-0 flex-col justify-evenly rounded-xl bg-[#01283C] px-6 py-8">
             <x-laravel.application-logo></x-laravel.application-logo>
             <x-dashboardnav href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">Overview
             </x-dashboardnav>
@@ -24,7 +24,7 @@
         </nav>
         <main class="flex h-full min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto py-4">
             <section
-                    class="flex shrink-0 flex-col gap-4 rounded-2xl bg-[#01283C] p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+                    class="flex shrink-0 flex-col gap-4 rounded-xl bg-[#01283C] p-6 text-white sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h1 class="hbig">Users</h1>
                     <p class="mt-2 text-xl text-white/75">Manage all registered users on the platform here.</p>
@@ -32,7 +32,7 @@
                 <span class="text-xl text-white/60">{{ $allUsers->count() }} user(s)</span>
             </section>
 
-            <section class="min-h-0 rounded-2xl bg-[#01283C] p-4 text-white sm:p-6">
+            <section class="min-h-0 rounded-xl bg-[#01283C] p-4 text-white sm:p-6">
                 <div class="overflow-x-auto">
                     <table class="w-full min-w-[36rem] text-left">
                         <thead>
