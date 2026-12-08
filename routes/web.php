@@ -45,12 +45,10 @@ Route::get('/receipt', function () {
     return view('receipt');
 })->name('receipt');
 
-
-//Test
+// Test
 Route::get('/test', function () {
     return view('test');
 })->name('test');
-
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -59,10 +57,14 @@ Route::middleware('auth')->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/users', [DashboardController::class, 'users'])->name('dashboard.users');
-    Route::delete('/dashboard/users/{user}', [DashboardController::class, 'destroy'])->name('dashboard.delete');
-    Route::patch('/dashboard/users/{user}', [DashboardController::class, 'makesupport'])->name('dashboard.makesupport');
-    Route::get('/dashboard/users/{user}', [DashboardController::class, 'userdetails'])->name('dashboard.userdetails');
 
+    Route::get('/dashboard/edit', [DashboardController::class, 'showOwnDetails'])->name('dashboard.showowndetails');
+    Route::delete('/dashboard/users/{user}', [DashboardController::class, 'destroy'])->name('dashboard.delete');
+    Route::post('/dashboard/users/{user}/make-support', [DashboardController::class, 'makeSupport'])->name('dashboard.makesupport');
+    Route::get('/dashboard/users/{user}', [DashboardController::class, 'userdetails'])->name('dashboard.userdetails');
+    Route::patch('/dashboard/users/{user}', [DashboardController::class, 'edituserdetails'])->name('dashboard.useredithandler');
+    Route::patch('/dashboard/edit', [DashboardController::class, 'ownUserEditHandler'])
+        ->name('dashboard.ownuseredithandler');
 });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

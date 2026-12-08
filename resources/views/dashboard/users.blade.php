@@ -8,7 +8,7 @@
 
     <div class="flex h-[calc(100dvh-4rem)] items-stretch gap-5 px-4 pt-6 pb-2 sm:px-6 lg:px-8">
         <nav class="flex h-full w-56 shrink-0 flex-col justify-evenly rounded-2xl bg-[#01283C] px-6 py-8">
-            <img src="" alt="SeaClear logo">
+            <x-laravel.application-logo></x-laravel.application-logo>
             <x-dashboardnav href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">Overview
             </x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
@@ -18,7 +18,7 @@
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
             <x-dashboardnav href="">Donations</x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-            <x-dashboardnav href="">Profile</x-dashboardnav>
+            <x-dashboardnav href="{{route('dashboard.showowndetails')}}">Profile</x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
             <span class="text-white font-bold mt-6 text-2xl">{{ $role }}</span>
         </nav>
@@ -39,6 +39,8 @@
                         <tr class="border-b border-white/15 text-sm uppercase tracking-wide text-white/60">
                             <th scope="col" class="px-4 py-3 font-medium">Name</th>
                             <th scope="col" class="px-4 py-3 font-medium">Email</th>
+                            <th scope="col" class="px-4 py-3 font-medium">Role</th>
+
                             <th scope="col" class="px-4 py-3 font-medium">Actions</th>
                         </tr>
                         </thead>
@@ -47,6 +49,8 @@
                             <tr class="transition hover:bg-white/5">
                                 <td class="whitespace-nowrap px-4 py-4 font-medium">{{ $user->name }}</td>
                                 <td class="whitespace-nowrap px-4 py-4 text-white/70">{{ $user->email }}</td>
+                                <td class="whitespace-nowrap px-4 py-4 text-white/70">{{ $user->role }}</td>
+
                                 <td class="px-4 py-4">
                                     <div class="flex flex-wrap items-center gap-2">
                                         <form action="{{ route('dashboard.delete', ['user' => $user->id]) }}"
@@ -61,13 +65,15 @@
                                         <form action="{{ route('dashboard.makesupport', ['user' => $user->id]) }}"
                                               method="POST">
                                             @csrf
-                                            @method('PATCH')
                                             <button type="submit"
-                                                    class="rounded-lg border border-[#01cbe1]/40 px-3 py-1.5 text-sm text-[#01cbe1] transition hover:bg-[#01cbe1]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01cbe1]">
+                                                    class="rounded-lg border border-green-400/40 px-3 py-1.5 text-sm text-green-300 transition hover:bg-green-400/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-300">
                                                 Make support
                                             </button>
                                         </form>
-                                        <a href="{{route('dashboard.userdetails', ['user' => $user->id])}}">View</a>
+                                        <a href="{{ route('dashboard.userdetails', ['user' => $user->id]) }}"
+                                           class="rounded-lg border border-[#01cbe1]/40 px-3 py-1.5 text-sm text-[#01cbe1] transition hover:bg-[#01cbe1]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01cbe1]">
+                                            View
+                                        </a>
                                     </div>
                                 </td>
                             </tr>

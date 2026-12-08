@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ProfileUpdateRequest;
 use App\Models\User;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -24,15 +27,14 @@ class DashboardController extends Controller
                 ->where('role', 'support')
                 ->count();
 
-
             return view('supportdashboard', compact('role', 'users', 'totalUsers', 'staffCount'));
         }
         $role = ucfirst($user->role);
+
         return view('dashboard', compact('role'));
     }
 
     public function users()
-
     {
         $user = auth()->user();
         $role = ucfirst($user->role);
@@ -45,23 +47,64 @@ class DashboardController extends Controller
     {
 
         $user->delete();
+
         return redirect()->route('dashboard.users');
     }
 
-    public function makeSupport(User $user)
+    public function makesupport(User $user)
     {
 
         $user->update(['role' => 'support']);
+
         return redirect()->route('dashboard.users');
     }
 
     public function userdetails(User $user)
     {
-
         $role = ucfirst($user->role);
 
-        $userinformation = User::query()
-            ->where('id', $user)->first();
-        return view('dashboard.userdetails', compact('userinformation', 'role'));
+        return view('dashboard.userdetails', compact('user', 'role'));
+    }
+
+    public function edituserdetails(User $user)
+    {
+        $validated = request()->validate([
+
+            'name' => 'required',
+            'email' => 'required|email',
+            'role' => 'required',
+        ]);
+
+        if ($validated) {
+            $user->update($validated);
+
+            return redirect()->route('dashboard.users');
+        }
+
+        return view('dashboard.userdetails', compact('user'));
+    }
+
+
+
+    public function showOwnDetails(Request $request): View
+    {
+        $ownUser = $request->user();
+        $role = ucfirst($ownUser->role);
+
+        return view('dashboard.showowndetails', compact('ownUser', 'role'));
+    }
+
+    public function ownUserEditHandler(ProfileUpdateRequest $request): RedirectResponse
+    {
+        $ownUser = $request->user();
+        $ownUser->fill($request->validated());
+
+        if ($ownUser->isDirty('email')) {
+            $ownUser->email_verified_at = null;
+        }
+
+        $ownUser->save();
+
+        return redirect()->route('dashboard.showowndetails');
     }
 }
