@@ -27,8 +27,8 @@ class DashboardController extends Controller
 
             return view('supportdashboard', compact('role', 'users', 'totalUsers', 'staffCount'));
         }
-
-        return view('dashboard');
+        $role = ucfirst($user->role);
+        return view('dashboard', compact('role'));
     }
 
     public function users()
@@ -57,8 +57,11 @@ class DashboardController extends Controller
 
     public function userdetails(User $user)
     {
+
+        $role = ucfirst($user->role);
+
         $userinformation = User::query()
             ->where('id', $user)->first();
-        return view('dashboard.userdetails', compact('userinformation'));
+        return view('dashboard.userdetails', compact('userinformation', 'role'));
     }
 }
