@@ -1,4 +1,4 @@
-<x-layout title="About">
+<x-app-layout title="About">
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             {{ __('About') }}
@@ -9,7 +9,7 @@
     <div class="px-4 py-8 sm:px-6 sm:py-10 lg:px-8 space-y-8">
 
         {{-- OUR MISSION --}}
-        <section class="relative mx-auto w-full max-w-6xl overflow-hidden border-2 border-cyan-400 bg-slate-950 p-5 shadow-xl shadow-indigo-950/40 sm:p-8 lg:p-10">
+        <section class="relative mx-auto w-full max-w-6xl overflow-hidden border-2 border-cyan-400 bg-gray-700 p-5 shadow-xl shadow-indigo-950/40 sm:p-8 lg:p-10">
 
             <h2 class="text-2xl font-semibold text-cyan-300 sm:text-3xl md:text-4xl">
                 OUR MISSION
@@ -36,7 +36,7 @@
         {{-- PAST PROJECTS --}}
         <section
                 x-data="{ openProject: '' }"
-                class="relative mx-auto w-full max-w-4xl overflow-hidden border-2 border-cyan-400 bg-slate-950 p-4 shadow-xl shadow-indigo-950/40 sm:p-6 lg:p-8">
+                class="relative mx-auto w-full max-w-6xl overflow-hidden border-2 border-cyan-400 bg-gray-700 p-4 shadow-xl shadow-indigo-950/40 sm:p-6 lg:p-8">
 
             <h2 class="text-2xl font-semibold text-cyan-300 sm:text-3xl md:text-4xl">
                 PAST PROJECTS
@@ -233,4 +233,4 @@
         {{--        </section>--}}
 
     </div>
-</x-layout>
+</x-app-layout>

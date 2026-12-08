@@ -56,3 +56,7 @@
 .leaflet-control-attribution a {
     color: #22d3ee !important;
 }
+
+.leaflet-container {
+    background: #020617;
+}
