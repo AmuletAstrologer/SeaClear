@@ -67,6 +67,7 @@
                                                 Make support
                                             </button>
                                         </form>
+                                        <a href="{{route('dashboard.userdetails', ['user' => $user->id])}}">View</a>
                                     </div>
                                 </td>
                             </tr>

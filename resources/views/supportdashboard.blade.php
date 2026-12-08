@@ -12,7 +12,7 @@
             <x-dashboardnav href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">Overview
             </x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-            <x-dashboardnav href="{{route('dashboard.users')}}">Users</x-dashboardnav>
+            <x-dashboardnav href="{{ route('dashboard.users')}}">Users</x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
             <x-dashboardnav href="">Donations</x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>

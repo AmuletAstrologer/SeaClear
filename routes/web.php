@@ -61,6 +61,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/users', [DashboardController::class, 'users'])->name('dashboard.users');
     Route::delete('/dashboard/users/{user}', [DashboardController::class, 'destroy'])->name('dashboard.delete');
     Route::patch('/dashboard/users/{user}', [DashboardController::class, 'makesupport'])->name('dashboard.makesupport');
+    Route::get('/dashboard/users/{user}', [DashboardController::class, 'userdetails'])->name('dashboard.userdetails');
 
 });
 
