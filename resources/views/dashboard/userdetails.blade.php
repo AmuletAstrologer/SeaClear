@@ -14,7 +14,7 @@
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
             <x-dashboardnav href="{{ route('dashboard.users')}}">Users</x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-            <x-dashboardnav href="">Donations</x-dashboardnav>
+            <x-dashboardnav href="{{route('dashboard.donations')}}">Donations</x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
             <x-dashboardnav href="{{route('dashboard.showowndetails')}}">Profile</x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
@@ -65,13 +65,25 @@
                             @enderror
                         </div>
 
+
                         <div class="flex flex-col gap-2">
                             <label for="role" class="text-sm font-medium text-white/80">Role</label>
+                            @if(auth()->user()->role === 'admin')
                             <input id="role"
                                    name="role"
                                    type="text"
                                    value="{{ old('role', $user->role) }}"
                                    class="rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-white/40 focus:border-[#01cbe1] focus:ring-2 focus:ring-[#01cbe1]/20 @error('role') border-red-400/70 focus:border-red-400 focus:ring-red-400/20 @enderror">
+                            @else
+                                <input id="role"
+                                       name="role"
+                                       type="text"
+                                       disabled
+                                       value="{{ old('role', $user->role) }}"
+                                       class="rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-white/40 focus:border-[#01cbe1] focus:ring-2 focus:ring-[#01cbe1]/20 @error('role') border-red-400/70 focus:border-red-400 focus:ring-red-400/20 @enderror">
+
+                            @endif
+
                             @error('role')
                             <p class="text-sm text-red-300">{{ $message }}</p>
                             @enderror

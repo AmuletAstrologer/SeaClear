@@ -14,7 +14,7 @@
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
             <x-dashboardnav href="{{ route('dashboard.users')}}">Users</x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-            <x-dashboardnav href="">Donations</x-dashboardnav>
+            <x-dashboardnav href="{{route('dashboard.donations')}}">Donations</x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
             <x-dashboardnav href="{{route('dashboard.showowndetails')}}">Profile</x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
@@ -41,7 +41,7 @@
                     </div>
                     <div class="flex flex-col justify-center">
                         <p class="pt-6 text-white/60 text-xl">Total donations</p>
-                        <span class="text-3xl text-white">{{$totalUsers}}</span>
+                        <span class="text-3xl text-white">{{$totalDonations}}</span>
                     </div>
                     <div class="flex flex-col justify-center">
                         <p class="pt-6 text-white/60 text-xl">Total support staff count</p>
@@ -66,6 +66,23 @@
                 </section>
                 <section class="min-h-0 rounded-xl bg-[#01283C] p-6 text-white">
                     <h3 class='hbig'>Recent donations</h3>
+                    <ul class="mt-4 min-h-0 space-y-3 overflow-y-auto">
+                        @forelse ($donations as $donation)
+                            <li class="flex items-center justify-between gap-3 border-b border-white/10 pb-2 last:border-0">
+                                <span class="truncate">{{ $donation->user->name }}</span>
+                                <span class="truncate">{{$donation->currency}} {{$donation->amount }}</span>
+
+                                @if($donation->monthly == '0')
+                                    <span class="truncate">One time</span>
+                                @else
+                                    <span class="truncate">Monthly</span>
+
+                                @endif
+                            </li>
+                        @empty
+                            <li class="text-white/60">No donations yet.</li>
+                        @endforelse
+                    </ul>
                 </section>
             </div>
         </main>

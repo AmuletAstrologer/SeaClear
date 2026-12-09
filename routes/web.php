@@ -65,13 +65,18 @@ Route::middleware('auth')->group(function () {
     Route::middleware('can:manage-users')->group(function () {
         Route::get('/dashboard/users', [DashboardController::class, 'users'])->name('dashboard.users');
         Route::delete('/dashboard/users/{user}', [DashboardController::class, 'destroy'])->name('dashboard.delete');
-        Route::post('/dashboard/users/{user}/make-support', [DashboardController::class, 'makeSupport'])->name('dashboard.makesupport');
+        Route::post('/dashboard/users/{user}/make-support', [DashboardController::class, 'makeSupport'])
+            ->middleware('can:manage-user-roles')
+            ->name('dashboard.makesupport');
         Route::get('/dashboard/users/{user}', [DashboardController::class, 'userdetails'])->name('dashboard.userdetails');
         Route::patch('/dashboard/users/{user}', [DashboardController::class, 'edituserdetails'])->name('dashboard.useredithandler');
+        Route::get('/dashboard/donations', [DashboardController::class, 'donations'])->name('dashboard.donations');
     });
 
     // User Dashboard
     Route::get('/userdashboard', [UserDashboardController::class, 'index'])->name('userdashboard');
+    Route::get('/userdashboard/donations', [UserDashboardController::class, 'donations'])
+        ->name('userdashboard.donations');
 });
 
 require __DIR__.'/auth.php';

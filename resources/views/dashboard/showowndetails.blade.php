@@ -9,14 +9,27 @@
     <div class="bg-gray-100 flex h-[calc(100dvh-4rem)] items-stretch gap-5 px-4 pt-6 pb-2 sm:px-6 lg:px-8">
         <nav class="flex h-full w-56 shrink-0 flex-col justify-evenly rounded-xl bg-[#01283C] px-6 py-8">
             <x-laravel.application-logo></x-laravel.application-logo>
-            <x-dashboardnav href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">Overview
-            </x-dashboardnav>
-            <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
             @if (in_array(auth()->user()->role, ['admin', 'support'], true))
+                <x-dashboardnav href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
+                    Overview
+                </x-dashboardnav>
+                <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
                 <x-dashboardnav href="{{ route('dashboard.users') }}">Users</x-dashboardnav>
                 <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
+                <x-dashboardnav href="{{ route('dashboard.donations') }}"
+                                :active="request()->routeIs('dashboard.donations')">
+                    Donations
+                </x-dashboardnav>
+            @else
+                <x-dashboardnav href="{{ route('userdashboard') }}" :active="request()->routeIs('userdashboard')">
+                    Overview
+                </x-dashboardnav>
+                <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
+                <x-dashboardnav href="{{ route('userdashboard.donations') }}"
+                                :active="request()->routeIs('userdashboard.donations')">
+                    Donations
+                </x-dashboardnav>
             @endif
-            <x-dashboardnav href="">Donations</x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
             <x-dashboardnav href="{{ route('dashboard.showowndetails') }}"
                             :active="request()->routeIs('dashboard.showowndetails')">

@@ -16,7 +16,7 @@
                 Users
             </x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-            <x-dashboardnav href="">Donations</x-dashboardnav>
+            <x-dashboardnav href="{{route('dashboard.donations')}}">Donations</x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
             <x-dashboardnav href="{{route('dashboard.showowndetails')}}">Profile</x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
@@ -53,6 +53,7 @@
 
                                 <td class="px-4 py-4">
                                     <div class="flex flex-wrap items-center gap-2">
+                                        @if(auth()->user()->role == 'admin')
                                         <form action="{{ route('dashboard.delete', ['user' => $user->id]) }}"
                                               method="POST">
                                             @csrf
@@ -70,6 +71,7 @@
                                                 Make support
                                             </button>
                                         </form>
+                                        @endif
                                         <a href="{{ route('dashboard.userdetails', ['user' => $user->id]) }}"
                                            class="rounded-lg border border-[#01cbe1]/40 px-3 py-1.5 text-sm text-[#01cbe1] transition hover:bg-[#01cbe1]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01cbe1]">
                                             View

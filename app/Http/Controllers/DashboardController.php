@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\Donation;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -16,18 +18,26 @@ class DashboardController extends Controller
 
         if ($user->role === 'admin' || $user->role === 'support') {
             $role = ucfirst($user->role);
+
+            $donations = Donation::query()
+                ->latest()
+                ->orderByDesc('created_at')
+                ->limit(5)
+                ->get(['user_id', 'amount', 'currency', 'monthly']);
+
             $users = User::query()
                 ->latest()
                 ->orderByDesc('id')
                 ->limit(5)
                 ->get(['id', 'name', 'created_at']);
 
+            $totalDonations = $donations->count();
             $totalUsers = $users->count();
             $staffCount = User::query()
                 ->where('role', 'support')
                 ->count();
 
-            return view('supportdashboard', compact('role', 'users', 'totalUsers', 'staffCount'));
+            return view('supportdashboard', compact('role', 'users', 'totalUsers', 'totalDonations', 'staffCount', 'donations'));
         }
 
         return redirect()->route('userdashboard');
@@ -65,22 +75,21 @@ class DashboardController extends Controller
         return view('dashboard.userdetails', compact('user', 'role'));
     }
 
-    public function edituserdetails(User $user)
+    public function edituserdetails(Request $request, User $user): RedirectResponse
     {
-        $validated = request()->validate([
+        $rules = [
+            'name' => ['required'],
+            'email' => ['required', 'email'],
+        ];
 
-            'name' => 'required',
-            'email' => 'required|email',
-            'role' => 'required',
-        ]);
-
-        if ($validated) {
-            $user->update($validated);
-
-            return redirect()->route('dashboard.users');
+        if ($request->user()->role === 'admin') {
+            $rules['role'] = ['required', Rule::in(['user', 'support', 'admin'])];
         }
 
-        return view('dashboard.userdetails', compact('user'));
+        $validated = $request->validate($rules);
+        $user->update($validated);
+
+        return redirect()->route('dashboard.users');
     }
 
     public function showOwnDetails(Request $request): View
@@ -103,5 +112,15 @@ class DashboardController extends Controller
         $ownUser->save();
 
         return redirect()->route('dashboard.showowndetails');
+    }
+
+    public function donations()
+    {
+        $user = auth()->user();
+        $role = ucfirst($user->role);
+
+        $allDonations = Donation::all();
+
+        return view('dashboard.donations', compact('allDonations', 'role'));
     }
 }

@@ -12,7 +12,8 @@
                 Overview
             </x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-            <x-dashboardnav href="" :active="request()->routeIs('donate.create')">
+            <x-dashboardnav href="{{ route('userdashboard.donations') }}"
+                            :active="request()->routeIs('userdashboard.donations')">
                 Donations
             </x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
@@ -49,14 +50,26 @@
                             {{ auth()->user()->created_at->format('M j, Y') }}
                         </time>
                     </div>
+                    <div class="flex flex-col justify-center">
+                        <p class="pt-4 text-white/60 text-xl">Total donations</p>
+                        <span class="text-3xl text-white">{{ $totalDonations }}</span>
+                    </div>
                 </section>
 
                 <section class="flex min-h-0 flex-col gap-4 rounded-xl bg-[#01283C] p-6 text-white">
-                    <h2 class="hbig">Donations</h2>
-                    <p class="text-xl text-white/75">
-                        Support cleaner oceans by making a donation.
-                    </p>
-                    <div class="mt-auto">
+                    <h2 class="hbig">Recent donations</h2>
+                    <ul class="mt-4 min-h-0 space-y-3 overflow-y-auto">
+                        @forelse ($donations as $donation)
+                            <li class="flex items-center justify-between gap-3 border-b border-white/10 pb-2 last:border-0">
+                                <span class="truncate">You</span>
+                                <span class="truncate">{{ $donation->currency }} {{ $donation->amount }}</span>
+                                <span class="truncate">{{ $donation->monthly ? 'Monthly' : 'One time' }}</span>
+                            </li>
+                        @empty
+                            <li class="text-white/60">No donations yet.</li>
+                        @endforelse
+                    </ul>
+                    <div class="mt-auto pt-3">
                         <a href="{{ route('donate.create') }}"
                            class="inline-flex rounded-lg border border-[#01cbe1]/40 px-5 py-2.5 text-sm font-medium text-[#01cbe1] transition hover:bg-[#01cbe1]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01cbe1]">
                             Make a donation
