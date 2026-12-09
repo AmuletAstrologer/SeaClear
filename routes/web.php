@@ -59,6 +59,13 @@ Route::get('/test', function () {
 })->name('test');
 
 
+
+//Test
+Route::get('/support', function () {
+    return view('inquire');
+})->name('inquire');
+
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

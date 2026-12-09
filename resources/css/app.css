@@ -3,6 +3,8 @@
 @import "components/headings.css" layer(components);
 @import "components/card.css" layer(components);
 @import "components/box.css" layer(components);
+@import "components/form.css" layer(components);
+@import "components/faq.css" layer(components);
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../**/*.blade.php';
