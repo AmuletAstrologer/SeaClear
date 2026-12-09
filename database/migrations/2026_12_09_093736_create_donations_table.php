@@ -16,6 +16,7 @@ return new class extends Migration {
             $table->decimal('amount', 10, 2);
             $table->string('currency', 3)->default('USD');
             $table->decimal('amount_eur', 10, 2)->nullable();
+            $table->boolean('monthly')->default(false);
             $table->timestamps();
         });
     }
