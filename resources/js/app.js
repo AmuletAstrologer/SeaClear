@@ -13,6 +13,9 @@ Alpine.data('projectMap', () => ({
     map: null,
     markers: [],
 
+    locationPickerMarker: null,
+    locationPickerControl: null,
+
     // MODALS
     modalOpen: false,
     addProjectModalOpen: false,
@@ -66,6 +69,106 @@ Alpine.data('projectMap', () => ({
         longitude: ''
     },
 
+
+
+// ADD CUSTOM LOCATION PICKER CONTROL
+    addLocationPickerControl() {
+
+        const LocationPicker = L.Control.extend({
+
+            options: {
+                position: 'topleft'
+            },
+
+            onAdd: (map) => {
+
+                const container = L.DomUtil.create(
+                    'div',
+                    'leaflet-bar seaclear-location-control'
+                );
+
+                const button = L.DomUtil.create(
+                    'button',
+                    'seaclear-location-button',
+                    container
+                );
+
+                button.type = 'button';
+                button.draggable = true;
+                button.title = 'Drag onto the map to select a location';
+                button.setAttribute(
+                    'aria-label',
+                    'Drag diver to select a project location'
+                );
+
+                button.innerHTML = '🤿';
+
+                // Prevent clicks on the control from moving the map.
+                L.DomEvent.disableClickPropagation(container);
+                L.DomEvent.disableScrollPropagation(container);
+
+                // START DRAGGING
+                L.DomEvent.on(button, 'dragstart', (event) => {
+
+                    event.dataTransfer.setData(
+                        'text/plain',
+                        'seaclear-location'
+                    );
+
+                    event.dataTransfer.effectAllowed = 'copy';
+
+                });
+
+                return container;
+            }
+        });
+
+        // ADD CONTROL TO MAP
+        this.locationPickerControl = new LocationPicker();
+        this.locationPickerControl.addTo(this.map);
+
+        // ALLOW DROPPING ON THE MAP
+        const mapElement = this.map.getContainer();
+
+        L.DomEvent.on(mapElement, 'dragover', (event) => {
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'copy';
+        });
+
+        // HANDLE DROP
+        L.DomEvent.on(mapElement, 'drop', async (event) => {
+
+            event.preventDefault();
+
+            // Only accept the diver control
+            if (event.dataTransfer.getData('text/plain') !== 'seaclear-location') {
+                return;
+            }
+
+            // GET COORDINATES FROM DROP POSITION
+            const point = this.map.mouseEventToContainerPoint(event);
+            const coordinates = this.map.containerPointToLatLng(point);
+
+            // FILL IN COORDINATES
+            this.newProject.latitude = coordinates.lat.toFixed(6);
+            this.newProject.longitude = coordinates.lng.toFixed(6);
+
+            // UPDATE MARKER
+            this.updateLocationMarker(
+                coordinates.lat,
+                coordinates.lng
+            );
+
+            // LOOK UP LOCATION NAME
+            await this.updateLocationFromCoordinates();
+
+            // OPEN ADD PROJECT FORM
+            this.addProjectModalOpen = true;
+        });
+
+    },
+
+
     // INITIALIZE MAP
     initMap(element) {
 
@@ -111,7 +214,145 @@ Alpine.data('projectMap', () => ({
             this.updateMarkerSizes();
         });
 
+        // ADD LOCATION PICKER CONTROL
+        this.addLocationPickerControl();
+
     },
+
+
+   // LOCATION NAME -> COORDINATES
+    async updateCoordinatesFromLocation() {
+
+        const location = this.newProject.location.trim();
+
+        if (!location) return;
+
+        try {
+            const params = new URLSearchParams({
+                q: location,
+                format: 'jsonv2',
+                limit: '1'
+            });
+
+            const response = await fetch(
+                `https://nominatim.openstreetmap.org/search?${params}`
+            );
+
+            if (!response.ok) {
+                throw new Error('Location search failed.');
+            }
+
+            const results = await response.json();
+
+            if (results.length === 0) {
+                alert('Location not found. Please try another name.');
+                return;
+            }
+
+            const result = results[0];
+
+            const latitude = Number(result.lat);
+            const longitude = Number(result.lon);
+
+            this.newProject.latitude = latitude.toFixed(6);
+            this.newProject.longitude = longitude.toFixed(6);
+
+            this.updateLocationMarker(latitude, longitude);
+
+            this.map.flyTo([latitude, longitude], 6, {
+                duration: 1.2
+            });
+
+        } catch (error) {
+            console.error('Geocoding error:', error);
+            alert('Could not find this location.');
+        }
+    },
+
+ // COORDINATES -> LOCATION NAME
+    async updateLocationFromCoordinates() {
+
+        const latitude = Number(this.newProject.latitude);
+        const longitude = Number(this.newProject.longitude);
+
+        if (
+            !Number.isFinite(latitude) ||
+            !Number.isFinite(longitude) ||
+            latitude < -90 ||
+            latitude > 90 ||
+            longitude < -180 ||
+            longitude > 180
+        ) {
+            return;
+        }
+
+        try {
+            const params = new URLSearchParams({
+                lat: latitude,
+                lon: longitude,
+                format: 'jsonv2'
+            });
+
+            const response = await fetch(
+                `https://nominatim.openstreetmap.org/reverse?${params}`
+            );
+
+            if (!response.ok) {
+                throw new Error('Reverse geocoding failed.');
+            }
+
+            const result = await response.json();
+            const address = result.address || {};
+
+            const place =
+                address.city ||
+                address.town ||
+                address.village ||
+                address.municipality ||
+                address.county ||
+                address.state;
+
+            const country = address.country;
+
+            this.newProject.location =
+                [place, country].filter(Boolean).join(', ') ||
+                result.display_name ||
+                '';
+
+            this.updateLocationMarker(latitude, longitude);
+
+        } catch (error) {
+            console.error('Reverse geocoding error:', error);
+            alert('Could not find a location for these coordinates.');
+        }
+    },
+
+
+// UPDATE TEMPORARY MAP MARKER
+    updateLocationMarker(latitude, longitude) {
+
+        const coordinates = [latitude, longitude];
+
+        if (this.locationPickerMarker) {
+
+            this.locationPickerMarker.setLatLng(coordinates);
+
+        } else {
+
+            this.locationPickerMarker = L.circleMarker(coordinates, {
+                radius: 11,
+                color: '#a5f3fc',
+                weight: 3,
+                fillColor: '#06b6d4',
+                fillOpacity: 0.8
+            }).addTo(this.map);
+
+            this.locationPickerMarker.bindTooltip(
+                'Selected project location'
+            );
+        }
+    },
+
 
     // CALCULATE MARKER SIZE
     markerRadius() {
@@ -256,6 +497,12 @@ Alpine.data('projectMap', () => ({
 
         // CREATE MAP MARKER
         this.addProjectMarker(project);
+
+        // REMOVE TEMPORARY LOCATION MARKER
+        if (this.locationPickerMarker) {
+            this.map.removeLayer(this.locationPickerMarker);
+            this.locationPickerMarker = null;
+        }
 
         // RESET FILTER
         this.filterStatus = 'All';

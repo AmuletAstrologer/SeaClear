@@ -60,3 +60,37 @@
 .leaflet-container {
     background: #020617;
 }
+
+
+
+/* SEACLEAR LOCATION PICKER CONTROL */
+
+.seaclear-location-control {
+    margin-top: 8px !important;
+}
+
+.seaclear-location-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    border: 1px solid #164e63 !important;
+    border-radius: 4px !important;
+
+    background: #020617 !important;
+    color: #67e8f9 !important;
+
+    font-size: 20px;
+    cursor: grab;
+}
+
+.seaclear-location-button:hover {
+    background: #164e63 !important;
+}
+
+.seaclear-location-button:active {
+    cursor: grabbing;
+}

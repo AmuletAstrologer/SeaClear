@@ -132,7 +132,7 @@
 
 
         {{-- FILTER AND ADD PROJECT --}}
-        <section class="mx-auto mt-8 w-full max-w-6xl rounded-xl border border-cyan-900 bg-slate-950 p-5 shadow-lg shadow-indigo-950/30">
+        <section class="mx-auto mt-8 w-full max-w-6xl rounded-xl border border-cyan-400 bg-slate-950 p-5 shadow-lg shadow-indigo-950/30">
 
             <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
 
@@ -182,7 +182,7 @@
             >
                 <article
                         @click="flyToProject(project)"
-                        class="group cursor-pointer rounded-xl border border-slate-800 bg-slate-900/70 p-6 text-left transition duration-300 hover:border-cyan-400 hover:bg-slate-900 hover:shadow-lg hover:shadow-cyan-950/30"
+                        class="group cursor-pointer rounded-xl border hover:border-slate-800 hover:bg-slate-900/70 p-6 text-left transition duration-300 border-cyan-400 bg-slate-900 shadow-lg shadow-cyan-950/30"
                 >
 
                     {{-- LOCATION AND YEAR --}}
@@ -193,7 +193,7 @@
                 ></span>
 
                         <span
-                                class="rounded-md bg-slate-800 px-2 py-1 text-xs text-slate-300"
+                                class="rounded-md bg-slate-800 px-2 py-1 text-xs text-white"
                                 x-text="project.year"
                         ></span>
                     </div>
@@ -206,7 +206,7 @@
 
                     {{-- PROJECT DESCRIPTION --}}
                     <p
-                            class="mt-2 text-sm leading-6 text-slate-400"
+                            class="mt-2 text-sm leading-6 text-white"
                             x-text="project.description"
                     ></p>
 
@@ -308,6 +308,7 @@
                                 x-model="newProject.location"
                                 required
                                 placeholder="e.g. Rotterdam, Netherlands"
+                                @change="updateCoordinatesFromLocation()"
                                 class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-cyan-400 focus:ring-cyan-400"
                         >
                     </div>
@@ -401,6 +402,7 @@
                                         step="any"
                                         required
                                         placeholder="e.g. 51.9244"
+                                        @change="updateLocationFromCoordinates()"
                                         class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-cyan-400 focus:ring-cyan-400"
                                 >
                             </div>
@@ -418,6 +420,7 @@
                                         step="any"
                                         required
                                         placeholder="e.g. 4.4777"
+                                        @change="updateLocationFromCoordinates()"
                                         class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-cyan-400 focus:ring-cyan-400"
                                 >
                             </div>
