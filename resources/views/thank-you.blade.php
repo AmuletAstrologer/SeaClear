@@ -15,8 +15,7 @@
                     </h1>
 
                     <p class="text-base leading-relaxed text-[#58707D] sm:text-lg">
-                        We've received your donation.<br>
-                        Together, we're creating a cleaner ocean.
+                        Your simulated donation of {{ $donation->currency }} {{ $donation->amount }} has been recorded.
                     </p>
 
                 </header>
@@ -42,15 +41,15 @@
 
                         {{-- Receipts --}}
                         <a
-                                href="{{ url('/receipts') }}"
+                                href="{{ route('userdashboard.donations') }}"
                                 class="group block border border-[#CAD8DE] bg-[#012B3C] p-5 text-white transition duration-200 hover:border-[#01CBE1] hover:bg-[#02394D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#01CBE1] sm:p-6"
                         >
                             <h2 class="mb-2 text-lg font-bold sm:text-xl">
-                                Receipts
+                                Your donations
                             </h2>
 
                             <p class="text-sm leading-relaxed sm:text-base">
-                                View your donation receipt.
+                                View your donation history.
                             </p>
                         </a>
 
