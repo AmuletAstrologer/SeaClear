@@ -21,6 +21,7 @@ body {
     --color-secondary: oklch(0.7707 0.1326 208.56);
     --color-input: oklch(0.8074 0.0209 229.11);
     --color-interactable: oklch(0.4585 0.0434 234.48);
+    --color-utilities: oklch(0.703 0 0);
 }
 
 
@@ -66,7 +67,6 @@ body {
 .leaflet-container {
     background: #020617;
 }
-
 
 
 /* SEACLEAR LOCATION PICKER CONTROL */
