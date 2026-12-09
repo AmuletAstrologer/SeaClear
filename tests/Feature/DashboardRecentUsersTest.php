@@ -71,7 +71,36 @@ test('users can view their own dashboard profile details', function () {
     $response->assertOk()
         ->assertSee('My Profile')
         ->assertSee('my-profile@example.com')
-        ->assertSee('Account information');
+        ->assertSee('Account information')
+        ->assertSee('Donations')
+        ->assertDontSee('Users');
+});
+
+test('users see only overview, donations, and profile on their dashboard', function () {
+    $user = User::factory()->create([
+        'name' => 'Dashboard User',
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('dashboard'))
+        ->assertRedirect(route('userdashboard'));
+
+    $this->get(route('userdashboard'))
+        ->assertOk()
+        ->assertSee('Welcome, Dashboard User!')
+        ->assertSee('Overview')
+        ->assertSee('Donations')
+        ->assertSee('Profile')
+        ->assertSee('Make a donation')
+        ->assertDontSee('Users');
+});
+
+test('users cannot access staff user management', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get(route('dashboard.users'))
+        ->assertForbidden();
 });
 
 test('users can update their own dashboard profile details', function () {

@@ -3,6 +3,7 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DonateController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserDashboardController;
 use Illuminate\Support\Facades\Route;
 
 // Home
@@ -54,17 +55,23 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    // Dashboard
+    // Support Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/dashboard/users', [DashboardController::class, 'users'])->name('dashboard.users');
 
     Route::get('/dashboard/edit', [DashboardController::class, 'showOwnDetails'])->name('dashboard.showowndetails');
-    Route::delete('/dashboard/users/{user}', [DashboardController::class, 'destroy'])->name('dashboard.delete');
-    Route::post('/dashboard/users/{user}/make-support', [DashboardController::class, 'makeSupport'])->name('dashboard.makesupport');
-    Route::get('/dashboard/users/{user}', [DashboardController::class, 'userdetails'])->name('dashboard.userdetails');
-    Route::patch('/dashboard/users/{user}', [DashboardController::class, 'edituserdetails'])->name('dashboard.useredithandler');
     Route::patch('/dashboard/edit', [DashboardController::class, 'ownUserEditHandler'])
         ->name('dashboard.ownuseredithandler');
+
+    Route::middleware('can:manage-users')->group(function () {
+        Route::get('/dashboard/users', [DashboardController::class, 'users'])->name('dashboard.users');
+        Route::delete('/dashboard/users/{user}', [DashboardController::class, 'destroy'])->name('dashboard.delete');
+        Route::post('/dashboard/users/{user}/make-support', [DashboardController::class, 'makeSupport'])->name('dashboard.makesupport');
+        Route::get('/dashboard/users/{user}', [DashboardController::class, 'userdetails'])->name('dashboard.userdetails');
+        Route::patch('/dashboard/users/{user}', [DashboardController::class, 'edituserdetails'])->name('dashboard.useredithandler');
+    });
+
+    // User Dashboard
+    Route::get('/userdashboard', [UserDashboardController::class, 'index'])->name('userdashboard');
 });
 
 require __DIR__.'/auth.php';

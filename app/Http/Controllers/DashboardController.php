@@ -10,7 +10,7 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index(): View
+    public function index(): View|RedirectResponse
     {
         $user = auth()->user();
 
@@ -29,9 +29,8 @@ class DashboardController extends Controller
 
             return view('supportdashboard', compact('role', 'users', 'totalUsers', 'staffCount'));
         }
-        $role = ucfirst($user->role);
 
-        return view('dashboard', compact('role'));
+        return redirect()->route('userdashboard');
     }
 
     public function users()
@@ -83,8 +82,6 @@ class DashboardController extends Controller
 
         return view('dashboard.userdetails', compact('user'));
     }
-
-
 
     public function showOwnDetails(Request $request): View
     {

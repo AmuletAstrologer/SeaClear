@@ -1,7 +1,7 @@
 <x-layout>
     <x-slot name="dashboard">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Support Dashboard') }}
+            {{ __('Dashboard') }}
         </h2>
     </x-slot>
 
@@ -12,11 +12,16 @@
             <x-dashboardnav href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">Overview
             </x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-            <x-dashboardnav href="{{ route('dashboard.users')}}">Users</x-dashboardnav>
-            <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
+            @if (in_array(auth()->user()->role, ['admin', 'support'], true))
+                <x-dashboardnav href="{{ route('dashboard.users') }}">Users</x-dashboardnav>
+                <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
+            @endif
             <x-dashboardnav href="">Donations</x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-            <x-dashboardnav href="{{route('dashboard.showowndetails')}}">Profile</x-dashboardnav>
+            <x-dashboardnav href="{{ route('dashboard.showowndetails') }}"
+                            :active="request()->routeIs('dashboard.showowndetails')">
+                Profile
+            </x-dashboardnav>
             <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
             <span class="text-white font-bold mt-6 text-2xl">{{ $role }}</span>
         </nav>
