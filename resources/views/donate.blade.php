@@ -5,7 +5,8 @@
             <div class="mx-auto max-w-2xl border-t-4 border-[#01CBE1] bg-white p-5 shadow-sm sm:p-8 md:p-10">
                 <div class="mb-8">
                     <h1 class="mb-4 text-3xl font-bold uppercase leading-tight tracking-tight sm:text-4xl md:text-5xl">
-                        Donate for<br>a clean ocean
+                        Donate for<br>
+                        a clean ocean
                     </h1>
                     <p class="text-base leading-relaxed text-[#58707D] sm:text-lg">
                         Help remove plastic from the ocean.<br>

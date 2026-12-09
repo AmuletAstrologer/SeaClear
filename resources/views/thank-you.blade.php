@@ -36,7 +36,7 @@
                             </h2>
 
                             <p class="text-sm leading-relaxed sm:text-base">
-                                View your impact.
+                                View your impact
                             </p>
                         </a>
 
@@ -50,7 +50,7 @@
                             </h2>
 
                             <p class="text-sm leading-relaxed sm:text-base">
-                                View your donation receipt.
+                                View your donation receipt
                             </p>
                         </a>
 
@@ -64,7 +64,7 @@
                             </h2>
 
                             <p class="text-sm leading-relaxed sm:text-base">
-                                Back to the ocean cleanup mission.
+                                Back to the ocean cleanup mission
                             </p>
                         </a>
 
