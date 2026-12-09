@@ -31,7 +31,7 @@
 
                 @if ($user && $pendingDonation)
                     <p class="mb-6 border-l-4 border-[#01CBE1] bg-[#F3F7F8] p-4 text-[#012B3C]">
-                        Review your donation details, then confirm your simulated donation.
+                        Review your donation details, then confirm your donation.
                     </p>
                 @endif
 
@@ -43,11 +43,13 @@
                     <fieldset class="grid grid-cols-2 gap-1 bg-[#F3F7F8] p-1">
                         <legend class="sr-only">Donation frequency</legend>
                         <label class="relative flex min-h-12 cursor-pointer items-center justify-center border border-[#CAD8DE] bg-white px-3 py-3 text-center font-semibold text-[#012B3C] transition hover:border-[#012B3C] has-[:checked]:border-[#012B3C] has-[:checked]:bg-[#012B3C] has-[:checked]:text-white focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#01CBE1]">
-                            <input class="peer sr-only" type="radio" name="frequency" value="one_time" @checked($frequency === 'one_time')>
+                            <input class="peer sr-only" type="radio" name="frequency"
+                                   value="one_time" @checked($frequency === 'one_time')>
                             <span>One-time</span>
                         </label>
                         <label class="relative flex min-h-12 cursor-pointer items-center justify-center border border-[#CAD8DE] bg-white px-3 py-3 text-center font-semibold text-[#012B3C] transition hover:border-[#012B3C] has-[:checked]:border-[#012B3C] has-[:checked]:bg-[#012B3C] has-[:checked]:text-white focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#01CBE1]">
-                            <input class="peer sr-only" type="radio" name="frequency" value="monthly" @checked($frequency === 'monthly')>
+                            <input class="peer sr-only" type="radio" name="frequency"
+                                   value="monthly" @checked($frequency === 'monthly')>
                             <span>Monthly</span>
                         </label>
                     </fieldset>
@@ -103,7 +105,9 @@
                         <div>
                             <select class="min-h-14 w-full border border-[#CAD8DE] bg-white px-4 py-3 text-base text-[#012B3C] outline-none transition focus:border-[#01CBE1] focus:ring-2 focus:ring-[#01CBE1]"
                                     id="region" name="region" required>
-                                <option value="" @selected(! is_string($region) || ! isset($regions[$region])) disabled>Choose which part of the world</option>
+                                <option value="" @selected(! is_string($region) || ! isset($regions[$region])) disabled>
+                                    Choose which part of the world
+                                </option>
                                 @foreach ($regions as $value => $label)
                                     <option value="{{ $value }}" @selected($region === $value)>{{ $label }}</option>
                                 @endforeach
@@ -144,14 +148,10 @@
                         </div>
                     </fieldset>
 
-                    <p class="text-sm text-[#58707D]">
-                        {{ $user ? 'This is a simulated payment.' : 'Continue to register or sign in before confirming your simulated donation.' }}
-                    </p>
-
                     {{-- Submit --}}
                     <button type="submit"
                             class="w-full min-h-14 border-2 border-[#01CBE1] bg-[#01CBE1] px-5 py-4 text-center text-base font-extrabold text-[#012B3C] transition hover:border-[#012B3C] hover:bg-[#012B3C] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#012B3C]"
-                            id="donate-button">{{ $user ? 'CONFIRM SIMULATED DONATION' : 'CONTINUE' }}
+                            id="donate-button">{{ $user ? 'CONFIRM DONATION' : 'CONTINUE' }}
                     </button>
 
                     @if ($errors->any())
@@ -181,7 +181,7 @@
                 const impactBottles = document.getElementById('impact-bottles');
                 const donateButton = document.getElementById('donate-button');
                 const action = donateButton.textContent.trim();
-                const formatNumber = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+                const formatNumber = new Intl.NumberFormat('en-US', {maximumFractionDigits: 2});
 
                 function update() {
                     const amount = Math.max(0, Number(amountInput.value) || 0);

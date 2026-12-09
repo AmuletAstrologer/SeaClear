@@ -15,7 +15,7 @@
                     </h1>
 
                     <p class="text-base leading-relaxed text-[#58707D] sm:text-lg">
-                        Your simulated donation of {{ $donation->currency }} {{ $donation->amount }} has been recorded.
+                        Your donation of {{ $donation->currency }} {{ $donation->amount }} has been recorded.
                     </p>
 
                 </header>
