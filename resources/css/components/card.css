@@ -243,6 +243,11 @@
     background-color: var(--color-input);
 }
 
+.card-utilities {
+    background-color: var(--color-utilities);
+}
+
 .background-offwhite {
     background-color: var(--color-background);
 }
+
