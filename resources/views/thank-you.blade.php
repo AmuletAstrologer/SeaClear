@@ -1,190 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<x-layout title="Thank you">
 
-    <title>Thank You | CleanSea</title>
+    <section class="bg-[#F3F7F8] text-[#012B3C]">
 
+        <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 md:px-12 lg:py-16">
 
-    <style>
-        :root {
-            --navy: #01283C;
-            --cyan: #01CBE1;
-            --light-blue: #B3C3CB;
-            --text: #26343B;
-            --white: #FFFFFF;
-        }
+            <div class="mx-auto max-w-3xl">
 
-        * {
-            box-sizing: border-box;
-        }
+                {{-- Heading --}}
+                <header class="mb-8">
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background: var(--white);
-            color: var(--navy);
-            font-family: Arial, Helvetica, sans-serif;
-        }
+                    <h1 class="mb-4 text-3xl font-bold uppercase leading-tight tracking-tight sm:text-4xl md:text-5xl">
+                        Thank you for<br>
+                        making a difference.
+                    </h1>
 
-        .thank-you-page {
-            width: min(100% - 64px, 1120px);
-            margin: 0 auto;
-            padding: 76px 0 90px;
-        }
+                    <p class="text-base leading-relaxed text-[#58707D] sm:text-lg">
+                        We've received your donation.<br>
+                        Together, we're creating a cleaner ocean.
+                    </p>
 
-        .thank-you-heading {
-            max-width: 900px;
-            margin-bottom: 48px;
-        }
+                </header>
 
-        .thank-you-heading h1 {
-            margin: 0 0 18px;
-            font-size: clamp(36px, 4vw, 58px);
-            line-height: 1.15;
-            font-weight: 800;
-            letter-spacing: -1.5px;
-            text-transform: uppercase;
-        }
+                {{-- Next steps --}}
+                <nav aria-label="Next steps">
 
-        .thank-you-heading p {
-            margin: 0;
-            color: var(--text);
-            font-size: 22px;
-            line-height: 1.6;
-        }
+                    <div class="grid grid-cols-1 gap-4">
 
-        .thank-you-links {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
+                        {{-- Your Impact --}}
+                        <a
+                                href="{{ url('/user-impact') }}"
+                                class="group block border border-[#CAD8DE] bg-[#012B3C] p-5 text-white transition duration-200 hover:border-[#01CBE1] hover:bg-[#02394D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#01CBE1] sm:p-6"
+                        >
+                            <h2 class="mb-2 text-lg font-bold text-[#01CBE1] sm:text-xl">
+                                Your Impact
+                            </h2>
 
-        .thank-you-card {
-            display: block;
-            padding: 30px 34px;
-            background: var(--navy);
-            border: none;
-            color: var(--white);
-            text-decoration: none;
-            transition: background 180ms ease, transform 180ms ease;
-        }
+                            <p class="text-sm leading-relaxed sm:text-base">
+                                View your impact.
+                            </p>
+                        </a>
 
-        .thank-you-card:first-child {
-            border: none;
-            padding: 30px 34px;
-        }
+                        {{-- Receipts --}}
+                        <a
+                                href="{{ url('/receipts') }}"
+                                class="group block border border-[#CAD8DE] bg-[#012B3C] p-5 text-white transition duration-200 hover:border-[#01CBE1] hover:bg-[#02394D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#01CBE1] sm:p-6"
+                        >
+                            <h2 class="mb-2 text-lg font-bold sm:text-xl">
+                                Receipts
+                            </h2>
 
-        .thank-you-card:hover,
-        .thank-you-card:focus-visible {
-            background: #01374F;
-            transform: translateY(-2px);
-            outline: none;
-            box-shadow: none;
-        }
+                            <p class="text-sm leading-relaxed sm:text-base">
+                                View your donation receipt.
+                            </p>
+                        </a>
 
-        .thank-you-card h2 {
-            margin: 0 0 10px;
-            font-size: 25px;
-            line-height: 1.3;
-            font-weight: 700;
-        }
+                        {{-- Home --}}
+                        <a
+                                href="{{ url('/') }}"
+                                class="group block border border-[#CAD8DE] bg-[#012B3C] p-5 text-white transition duration-200 hover:border-[#01CBE1] hover:bg-[#02394D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#01CBE1] sm:p-6"
+                        >
+                            <h2 class="mb-2 text-lg font-bold sm:text-xl">
+                                Home
+                            </h2>
 
-        .thank-you-card:first-child h2 {
-            color: var(--cyan);
-        }
+                            <p class="text-sm leading-relaxed sm:text-base">
+                                Back to the ocean cleanup mission.
+                            </p>
+                        </a>
 
-        .thank-you-card p {
-            margin: 0;
-            color: #F3F7F8;
-            font-size: 18px;
-            line-height: 1.5;
-        }
+                    </div>
 
-        @media (min-width: 1000px) {
-            .thank-you-page {
-                padding-top: 100px;
-            }
+                </nav>
 
-            .thank-you-heading {
-                margin-bottom: 54px;
-            }
+            </div>
 
-            .thank-you-links {
-                gap: 22px;
-            }
+        </div>
 
-            .thank-you-card {
-                padding: 32px 38px;
-            }
-
-            .thank-you-card:first-child {
-                padding: 32px 38px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .thank-you-page {
-                width: calc(100% - 36px);
-                padding: 42px 0;
-            }
-
-            .thank-you-heading h1 {
-                font-size: 34px;
-                letter-spacing: -0.8px;
-            }
-
-            .thank-you-heading p {
-                font-size: 17px;
-            }
-
-            .thank-you-card {
-                padding: 24px;
-            }
-
-            .thank-you-card h2 {
-                font-size: 21px;
-            }
-
-            .thank-you-card p {
-                font-size: 16px;
-            }
-        }
-    </style>
-
-</head>
-
-<body>
-<main class="thank-you-page">
-    <header class="thank-you-heading">
-        <h1>
-            Thank you for<br>
-            making a difference.
-        </h1>
-
-        <p>
-            We've received your donation.<br>
-            Together, we're creating a cleaner ocean.
-        </p>
-    </header>
-
-    <section class="thank-you-links" aria-label="Next steps">
-        <a class="thank-you-card" href="{{ url('/blabla') }}">
-            <h2>Your Impact</h2>
-            <p>View your impact.</p>
-        </a>
-
-        <a class="thank-you-card" href="{{ url('/receipts') }}">
-            <h2>Receipts</h2>
-            <p>View your donation receipt.</p>
-        </a>
-
-        <a class="thank-you-card" href="{{ url('/home') }}">
-            <h2>Home</h2>
-            <p>Back to the ocean cleanup mission.</p>
-        </a>
     </section>
-</main>
-</body>
-</html>
+
+</x-layout>
