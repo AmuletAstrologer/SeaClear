@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import "components/button.css" layer(components);
 @import "components/headings.css" layer(components);
+@import "components/card.css" layer(components);
 @import "components/box.css" layer(components);
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -14,4 +15,10 @@
     --color-secondary: oklch(0.7707 0.1326 208.56);
     --color-input: oklch(0.8074 0.0209 229.11);
     --color-interactable: oklch(0.4585 0.0434 234.48);
+    --color-utilities: oklch(0.703 0 0);
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
 }
