@@ -17,6 +17,13 @@ it('renders the about page and login navigation for guests', function () {
         ->assertSeeHtml('href="'.route('login').'"');
 });
 
+it('renders the public donation form for guests', function () {
+    $this->get(route('donate.create'))
+        ->assertOk()
+        ->assertSeeText('Continue to register or sign in')
+        ->assertSeeHtml('action="'.route('donate.store').'"');
+});
+
 it('renders a placeholder for unfinished navigation pages', function (string $route, string $title) {
     $response = $this->get(route($route));
 
@@ -26,6 +33,5 @@ it('renders a placeholder for unfinished navigation pages', function (string $ro
 })->with([
     ['impact', 'Impact'],
     ['projects', 'Projects'],
-    ['donation', 'Donation'],
     ['receipts', 'Receipts'],
 ]);
