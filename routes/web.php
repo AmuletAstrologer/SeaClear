@@ -35,7 +35,7 @@ Route::post('/donate', [DonateController::class, 'store'])
     ->name('donate.store');
 
 // Bedankpagina
-Route::view('/thank-you', 'thank-you')
+Route::get('/thank-you', [DonateController::class, 'thankYou'])
     ->name('donate.thank-you');
 
 Route::view('/user-impact', 'user-impact')
@@ -50,6 +50,18 @@ Route::get('/receipt', function () {
 Route::get('/test', function () {
     return view('test');
 })->name('test');
+
+
+
+//Test
+Route::get('/support', function () {
+    return view('inquire');
+})->name('inquire');
+
+Route::get('/supportdashboard', function () {
+    return view('supportdashboard');
+}) ->name('supportdashboard');
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -77,6 +89,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/userdashboard', [UserDashboardController::class, 'index'])->name('userdashboard');
     Route::get('/userdashboard/donations', [UserDashboardController::class, 'donations'])
         ->name('userdashboard.donations');
+    Route::patch('/userdashboard/donations/{donation}', [UserDashboardController::class, 'updateMonthlyDonation'])
+        ->whereNumber('donation')
+        ->name('userdashboard.donations.update');
 });
 
 require __DIR__.'/auth.php';
