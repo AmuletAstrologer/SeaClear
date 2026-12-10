@@ -69,6 +69,18 @@ Alpine.data('projectMap', () => ({
         longitude: ''
     },
 
+    editProjectModalOpen: false,
+
+    editProjectData: {
+        title: '',
+        location: '',
+        year: '',
+        status: 'Completed',
+        description: '',
+        result: '',
+        latitude: '',
+        longitude: ''
+    },
 
 
 // ADD CUSTOM LOCATION PICKER CONTROL
@@ -169,6 +181,7 @@ Alpine.data('projectMap', () => ({
     },
 
 
+
     // INITIALIZE MAP
     initMap(element) {
 
@@ -180,14 +193,9 @@ Alpine.data('projectMap', () => ({
         this.map = L.map(element, {
             center: [50, 10],
             zoom: 4,
-
-            // ZOOM LIMITS
             minZoom: 3,
             maxZoom: 19,
-
             scrollWheelZoom: true,
-
-            // WORLD BOUNDARIES
             maxBounds: worldBounds,
             maxBoundsViscosity: 1
         });
@@ -203,6 +211,9 @@ Alpine.data('projectMap', () => ({
                 bounds: worldBounds
             }
         ).addTo(this.map);
+
+        // LOAD SAVED PROJECTS FIRST
+        this.loadProjects();
 
         // ADD PROJECT MARKERS
         this.projects.forEach(project => {
@@ -220,7 +231,7 @@ Alpine.data('projectMap', () => ({
     },
 
 
-   // LOCATION NAME -> COORDINATES
+    // LOCATION NAME -> COORDINATES
     async updateCoordinatesFromLocation() {
 
         const location = this.newProject.location.trim();
@@ -366,7 +377,8 @@ Alpine.data('projectMap', () => ({
 
     },
 
-    // CREATE PROJECT MARKER
+
+// CREATE PROJECT MARKER
     addProjectMarker(project) {
 
         const radius = this.markerRadius();
@@ -407,11 +419,15 @@ Alpine.data('projectMap', () => ({
             this.openProject(project);
         });
 
+        // CONNECT MARKER TO ITS PROJECT
+        marker.project = project;
+
         this.markers.push(marker);
 
         return marker;
 
     },
+
 
     // UPDATE MARKER SIZES WHEN ZOOMING
     updateMarkerSizes() {
@@ -460,6 +476,163 @@ Alpine.data('projectMap', () => ({
 
     },
 
+    loadProjects() {
+        const savedProjects = localStorage.getItem('seaClearProjects');
+
+        if (savedProjects) {
+            this.projects = JSON.parse(savedProjects);
+        } else {
+            localStorage.setItem(
+                'seaClearProjects',
+                JSON.stringify(this.projects)
+            );
+        }
+    },
+
+    saveProjects() {
+        localStorage.setItem(
+            'seaClearProjects',
+            JSON.stringify(this.projects)
+        );
+    },
+
+    // OPEN EDIT PROJECT MODAL
+    openEditProject() {
+
+        const project = this.selectedProject;
+
+        if (!project) return;
+
+        this.editProjectData = {
+            title: project.title,
+            location: project.location,
+            year: project.year,
+            status: project.status,
+            description: project.description,
+            result: project.result,
+            latitude: project.coordinates[0],
+            longitude: project.coordinates[1]
+        };
+
+        this.editProjectModalOpen = true;
+
+    },
+
+
+    // UPDATE EDIT PROJECT COORDINATES FROM LOCATION NAME
+    async updateEditCoordinatesFromLocation() {
+
+        const location = this.editProjectData.location.trim();
+
+        if (!location) {
+            alert('Please enter a location.');
+            return false;
+        }
+
+        try {
+
+            const params = new URLSearchParams({
+                q: location,
+                format: 'jsonv2',
+                limit: '1'
+            });
+
+            const response = await fetch(
+                `https://nominatim.openstreetmap.org/search?${params}`
+            );
+
+            if (!response.ok) {
+                throw new Error('Location search failed.');
+            }
+
+            const results = await response.json();
+
+            if (results.length === 0) {
+                alert('Location not found. Please try another name.');
+                return false;
+            }
+
+            const result = results[0];
+
+            // UPDATE EDIT FORM COORDINATES
+            this.editProjectData.latitude = Number(result.lat).toFixed(6);
+            this.editProjectData.longitude = Number(result.lon).toFixed(6);
+
+            return true;
+
+        } catch (error) {
+
+            console.error('Geocoding error:', error);
+            alert('Could not find this location.');
+
+            return false;
+        }
+
+    },
+
+
+// SAVE PROJECT EDITS
+    async saveProjectEdits() {
+
+        // FIND COORDINATES USING THE LOCATION NAME
+        const locationFound = await this.updateEditCoordinatesFromLocation();
+
+        if (!locationFound) return;
+
+        const latitude = parseFloat(this.editProjectData.latitude);
+        const longitude = parseFloat(this.editProjectData.longitude);
+
+        // VALIDATE COORDINATES
+        if (
+            !Number.isFinite(latitude) ||
+            !Number.isFinite(longitude) ||
+            latitude < -90 ||
+            latitude > 90 ||
+            longitude < -180 ||
+            longitude > 180
+        ) {
+            alert('Please enter valid map coordinates.');
+            return;
+        }
+
+        // UPDATE EXISTING PROJECT
+        Object.assign(this.selectedProject, {
+            title: this.editProjectData.title,
+            location: this.editProjectData.location,
+            year: String(this.editProjectData.year),
+            status: this.editProjectData.status,
+            description: this.editProjectData.description,
+            result: this.editProjectData.result,
+            coordinates: [latitude, longitude]
+        });
+
+        // FIND THE MARKER CONNECTED TO THIS PROJECT
+        const marker = this.markers.find(marker =>
+            marker.project === this.selectedProject
+        );
+
+        if (marker) {
+            marker.setLatLng([latitude, longitude]);
+            marker.setTooltipContent(this.selectedProject.location);
+        }
+
+        // MOVE MAP TO UPDATED PROJECT LOCATION
+        this.map.flyTo(
+            [latitude, longitude],
+            Math.max(this.map.getZoom(), 6),
+            { duration: 1.2 }
+        );
+
+        // SAVE TO LOCAL STORAGE
+        this.saveProjects();
+
+        // CLOSE MODALS
+        this.editProjectModalOpen = false;
+        this.modalOpen = true;
+
+    },
+
+
     // ADD NEW PROJECT
     addProject() {
 
@@ -494,6 +667,8 @@ Alpine.data('projectMap', () => ({
 
         // ADD TO PROJECT ARRAY
         this.projects.push(project);
+
+        this.saveProjects();
 
         // CREATE MAP MARKER
         this.addProjectMarker(project);
