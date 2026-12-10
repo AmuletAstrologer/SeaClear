@@ -1,74 +1,97 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DonateController;
-use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserDashboardController;
+use Illuminate\Support\Facades\Route;
 
-
-//Dashboard
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
-
-//Home
+// Home
 Route::get('/', function () {
     return view('home');
 })->name('home');
 
-//About
+// About
 Route::get('/about', function () {
     return view('about');
 })->name('about');
 
-//Impact
+// Impact
 Route::get('/impact', function () {
     return view('impact');
 })->name('impact');
 
-//Projects
+// Projects
 Route::get('/project', function () {
     return view('project');
 })->name('project');
 
-//Donatieformulier tonen
+// Donatieformulier tonen
 Route::get('/donate', [DonateController::class, 'create'])
     ->name('donate.create');
 
-//Donatieformulier verwerken
+// Donatieformulier verwerken
 Route::post('/donate', [DonateController::class, 'store'])
     ->name('donate.store');
 
-//Bedankpagina
-Route::view('/thank-you', 'thank-you')
+// Bedankpagina
+Route::get('/thank-you', [DonateController::class, 'thankYou'])
     ->name('donate.thank-you');
 
 Route::view('/user-impact', 'user-impact')
     ->name('user-impact');
 
-
-//Receipts
+// Receipts
 Route::get('/receipt', function () {
     return view('receipt');
 })->name('receipt');
 
-
-//Test
+// Test
 Route::get('/test', function () {
     return view('test');
 })->name('test');
+
+
+
+//Test
+Route::get('/support', function () {
+    return view('inquire');
+})->name('inquire');
+
+Route::get('/supportdashboard', function () {
+    return view('supportdashboard');
+}) ->name('supportdashboard');
 
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    // Support Dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/dashboard/edit', [DashboardController::class, 'showOwnDetails'])->name('dashboard.showowndetails');
+    Route::patch('/dashboard/edit', [DashboardController::class, 'ownUserEditHandler'])
+        ->name('dashboard.ownuseredithandler');
+
+    Route::middleware('can:manage-users')->group(function () {
+        Route::get('/dashboard/users', [DashboardController::class, 'users'])->name('dashboard.users');
+        Route::delete('/dashboard/users/{user}', [DashboardController::class, 'destroy'])->name('dashboard.delete');
+        Route::post('/dashboard/users/{user}/make-support', [DashboardController::class, 'makeSupport'])
+            ->middleware('can:manage-user-roles')
+            ->name('dashboard.makesupport');
+        Route::get('/dashboard/users/{user}', [DashboardController::class, 'userdetails'])->name('dashboard.userdetails');
+        Route::patch('/dashboard/users/{user}', [DashboardController::class, 'edituserdetails'])->name('dashboard.useredithandler');
+        Route::get('/dashboard/donations', [DashboardController::class, 'donations'])->name('dashboard.donations');
+    });
+
+    // User Dashboard
+    Route::get('/userdashboard', [UserDashboardController::class, 'index'])->name('userdashboard');
+    Route::get('/userdashboard/donations', [UserDashboardController::class, 'donations'])
+        ->name('userdashboard.donations');
+    Route::patch('/userdashboard/donations/{donation}', [UserDashboardController::class, 'updateMonthlyDonation'])
+        ->whereNumber('donation')
+        ->name('userdashboard.donations.update');
 });
 
-//Route::middleware(['auth', 'admin'])->group(function () {
-//    Route::post('/projects', [ProjectController::class, 'store']);
-//    Route::put('/projects/{project}', [ProjectController::class, 'update']);
-//});
-
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

@@ -174,6 +174,8 @@
                 </div>
 
                 {{-- ADD PROJECT BUTTON --}}
+                @auth
+                    @if (auth()->user()->role == "admin")
                 <button
                         type="button"
                         @click="addProjectModalOpen = true"
@@ -181,6 +183,8 @@
                 >
                     + Add new location
                 </button>
+                    @endauth
+                @endif
 
             </div>
 

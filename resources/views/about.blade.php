@@ -35,7 +35,7 @@
 
         {{-- PAST PROJECTS --}}
         <section
-                x-data="{ openProject: '' }"
+                x-data="{ openProject: 'sweden' }"
                 class="relative mx-auto w-full max-w-6xl overflow-hidden border-2 border-cyan-400 bg-gray-700 p-4 shadow-xl shadow-indigo-950/40 sm:p-6 lg:p-8">
 
             <h2 class="text-2xl font-semibold text-cyan-300 sm:text-3xl md:text-4xl">
@@ -80,21 +80,37 @@
                         </svg>
 
                     </button>
-
                     {{-- Project Description --}}
                     <div
                             x-show="openProject === 'sweden'"
                             x-transition
-                            class="border-t-2 border-white px-4 py-3 text-sm leading-6 text-slate-950 sm:px-6 sm:py-4 sm:text-base sm:leading-7">
+                            class="border-t-2 border-white px-4 py-5 sm:px-6 sm:py-6">
 
-                        <p>
-                            In Stockholm last summer, Sea Clear removed 3.000 tons of trash from the water.
-                        </p>
+                        <div class="grid grid-cols-1 items-center gap-6 md:grid-cols-2">
 
-                        <p>
-                            Sea Clear thanks its supporters in the background for their continuous help. Just 500 people alone have helped out, not only with donations but also with their labour.
-                        </p>
+                            {{-- Project Image --}}
+                            <div class="overflow-hidden rounded-xl border-2 border-white">
+                                <img
+                                        src="{{ asset('images/projects/sweden.jpg') }}"
+                                        alt="Sea Clear cleaning the waters in Stockholm"
+                                        class="h-56 w-full object-cover sm:h-72 md:h-80">
+                            </div>
 
+                            {{-- Description --}}
+                            <div class="space-y-4 text-base leading-8 text-slate-950 sm:text-lg sm:leading-9">
+
+                                <p>
+                                    In Stockholm last summer, Sea Clear removed 3,000 tons of trash from the water.
+                                </p>
+
+                                <p>
+                                    Sea Clear thanks its supporters in the background for their continuous help.
+                                    Just 500 people alone have helped out, not only with donations but also with their labour.
+                                </p>
+
+                            </div>
+
+                        </div>
                     </div>
 
                 </div>
@@ -138,17 +154,38 @@
                     </button>
 
                     {{-- Project Description --}}
+                    {{-- Project Description --}}
                     <div
                             x-show="openProject === 'amsterdam'"
                             x-transition
-                            class="border-t-2 border-white px-4 py-3 text-sm leading-6 text-slate-950 sm:px-6 sm:py-4 sm:text-base sm:leading-7">
+                            class="border-t-2 border-white px-4 py-5 sm:px-6 sm:py-6">
 
-                        <p>
-                            Last month, Amsterdam proudly announced the start of their canal cleaning  iniative orginised by 10 year member, Jan Kan.
-                            Jan wanted do something for the city he loved, so he reached out to Sea Clear and got together this wonderful idea
-                        </p>
+                        <div class="grid grid-cols-1 items-center gap-6 md:grid-cols-2">
 
+                            {{-- Project Image --}}
+                            <div class="overflow-hidden rounded-xl border-2 border-white">
+                                <img
+                                        src="{{ asset('images/projects/amsterdam.jpg') }}"
+                                        alt="Canal cleaning project in Amsterdam"
+                                        class="h-56 w-full object-cover sm:h-72 md:h-80">
+                            </div>
 
+                            {{-- Description --}}
+                            <div class="space-y-4 text-base leading-8 text-slate-950 sm:text-lg sm:leading-9">
+
+                                <p>
+                                    Last month, Amsterdam proudly announced the start of their canal cleaning initiative,
+                                    organised by 10-year member Jan Kan.
+                                </p>
+
+                                <p>
+                                    Jan wanted to do something for the city he loved, so he reached out to Sea Clear
+                                    and brought together this wonderful idea.
+                                </p>
+
+                            </div>
+
+                        </div>
                     </div>
 
                 </div>
@@ -195,16 +232,34 @@
                     <div
                             x-show="openProject === 'england'"
                             x-transition
-                            class="border-t-2 border-white px-4 py-3 text-sm leading-6 text-slate-950 sm:px-6 sm:py-4 sm:text-base sm:leading-7">
+                            class="border-t-2 border-white px-4 py-5 sm:px-6 sm:py-6">
 
-                        <p>
-                            Scotland yard announced a joined venture with Sea Clear to help clear out the beaches of England.
-                        </p>
+                        <div class="grid grid-cols-1 items-center gap-6 md:grid-cols-2">
 
-                        <p>
-                            As well as the oppertuinity to expand Sea Clear’s reach to the wonderful reaches of the United Kingdom!
-                        </p>
+                            {{-- Project Image --}}
+                            <div class="overflow-hidden rounded-xl border-2 border-white">
+                                <img
+                                        src="{{ asset('images/projects/england.jpg') }}"
+                                        alt="Sea Clear beach cleaning project in England"
+                                        class="h-56 w-full object-cover sm:h-72 md:h-80">
+                            </div>
 
+                            {{-- Description --}}
+                            <div class="space-y-4 text-base leading-8 text-slate-950 sm:text-lg sm:leading-9">
+
+                                <p>
+                                    Scotland Yard announced a joint venture with Sea Clear to help clean up
+                                    the beaches of England.
+                                </p>
+
+                                <p>
+                                    This also provides an opportunity to expand Sea Clear's reach
+                                    throughout the wonderful United Kingdom!
+                                </p>
+
+                            </div>
+
+                        </div>
                     </div>
 
                 </div>
