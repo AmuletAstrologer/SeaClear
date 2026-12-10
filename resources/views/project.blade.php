@@ -11,6 +11,7 @@
             @keydown.escape.window="
             modalOpen = false;
             addProjectModalOpen = false;
+            editProjectModalOpen = false;
         "
             class="px-4 py-8 sm:px-6 sm:py-10 lg:px-8"
     >
@@ -86,7 +87,10 @@
                                   x-text="selectedProject?.year"></span>
 
                             <span
-                                    class="rounded-md bg-emerald-900/50 px-3 py-1 text-sm font-semibold text-emerald-300"
+                                    class="rounded-md px-3 py-1 text-sm font-semibold"
+                                    :class="selectedProject?.status === 'Completed'
+        ? 'bg-emerald-900/50 text-emerald-300'
+        : 'bg-amber-900/50 text-amber-300'"
                                     x-text="selectedProject?.status"
                             ></span>
                         </div>
@@ -117,6 +121,19 @@
 
                     {{-- MODAL FOOTER --}}
                     <div class="border-t border-slate-700 px-5 py-3 text-right sm:px-6">
+
+                        @auth
+                            @if(auth()->user()->role == "admin" )
+                                <button
+                                        type="button"
+                                        @click="openEditProject()"
+                                        class="rounded-md border border-cyan-400 px-5 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500 hover:text-slate-950"
+                                >
+                                    Edit project
+                                </button>
+                            @endif
+                        @endauth
+
                         <button
                                 @click="modalOpen = false"
                                 class="rounded-md bg-cyan-500 px-5 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
@@ -457,6 +474,195 @@
 
             </div>
 
+        </div>
+
+        {{-- EDIT PROJECT MODAL --}}
+        <div
+                x-show="editProjectModalOpen"
+                x-transition.opacity
+                x-cloak
+                @click.self="editProjectModalOpen = false"
+                class="fixed inset-0 z-[2200] flex items-center justify-center overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-sm"
+        >
+            <div
+                    x-show="editProjectModalOpen"
+                    x-transition
+                    class="my-auto w-full max-w-xl overflow-hidden rounded-xl border-2 border-cyan-400 bg-slate-900 shadow-2xl shadow-cyan-950/40"
+            >
+
+                {{-- HEADER --}}
+                <div class="flex items-center justify-between bg-cyan-500 px-5 py-4">
+                    <h2 class="text-xl font-bold text-slate-950">
+                        Edit Project
+                    </h2>
+
+                    <button
+                            type="button"
+                            @click="editProjectModalOpen = false"
+                            class="rounded-full p-2 text-slate-950 transition hover:bg-cyan-400"
+                    >
+                        ✕
+                    </button>
+                </div>
+
+                {{-- FORM --}}
+                <form
+                        @submit.prevent="saveProjectEdits()"
+                        class="space-y-4 p-5 sm:p-6"
+                >
+
+                    <div>
+                        <label class="mb-1 block text-sm font-medium text-cyan-300">
+                            Project title
+                        </label>
+
+                        <input
+                                type="text"
+                                x-model="editProjectData.title"
+                                required
+                                class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-cyan-400 focus:ring-cyan-400"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-sm font-medium text-cyan-300">
+                            Location
+                        </label>
+
+                        <input
+                                type="text"
+                                x-model="editProjectData.location"
+                                required
+                                class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-cyan-400 focus:ring-cyan-400"
+                        >
+                    </div>
+
+                    <div class="grid gap-4 sm:grid-cols-2">
+
+                        <div>
+                            <label class="mb-1 block text-sm font-medium text-cyan-300">
+                                Year
+                            </label>
+
+                            <input
+                                    type="number"
+                                    x-model="editProjectData.year"
+                                    min="2000"
+                                    max="2100"
+                                    required
+                                    class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-cyan-400 focus:ring-cyan-400"
+                            >
+                        </div>
+
+                        <div>
+                            <label class="mb-1 block text-sm font-medium text-cyan-300">
+                                Status
+                            </label>
+
+                            <select
+                                    x-model="editProjectData.status"
+                                    class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-cyan-400 focus:ring-cyan-400"
+                            >
+                                <option value="Completed">Completed</option>
+                                <option value="In Progress">In Progress</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-sm font-medium text-cyan-300">
+                            Description
+                        </label>
+
+                        <textarea
+                                x-model="editProjectData.description"
+                                required
+                                rows="3"
+                                class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-cyan-400 focus:ring-cyan-400"
+                        ></textarea>
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-sm font-medium text-cyan-300">
+                            Project results
+                        </label>
+
+                        <textarea
+                                x-model="editProjectData.result"
+                                required
+                                rows="2"
+                                class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-cyan-400 focus:ring-cyan-400"
+                        ></textarea>
+                    </div>
+
+                    {{-- COORDINATES --}}
+                    <div class="border-t border-slate-700 pt-4">
+
+                        <h3 class="mb-2 font-semibold text-cyan-300">
+                            Map Coordinates
+                        </h3>
+
+                        <div class="grid gap-4 sm:grid-cols-2">
+
+                            <div>
+                                <label class="mb-1 block text-sm text-slate-300">
+                                    Latitude
+                                </label>
+
+                                <input
+                                        type="number"
+                                        x-model="editProjectData.latitude"
+                                        min="-90"
+                                        max="90"
+                                        step="any"
+                                        required
+                                        class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-cyan-400 focus:ring-cyan-400"
+                                >
+                            </div>
+
+                            <div>
+                                <label class="mb-1 block text-sm text-slate-300">
+                                    Longitude
+                                </label>
+
+                                <input
+                                        type="number"
+                                        x-model="editProjectData.longitude"
+                                        min="-180"
+                                        max="180"
+                                        step="any"
+                                        required
+                                        class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-cyan-400 focus:ring-cyan-400"
+                                >
+                            </div>
+
+                        </div>
+                    </div>
+
+                    {{-- BUTTONS --}}
+                    <div class="flex justify-end gap-3 border-t border-slate-700 pt-4">
+
+                        <button
+                                type="button"
+                                @click="editProjectModalOpen = false"
+                                class="rounded-md border border-slate-600 px-5 py-2 text-sm font-semibold text-slate-300 transition hover:bg-slate-800"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                                type="submit"
+                                class="rounded-md bg-cyan-500 px-5 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
+                        >
+                            Save changes
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
         </div>
 
     </div>
