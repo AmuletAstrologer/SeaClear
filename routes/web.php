@@ -58,6 +58,10 @@ Route::get('/support', function () {
     return view('inquire');
 })->name('inquire');
 
+Route::get('/supportdashboard', function () {
+    return view('supportdashboard');
+}) ->name('supportdashboard');
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

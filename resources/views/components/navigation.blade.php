@@ -22,6 +22,12 @@
                     </x-laravel.nav-link>
                 @endauth
 
+{{--                    @auth--}}
+{{--                        <x-laravel.nav-link :href="route('supportdashboard')" :active="request()->routeIs('dashboard')">--}}
+{{--                            {{ __('Supportdashboard') }}--}}
+{{--                        </x-laravel.nav-link>--}}
+{{--                    @endauth--}}
+
                 <x-laravel.nav-link :href="route('about')" :active="request()->routeIs('about')">
                     {{ __('About') }}
                 </x-laravel.nav-link>
@@ -158,6 +164,12 @@
                     {{ __('Dashboard') }}
                 </x-laravel.responsive-nav-link>
             @endauth
+
+{{--                @auth--}}
+{{--                    <x-laravel.nav-link :href="route('supportdashboard')" :active="request()->routeIs('dashboard')">--}}
+{{--                        {{ __('Supportdashboard') }}--}}
+{{--                    </x-laravel.nav-link>--}}
+{{--                @endauth--}}
 
             <x-laravel.responsive-nav-link :href="route('about')" :active="request()->routeIs('about')">
                 {{ __('About') }}
