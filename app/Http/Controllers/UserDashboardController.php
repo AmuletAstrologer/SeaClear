@@ -14,12 +14,14 @@ class UserDashboardController extends Controller
         $user = $request->user();
         $role = ucfirst($user->role);
         $totalDonations = $user->donations()->count();
+        $totalDonated = (float) ($user->donations()->sum('amount_eur') ?? 0);
+        $bottlesRemoved = (int) floor($totalDonated * 53);
         $donations = $user->donations()
             ->latest()
             ->limit(5)
             ->get(['id', 'amount', 'currency', 'monthly', 'created_at']);
 
-        return view('userdashboard', compact('role', 'totalDonations', 'donations'));
+        return view('userdashboard', compact('role', 'totalDonations', 'bottlesRemoved', 'donations'));
     }
 
     public function donations(Request $request): View
@@ -56,5 +58,13 @@ class UserDashboardController extends Controller
 
         return redirect()->route('userdashboard.donations')
             ->with('monthly_donation_updated', true);
+    }
+
+    public function impact()
+    {
+        $user = auth()->user();
+        $role = ucfirst($user->role);
+
+        return view('userdashboard.impact', compact('role'));
     }
 }
