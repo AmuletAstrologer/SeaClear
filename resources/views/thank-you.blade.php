@@ -27,7 +27,7 @@
 
                         {{-- Your Impact --}}
                         <a
-                                href="{{ url('/user-impact') }}"
+                                href="{{ route('impact') }}"
                                 class="group block border border-[#CAD8DE] bg-[#012B3C] p-5 text-white transition duration-200 hover:border-[#01CBE1] hover:bg-[#02394D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#01CBE1] sm:p-6"
                         >
                             <h2 class="mb-2 text-lg font-bold text-[#01CBE1] sm:text-xl">

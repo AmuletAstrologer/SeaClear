@@ -7,24 +7,10 @@
 
 
     <div class="bg-gray-100 flex h-[calc(100dvh-4rem)] items-stretch gap-5 px-4 pt-6 pb-2 sm:px-6 lg:px-8">
-        <nav class="flex h-full w-56 shrink-0 flex-col justify-evenly rounded-xl bg-[#01283C] px-6 py-8">
-            <x-laravel.application-logo></x-laravel.application-logo>
-            <x-dashboardnav href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">Overview
-            </x-dashboardnav>
-            <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-            <x-dashboardnav href="{{ route('dashboard.users') }}" :active="request()->routeIs('dashboard.users')">
-                Users
-            </x-dashboardnav>
-            <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-            <x-dashboardnav href="{{route('dashboard.donations')}}">Donations</x-dashboardnav>
-            <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-            <x-dashboardnav href="{{route('dashboard.showowndetails')}}">Profile</x-dashboardnav>
-            <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-            <span class="text-white font-bold mt-6 text-2xl">{{ $role }}</span>
-        </nav>
-        <main class="flex h-full min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto py-4">
+        <x-dashboard-sidebar :role="$role" />
+        <main class="flex h-full min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-hidden">
             <section
-                    class="flex shrink-0 flex-col gap-4 rounded-xl bg-[#01283C] p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+                    class="dashboard-panel flex shrink-0 flex-col gap-4 rounded-xl p-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h1 class="hbig">Users</h1>
                     <p class="mt-2 text-xl text-white/75">Manage all registered users on the platform here.</p>
@@ -32,8 +18,8 @@
                 <span class="text-xl text-white/60">{{ $allUsers->count() }} user(s)</span>
             </section>
 
-            <section class="min-h-0 rounded-xl bg-[#01283C] p-4 text-white sm:p-6">
-                <div class="overflow-x-auto">
+            <section class="dashboard-panel flex min-h-[12rem] flex-1 flex-col rounded-xl p-4 sm:p-6">
+                <div class="min-h-0 flex-1 overflow-auto">
                     <table class="w-full min-w-[36rem] text-left">
                         <thead>
                         <tr class="border-b border-white/15 text-sm uppercase tracking-wide text-white/60">
@@ -53,29 +39,29 @@
 
                                 <td class="px-4 py-4">
                                     <div class="flex flex-wrap items-center gap-2">
+                                        <a href="{{ route('dashboard.userdetails', ['user' => $user->id]) }}"
+                                           class="rounded-lg border border-[#01283C] bg-[#01283C]/5 px-3 py-1.5 text-sm font-medium text-[#01283C] transition hover:bg-[#01283C]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01283C]">
+                                            View
+                                        </a>
                                         @if(auth()->user()->role == 'admin')
+                                        <form action="{{ route('dashboard.makesupport', ['user' => $user->id]) }}"
+                                              method="POST">
+                                            @csrf
+                                            <button type="submit"
+                                                    class="rounded-lg border border-green-800/50 bg-green-50 px-3 py-1.5 text-sm font-medium text-green-900 transition hover:bg-green-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800">
+                                                Make support
+                                            </button>
+                                        </form>
                                         <form action="{{ route('dashboard.delete', ['user' => $user->id]) }}"
                                               method="POST">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"
-                                                    class="rounded-lg border border-red-400/40 px-3 py-1.5 text-sm text-red-200 transition hover:bg-red-400/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-300">
+                                                    class="rounded-lg border border-red-800/50 bg-red-50 px-3 py-1.5 text-sm font-medium text-red-900 transition hover:bg-red-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800">
                                                 Delete
                                             </button>
                                         </form>
-                                        <form action="{{ route('dashboard.makesupport', ['user' => $user->id]) }}"
-                                              method="POST">
-                                            @csrf
-                                            <button type="submit"
-                                                    class="rounded-lg border border-green-400/40 px-3 py-1.5 text-sm text-green-300 transition hover:bg-green-400/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-300">
-                                                Make support
-                                            </button>
-                                        </form>
                                         @endif
-                                        <a href="{{ route('dashboard.userdetails', ['user' => $user->id]) }}"
-                                           class="rounded-lg border border-[#01cbe1]/40 px-3 py-1.5 text-sm text-[#01cbe1] transition hover:bg-[#01cbe1]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01cbe1]">
-                                            View
-                                        </a>
                                     </div>
                                 </td>
                             </tr>

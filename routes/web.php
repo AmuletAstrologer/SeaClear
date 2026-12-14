@@ -2,15 +2,13 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DonateController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserDashboardController;
 use Illuminate\Support\Facades\Route;
 
 // Home
-Route::get('/', function () {
-    return view('home');
-})->name('home');
-
+Route::get('/', [HomeController::class, 'index'])->name('home');
 // About
 Route::get('/about', function () {
     return view('about');
@@ -51,17 +49,10 @@ Route::get('/test', function () {
     return view('test');
 })->name('test');
 
-
-
-//Test
+// Test
 Route::get('/support', function () {
     return view('inquire');
 })->name('inquire');
-
-Route::get('/supportdashboard', function () {
-    return view('supportdashboard');
-}) ->name('supportdashboard');
-
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -69,6 +60,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     // Support Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/supportdashboard', [DashboardController::class, 'index'])->name('supportdashboard');
 
     Route::get('/dashboard/edit', [DashboardController::class, 'showOwnDetails'])->name('dashboard.showowndetails');
     Route::patch('/dashboard/edit', [DashboardController::class, 'ownUserEditHandler'])
@@ -92,6 +84,8 @@ Route::middleware('auth')->group(function () {
     Route::patch('/userdashboard/donations/{donation}', [UserDashboardController::class, 'updateMonthlyDonation'])
         ->whereNumber('donation')
         ->name('userdashboard.donations.update');
+
+    Route::get('/impact', [UserDashboardController::class, 'impact'])->name('impact');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
