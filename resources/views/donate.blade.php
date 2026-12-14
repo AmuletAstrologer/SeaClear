@@ -223,4 +223,6 @@
             })();
         </script>
     @endpush
+
+    @include('profile.partials.footer')
 </x-app-layout>

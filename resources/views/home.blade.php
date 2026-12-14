@@ -288,5 +288,7 @@
         </div>
 
     </section>
+    @include('profile.partials.footer')
+
 
 </x-layout>

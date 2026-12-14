@@ -705,6 +705,8 @@
         </div>
 
     </div>
+    @include('profile.partials.footer')
+
 
 </x-app-layout>
 
