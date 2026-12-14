@@ -83,8 +83,7 @@
                 <div
                         x-show="modalOpen"
                         x-transition
-                        class="relative w-full max-w-lg overflow-hidden rounded-xl border-2 border-cyan-400 bg-white shadow-2xl shadow-slate-300/60"
-                >
+                        class="relative w-full max-w-lg overflow-hidden rounded-xl border-2 border-cyan-400 bg-white shadow-none">
 
                     {{-- MODAL HEADER --}}
                     <div class="flex items-center justify-between gap-4 bg-cyan-500 px-5 py-4 sm:px-6">
@@ -705,6 +704,5 @@
         </div>
 
     </div>
-
 </x-app-layout>
 
