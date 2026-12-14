@@ -120,7 +120,8 @@ class DashboardController extends Controller
         $role = ucfirst($user->role);
 
         $allDonations = Donation::all();
+        $paymentMethods = Donation::PAYMENT_METHODS;
 
-        return view('dashboard.donations', compact('allDonations', 'role'));
+        return view('dashboard.donations', compact('allDonations', 'role', 'paymentMethods'));
     }
 }
