@@ -3,6 +3,7 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DonateController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SupportController;
 use App\Http\Controllers\UserDashboardController;
 use Illuminate\Support\Facades\Route;
 
@@ -52,15 +53,19 @@ Route::get('/test', function () {
 })->name('test');
 
 
-
 //Test
 Route::get('/support', function () {
     return view('inquire');
 })->name('inquire');
 
+
+Route::post('/support', [SupportController::class, 'store'])
+    ->name('support.store')
+    ->middleware('auth');
+
 Route::get('/supportdashboard', function () {
     return view('supportdashboard');
-}) ->name('supportdashboard');
+})->name('supportdashboard');
 
 
 Route::middleware('auth')->group(function () {
@@ -94,4 +99,4 @@ Route::middleware('auth')->group(function () {
         ->name('userdashboard.donations.update');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
