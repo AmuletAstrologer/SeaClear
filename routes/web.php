@@ -4,6 +4,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DonateController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserDashboardController;
+use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 
 // Home
@@ -22,9 +23,14 @@ Route::get('/impact', function () {
 })->name('impact');
 
 // Projects
-Route::get('/project', function () {
-    return view('project');
-})->name('project');
+//Route::get('/project', function () {
+//    return view('project');
+//})->name('project');
+
+Route::get('/project', [ProjectController::class, 'index'])->name('project');
+Route::post('/project', [ProjectController::class, 'store'])->name('project.store');
+Route::put('/project/{project}', [ProjectController::class, 'update'])->name('project.update');
+Route::delete('/project/{project}', [ProjectController::class, 'destroy'])->name('project.destroy');
 
 // Donatieformulier tonen
 Route::get('/donate', [DonateController::class, 'create'])
