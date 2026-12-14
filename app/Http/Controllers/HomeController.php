@@ -15,8 +15,9 @@ class HomeController extends Controller
         if (auth()->check() && auth()->user()->donations()->exists()) {
             $donated = true;
             $latestDonatedRegion = Donation::query()->latest()->first()->where('user_id', auth()->id())->first();
-        }
+            return view('home', compact('donated', 'latestDonatedRegion'));
 
-        return view('home', compact('donated', 'latestDonatedRegion'));
+        }
+        return view('home', compact('donated'));
     }
 }
