@@ -2,13 +2,17 @@
 <x-layout>
     <div class="w-full sm:max-w-md mx-auto mt-6 px-6 py-4 bg-white sm:rounded-lg">
 
+        @if (session()->has('pending_donation.submission_id'))
+            <p class="mb-4 text-sm text-[#58707D]">Register or sign in to confirm your simulated donation.</p>
+        @endif
+
         <form method="POST" action="{{ route('register') }}">
             @csrf
 
             <!-- Name -->
             <div>
                 <x-laravel.input-label for="name" :value="__('Name')"/>
-                <x-laravel.text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')"
+                <x-laravel.text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name', session('pending_donation.name'))"
                                       required autofocus autocomplete="name"/>
                 <x-laravel.input-error :messages="$errors->get('name')" class="mt-2"/>
             </div>
@@ -17,7 +21,7 @@
             <div class="mt-4">
                 <x-laravel.input-label for="email" :value="__('Email')"/>
                 <x-laravel.text-input id="email" class="block mt-1 w-full" type="email" name="email"
-                                      :value="old('email')"
+                                      :value="old('email', session('pending_donation.email'))"
                                       required autocomplete="username"/>
                 <x-laravel.input-error :messages="$errors->get('email')" class="mt-2"/>
             </div>

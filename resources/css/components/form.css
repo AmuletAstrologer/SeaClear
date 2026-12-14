@@ -1,0 +1,43 @@
+
+.form-field-style1 {
+    margin: calc(var(--spacing) * 1);
+    display: flex;
+    flex-flow: column nowrap;
+}
+
+
+.input-label {
+    color: var(--color-primary);
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    margin-top: calc(var(--spacing) * 2);
+    margin-bottom: calc(var(--spacing) * 2);
+}
+
+.textfield-sm {
+    border: 2px solid var(--color-input);
+    background-color: var(--color-background);
+    /*width: 39.8vw;*/
+    height: 6vh;
+    color: var(--color-primary);
+    font-weight: var(--font-weight-medium);
+    padding: calc(var(--spacing) * 2);
+    font-size: var(--text-lg);
+}
+
+.textarea-sm {
+    border: 2px solid var(--color-input);
+    background-color: var(--color-background);
+    width: 39.8vw;
+    height: 16vh;
+    min-height: 16vh;
+    max-height: 26vh;;
+    color: var(--color-primary);
+    font-weight: var(--font-weight-medium);
+    padding: calc(var(--spacing) * 2);
+    font-size: var(--text-lg);
+}
+
+.formbutton {;
+    width: 40vw;
+}
