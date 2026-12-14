@@ -9,7 +9,8 @@
     <div class="px-4 py-8 sm:px-6 sm:py-10 lg:px-8 space-y-8">
 
         {{-- OUR MISSION --}}
-        <section class="relative mx-auto w-full max-w-6xl overflow-hidden border-2 border-cyan-400 bg-gray-700 p-5 shadow-xl shadow-indigo-950/40 sm:p-8 lg:p-10">
+        <section
+                class="relative mx-auto w-full max-w-6xl overflow-hidden border-2 border-cyan-400 bg-gray-700 p-5 shadow-xl shadow-indigo-950/40 sm:p-8 lg:p-10">
 
             <h2 class="text-2xl font-semibold text-cyan-300 sm:text-3xl md:text-4xl">
                 OUR MISSION
@@ -29,8 +30,6 @@
 
             </div>
         </section>
-
-
 
 
         {{-- PAST PROJECTS --}}
@@ -105,7 +104,8 @@
 
                                 <p>
                                     Sea Clear thanks its supporters in the background for their continuous help.
-                                    Just 500 people alone have helped out, not only with donations but also with their labour.
+                                    Just 500 people alone have helped out, not only with donations but also with their
+                                    labour.
                                 </p>
 
                             </div>
@@ -174,7 +174,8 @@
                             <div class="space-y-4 text-base leading-8 text-slate-950 sm:text-lg sm:leading-9">
 
                                 <p>
-                                    Last month, Amsterdam proudly announced the start of their canal cleaning initiative,
+                                    Last month, Amsterdam proudly announced the start of their canal cleaning
+                                    initiative,
                                     organised by 10-year member Jan Kan.
                                 </p>
 
@@ -269,7 +270,6 @@
         </section>
 
 
-
         {{-- ADDITIONAL CONTENT --}}
         {{--        <section class="relative mx-auto w-full max-w-3xl overflow-hidden border-2 border-cyan-400 bg-slate-950 p-5 shadow-xl shadow-indigo-950/40 sm:p-8 lg:p-10">--}}
 
@@ -288,4 +288,6 @@
         {{--        </section>--}}
 
     </div>
+
+    @include('profile.partials.footer')
 </x-app-layout>
