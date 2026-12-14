@@ -105,7 +105,7 @@
                                 <span class="mt-1 block text-4xl font-bold text-[#01CBE1]">Asia</span>
 
                             @else
-                                <span class="mt-1 block text-4xl font-bold text-[#01CBE1]">{{$latestDonatedRegion->region}}</span>
+                                <span class="mt-1 block capitalize text-4xl font-bold text-[#01CBE1]">{{$latestDonatedRegion->region}}</span>
 
                             @endif
 

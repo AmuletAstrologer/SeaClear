@@ -90,6 +90,63 @@ test('a submission key deduplicates retries but allows an intentional second don
     $this->assertDatabaseCount('donations', 2);
 });
 
+test('a user can view the payment details of their own donation', function () {
+    $user = User::factory()->create();
+    $donation = $user->donations()->create([
+        'amount' => 25.50,
+        'currency' => 'EUR',
+        'amount_eur' => 25.50,
+        'monthly' => true,
+        'region' => 'north_america',
+        'payment_method' => 'credit_card',
+        'next_monthly_amount' => 30,
+        'next_charge_at' => '2027-01-15 12:00:00',
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('userdashboard.donations'))
+        ->assertOk()
+        ->assertSeeText('View details')
+        ->assertSeeHtml('href="'.route('userdashboard.donations.show', $donation).'"');
+
+    $this->get(route('userdashboard.donations.show', $donation))
+        ->assertOk()
+        ->assertSeeText('Donation details')
+        ->assertSeeText('EUR 25.50')
+        ->assertSeeText('Monthly')
+        ->assertSeeText('North America')
+        ->assertSeeText('Credit card')
+        ->assertSeeText('EUR 30.00')
+        ->assertSeeText('Jan 15, 2027')
+        ->assertSeeHtml('href="'.route('userdashboard.donations').'"');
+});
+
+test('guests are redirected to sign in before viewing donation details', function () {
+    $user = User::factory()->create();
+    $donation = $user->donations()->create([
+        'amount' => 25,
+        'currency' => 'EUR',
+        'monthly' => false,
+    ]);
+
+    $this->get(route('userdashboard.donations.show', $donation))
+        ->assertRedirect(route('login'));
+});
+
+test('a user cannot view another users donation details', function () {
+    $owner = User::factory()->create();
+    $otherUser = User::factory()->create();
+    $donation = $owner->donations()->create([
+        'amount' => 25,
+        'currency' => 'EUR',
+        'monthly' => false,
+    ]);
+
+    $this->actingAs($otherUser)
+        ->get(route('userdashboard.donations.show', $donation))
+        ->assertNotFound();
+});
+
 test('a guest can confirm the pending donation after registering through the existing flow', function () {
     $details = donationForm([
         'frequency' => 'monthly',

@@ -85,7 +85,10 @@ Route::middleware('auth')->group(function () {
         ->whereNumber('donation')
         ->name('userdashboard.donations.update');
 
+    Route::get('/userdashboard/donations/{donation}', [UserDashboardController::class, 'showDonation'])
+        ->whereNumber('donation')
+        ->name('userdashboard.donations.show');
     Route::get('/impact', [UserDashboardController::class, 'impact'])->name('impact');
 });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

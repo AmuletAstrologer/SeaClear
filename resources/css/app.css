@@ -26,8 +26,8 @@ body {
     border-color: rgb(1 203 225 / 40%);
 }
 
-.dashboard-panel [class*="hover:bg-white"]:hover {
-    background-color: rgb(255 255 255 / 8%);
+.dashboard-panel [class~="hover:bg-white"]:hover {
+    background-color: #fff;
 }
 
 .dashboard-panel a[class*="border-[#01283C"],
