@@ -1,9 +1,8 @@
-
 <x-app-layout>
 
     {{-- OUR MISSION --}}
     <section class="mx-auto mt-8 w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="rounded-2xl border border-slate-200 bg-slate-800
+        <div class="rounded-2xl border border-slate-200 bg-gray-800
                 p-6 shadow-lg shadow-slate-200/70
                 sm:p-8 lg:p-10">
 
@@ -336,7 +335,6 @@
             </template>
 
         </section>
-
 
 
         {{-- ADD PROJECT MODAL --}}
