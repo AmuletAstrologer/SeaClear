@@ -207,6 +207,7 @@ Alpine.data('projectMap', (projects) => ({
                 q: location,
                 format: 'jsonv2',
                 limit: '1',
+                addressdetails: '1',
                 'accept-language': 'en'
             });
 
@@ -229,7 +230,9 @@ Alpine.data('projectMap', (projects) => ({
 
             const address = result.address || {};
 
-            this.newProject.country = address.country || '';
+            if (address.country) {
+                this.newProject.country = address.country;
+            }
 
             const latitude = Number(result.lat);
             const longitude = Number(result.lon);
@@ -300,7 +303,9 @@ Alpine.data('projectMap', (projects) => ({
                 result.display_name ||
                 '';
 
-            this.newProject.country = address.country || '';
+            if (address.country) {
+                this.newProject.country = address.country;
+            }
 
             this.updateLocationMarker(latitude, longitude);
 
@@ -594,7 +599,9 @@ Alpine.data('projectMap', (projects) => ({
 
             const address = result.address || {};
 
-            this.editProjectData.country = address.country || '';
+            if (address.country) {
+                this.editProjectData.country = address.country;
+            }
 
             // UPDATE EDIT FORM COORDINATES
             this.editProjectData.latitude = Number(result.lat).toFixed(6);
