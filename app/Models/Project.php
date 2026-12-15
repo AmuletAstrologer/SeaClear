@@ -9,6 +9,7 @@ class Project extends Model
     protected $fillable = [
         'title',
         'location',
+        'country',
         'year',
         'status',
         'description',

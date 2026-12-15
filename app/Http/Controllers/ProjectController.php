@@ -15,6 +15,7 @@ class ProjectController extends Controller
                 'id' => $project->id,
                 'title' => $project->title,
                 'location' => $project->location,
+                'country' => $project->country,
                 'year' => (string) $project->year,
                 'status' => $project->status,
                 'description' => $project->description,
@@ -35,6 +36,7 @@ class ProjectController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'location' => 'required|string|max:255',
+            'country' => 'required|string|max:255',
             'year' => 'required|integer',
             'status' => 'required|string',
             'description' => 'required|string',
@@ -57,6 +59,7 @@ class ProjectController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'location' => 'required|string|max:255',
+            'country' => 'required|string|max:255',
             'year' => 'required|integer',
             'status' => 'required|string',
             'description' => 'required|string',

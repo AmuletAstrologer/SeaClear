@@ -16,10 +16,13 @@ Alpine.data('projectMap', (projects) => ({
     locationPickerMarker: null,
     locationPickerControl: null,
 
-    // MODALS
+
     modalOpen: false,
     addProjectModalOpen: false,
+    editProjectModalOpen: false,
+    folderModalOpen: false,
     selectedProject: null,
+    selectedFolder: null,
 
     // FILTER
     filterStatus: 'All',
@@ -31,6 +34,7 @@ Alpine.data('projectMap', (projects) => ({
     newProject: {
         title: '',
         location: '',
+        country: '',
         year: new Date().getFullYear(),
         status: 'Completed',
         description: '',
@@ -39,11 +43,10 @@ Alpine.data('projectMap', (projects) => ({
         longitude: ''
     },
 
-    editProjectModalOpen: false,
-
     editProjectData: {
         title: '',
         location: '',
+        country: '',
         year: '',
         status: 'Completed',
         description: '',
@@ -182,14 +185,9 @@ Alpine.data('projectMap', (projects) => ({
             }
         ).addTo(this.map);
 
-        // ADD PROJECT MARKERS
-        this.projects.forEach(project => {
-            this.addProjectMarker(project);
-        });
-
-        // UPDATE MARKERS WHEN ZOOMING
-        this.map.on('zoomend', () => {
-            this.updateMarkerSizes();
+        // ADD GROUPED PROJECT MARKERS
+        this.groupProjects(this.projects).forEach(group => {
+            this.addProjectMarker(group);
         });
 
         // ADD LOCATION PICKER CONTROL
@@ -209,7 +207,8 @@ Alpine.data('projectMap', (projects) => ({
             const params = new URLSearchParams({
                 q: location,
                 format: 'jsonv2',
-                limit: '1'
+                limit: '1',
+                'accept-language': 'en'
             });
 
             const response = await fetch(
@@ -228,6 +227,10 @@ Alpine.data('projectMap', (projects) => ({
             }
 
             const result = results[0];
+
+            const address = result.address || {};
+
+            this.newProject.country = address.country || '';
 
             const latitude = Number(result.lat);
             const longitude = Number(result.lon);
@@ -268,7 +271,9 @@ Alpine.data('projectMap', (projects) => ({
             const params = new URLSearchParams({
                 lat: latitude,
                 lon: longitude,
-                format: 'jsonv2'
+                format: 'jsonv2',
+                addressdetails: '1',
+                'accept-language': 'en'
             });
 
             const response = await fetch(
@@ -290,12 +295,13 @@ Alpine.data('projectMap', (projects) => ({
                 address.county ||
                 address.state;
 
-            const country = address.country;
-
             this.newProject.location =
-                [place, country].filter(Boolean).join(', ') ||
+                place ||
+                address.country ||
                 result.display_name ||
                 '';
+
+            this.newProject.country = address.country || '';
 
             this.updateLocationMarker(latitude, longitude);
 
@@ -332,62 +338,39 @@ Alpine.data('projectMap', (projects) => ({
     },
 
 
-    // CALCULATE MARKER SIZE
-    markerRadius() {
+// CREATE COUNTRY MARKER
+    addProjectMarker(group) {
 
-        const zoom = this.map.getZoom();
+        const marker = L.marker(group.coordinates, {
 
-        return Math.max(
-            3,
-            Math.min(9, 9 * Math.pow(2, (zoom - 4) * 0.35))
-        );
+            icon: L.divIcon({
 
-    },
+                className: 'seaclear-country-marker',
 
+                html: `
+                <div class="seaclear-country-marker-inner">
+                    ${group.projects.length}
+                </div>
+            `,
 
-// CREATE PROJECT MARKER
-    addProjectMarker(project) {
+                iconSize: [38, 38],
+                iconAnchor: [19, 19]
 
-        const radius = this.markerRadius();
+            })
 
-        const marker = L.circleMarker(project.coordinates, {
-            radius: radius,
-            color: '#a5f3fc',
-            weight: 2,
-            fillColor: '#06b6d4',
-            fillOpacity: 1
         }).addTo(this.map);
 
-        marker.bindTooltip(project.location);
+        // SHOW COUNTRY AND PROJECT COUNT
+        marker.bindTooltip(
+            `${group.country} (${group.projects.length} projects)`
+        );
 
-        // HOVER EFFECT
-        marker.on('mouseover', () => {
-
-            marker.setStyle({
-                radius: Math.min(this.markerRadius() + 3, 12),
-                fillColor: '#22d3ee',
-                weight: 3
-            });
-
-        });
-
-        marker.on('mouseout', () => {
-
-            marker.setStyle({
-                radius: this.markerRadius(),
-                fillColor: '#06b6d4',
-                weight: 2
-            });
-
-        });
-
-        // CLICK MARKER TO OPEN PROJECT
+        // OPEN COUNTRY FOLDER
         marker.on('click', () => {
-            this.openProject(project);
+            this.openFolder(group);
         });
 
-        // CONNECT MARKER TO ITS PROJECT
-        marker.project = project;
+        marker.group = group;
 
         this.markers.push(marker);
 
@@ -395,19 +378,120 @@ Alpine.data('projectMap', (projects) => ({
 
     },
 
+    // REFRESH PROJECT MARKERS
+    refreshProjectMarkers() {
 
-    // UPDATE MARKER SIZES WHEN ZOOMING
-    updateMarkerSizes() {
-
-        const radius = this.markerRadius();
-
+        // REMOVE OLD MARKERS
         this.markers.forEach(marker => {
+            this.map.removeLayer(marker);
+        });
 
-            marker.setStyle({
-                radius: radius
-            });
+        this.markers = [];
+
+        // CREATE UPDATED GROUPED MARKERS
+        this.groupProjects(this.projects).forEach(group => {
+            this.addProjectMarker(group);
+        });
+
+    },
+
+    // GROUP PROJECTS BY COUNTRY
+    groupProjects(projects) {
+
+        const groups = {};
+
+        projects.forEach(project => {
+
+            const country = project.country?.trim() || 'Country not set';
+
+            // Keep projects without a country separate until they are edited.
+            const key = project.country?.trim().toLowerCase()
+                || `unknown-${project.id}`;
+
+            if (!groups[key]) {
+                groups[key] = {
+                    key: key,
+                    country: country,
+                    projects: []
+                };
+            }
+
+            groups[key].projects.push(project);
 
         });
+
+        const result = Object.values(groups);
+
+        result.forEach(group => {
+
+            // NEWEST PROJECT FIRST
+            group.projects.sort((a, b) =>
+                Number(b.id) - Number(a.id)
+            );
+
+            // FIND THE CENTRE OF THE PROJECT LOCATIONS
+            const coordinates = group.projects.map(project =>
+                project.coordinates
+            );
+
+            const latitude =
+                coordinates.reduce((sum, point) => sum + point[0], 0)
+                / coordinates.length;
+
+            const longitude =
+                coordinates.reduce((sum, point) => sum + point[1], 0)
+                / coordinates.length;
+
+            group.coordinates = [latitude, longitude];
+
+        });
+
+        // NEWEST FOLDER FIRST
+        result.sort((a, b) =>
+            Number(b.projects[0].id) - Number(a.projects[0].id)
+        );
+
+        return result;
+
+    },
+
+
+// FILTER AND GROUP PROJECTS
+    filteredProjectGroups() {
+
+        let projects = this.projects;
+
+        if (this.filterStatus !== 'All') {
+            projects = projects.filter(project =>
+                project.status === this.filterStatus
+            );
+        }
+
+        return this.groupProjects(projects);
+
+    },
+
+
+// OPEN COUNTRY FOLDER
+    openFolder(group) {
+
+        this.selectedFolder = group;
+
+        // GET ALL PROJECT COORDINATES IN THE COUNTRY
+        const coordinates = group.projects.map(project =>
+            project.coordinates
+        );
+
+        // FRAME ALL PROJECT LOCATIONS
+        const bounds = L.latLngBounds(coordinates);
+
+        this.map.flyToBounds(bounds, {
+            padding: [70, 70],
+            maxZoom: 6,
+            duration: 1.2
+        });
+
+        this.folderModalOpen = true;
 
     },
 
@@ -426,6 +510,11 @@ Alpine.data('projectMap', (projects) => ({
     openProject(project) {
 
         this.selectedProject = project;
+
+        // CLOSE FOLDER
+        this.folderModalOpen = false;
+
+        // OPEN PROJECT DETAILS
         this.modalOpen = true;
 
     },
@@ -453,6 +542,7 @@ Alpine.data('projectMap', (projects) => ({
         this.editProjectData = {
             title: project.title,
             location: project.location,
+            country: project.country || '',
             year: project.year,
             status: project.status,
             description: project.description,
@@ -481,7 +571,9 @@ Alpine.data('projectMap', (projects) => ({
             const params = new URLSearchParams({
                 q: location,
                 format: 'jsonv2',
-                limit: '1'
+                limit: '1',
+                addressdetails: '1',
+                'accept-language': 'en'
             });
 
             const response = await fetch(
@@ -500,6 +592,10 @@ Alpine.data('projectMap', (projects) => ({
             }
 
             const result = results[0];
+
+            const address = result.address || {};
+
+            this.editProjectData.country = address.country || '';
 
             // UPDATE EDIT FORM COORDINATES
             this.editProjectData.latitude = Number(result.lat).toFixed(6);
@@ -555,6 +651,7 @@ Alpine.data('projectMap', (projects) => ({
                 body: JSON.stringify({
                     title: this.editProjectData.title,
                     location: this.editProjectData.location,
+                    country: this.editProjectData.country,
                     year: this.editProjectData.year,
                     status: this.editProjectData.status,
                     description: this.editProjectData.description,
@@ -577,6 +674,7 @@ Alpine.data('projectMap', (projects) => ({
             Object.assign(this.selectedProject, {
                 title: this.editProjectData.title,
                 location: this.editProjectData.location,
+                country: this.editProjectData.country,
                 year: String(this.editProjectData.year),
                 status: this.editProjectData.status,
                 description: this.editProjectData.description,
@@ -584,15 +682,8 @@ Alpine.data('projectMap', (projects) => ({
                 coordinates: [latitude, longitude]
             });
 
-            // FIND THE MARKER CONNECTED TO THIS PROJECT
-            const marker = this.markers.find(marker =>
-                marker.project === this.selectedProject
-            );
-
-            if (marker) {
-                marker.setLatLng([latitude, longitude]);
-                marker.setTooltipContent(this.selectedProject.location);
-            }
+            // REFRESH PROJECT MARKERS
+            this.refreshProjectMarkers();
 
             // MOVE MAP TO UPDATED PROJECT LOCATION
             this.map.flyTo(
@@ -652,6 +743,7 @@ Alpine.data('projectMap', (projects) => ({
                 body: JSON.stringify({
                     title: this.newProject.title,
                     location: this.newProject.location,
+                    country: this.newProject.country,
                     year: this.newProject.year,
                     status: this.newProject.status,
                     description: this.newProject.description,
@@ -677,6 +769,7 @@ Alpine.data('projectMap', (projects) => ({
                 id: data.id,
                 title: this.newProject.title,
                 location: this.newProject.location,
+                country: this.newProject.country,
                 year: String(this.newProject.year),
                 status: this.newProject.status,
                 description: this.newProject.description,
@@ -693,8 +786,8 @@ Alpine.data('projectMap', (projects) => ({
             // ADD PROJECT TO ARRAY
             this.projects.push(project);
 
-            // CREATE MAP MARKER
-            this.addProjectMarker(project);
+            // REFRESH PROJECT MARKERS
+            this.refreshProjectMarkers();
 
             // RESET FILTER
             this.filterStatus = 'All';
@@ -706,6 +799,7 @@ Alpine.data('projectMap', (projects) => ({
             this.newProject = {
                 title: '',
                 location: '',
+                country: '',
                 year: new Date().getFullYear(),
                 status: 'Completed',
                 description: '',
