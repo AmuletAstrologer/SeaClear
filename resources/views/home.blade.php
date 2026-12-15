@@ -251,7 +251,7 @@
         <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 py-16 md:px-12 lg:grid-cols-2 lg:py-24">
 
             {{-- Information text: slide in from left --}}
-            <div data-home-reveal="left">
+            <div>
 
                 <div
                         data-home-reveal="line"
@@ -290,7 +290,7 @@
 
 
             {{-- Information image: slide in and hover zoom --}}
-            <div data-home-reveal="right">
+            <div>
 
                 <div class="overflow-hidden rounded-xl border-2 border-[#01CBE1]">
 
@@ -298,7 +298,7 @@
                             src="{{ asset('images/PlasticZooi.png') }}"
                             alt="A collection of plastic waste removed from polluted waters"
                             loading="lazy"
-                            class="aspect-square w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-105"
+                            class="aspect-square w-full object-cover"
                     >
 
                 </div>
@@ -311,21 +311,29 @@
         {{-- Animated ocean wave --}}
         <div
                 aria-hidden="true"
-                class="pointer-events-none relative h-8 overflow-hidden md:h-12"
+                class="pointer-events-none relative h-12 overflow-hidden md:h-16"
         >
-
-            <svg
+            <div
                     data-home-reveal="wave"
-                    class="absolute bottom-0 left-0 h-full w-[110%]"
-                    viewBox="0 0 1440 60"
-                    preserveAspectRatio="none"
+                    class="absolute bottom-0 left-0 h-full w-[200%]"
             >
-                <path
-                        fill="#F3F7F8"
-                        d="M0,32 C180,0 360,0 540,30 C720,60 900,60 1080,25 C1260,-5 1350,10 1440,25 L1440,60 L0,60 Z"
-                />
-            </svg>
-
+                <svg
+                        class="block h-full w-full"
+                        viewBox="0 0 2880 60"
+                        preserveAspectRatio="none"
+                >
+                    <path
+                            fill="#F3F7F8"
+                            d="M0,30
+                   C240,-5 480,-5 720,30
+                   S1200,65 1440,30
+                   S1920,-5 2160,30
+                   S2640,65 2880,30
+                   L2880,60
+                   L0,60 Z"
+                    />
+                </svg>
+            </div>
         </div>
 
     </section>
@@ -537,14 +545,15 @@
 
                             animateElement(element, [
                                 {
-                                    transform: 'translateX(-8%)'
+                                    transform: 'translateX(0)'
                                 },
                                 {
-                                    transform: 'translateX(0)'
+                                    transform: 'translateX(-50%)'
                                 }
                             ], {
-                                duration: 1800,
-                                easing: 'ease-in-out'
+                                duration: 8000,
+                                iterations: Infinity,
+                                easing: 'linear'
                             });
 
                             break;
