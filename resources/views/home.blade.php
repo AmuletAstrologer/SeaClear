@@ -731,4 +731,5 @@
 
     @endpush
 
+    @include('profile.partials.footer')
 </x-layout>
