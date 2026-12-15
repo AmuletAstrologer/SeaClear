@@ -1,4 +1,4 @@
-<footer class="bg-gray-800 text-white">
+<footer class="relative isolate bg-gray-800 text-white">
     <div class="mx-auto w-full max-w-[1250px] px-6 py-10 md:px-10 md:py-12">
 
         {{-- Footer columns --}}
@@ -16,8 +16,8 @@
                         </a>
                     </li>
                     <li>
-                        <a href="{{ url('/about') }}" class="transition-colors hover:text-white hover:underline">
-                            About
+                        <a href="{{ url('/project') }}" class="transition-colors hover:text-white hover:underline">
+                            Projects
                         </a>
                     </li>
                     <li>
