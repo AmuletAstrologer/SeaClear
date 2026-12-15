@@ -6,7 +6,6 @@
 @import "components/form.css" layer(components);
 @import "components/faq.css" layer(components);
 
-
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../**/*.blade.php';
 
@@ -290,7 +289,6 @@ body {
 }
 
 /* SeaClear Typography */
-
 @layer base {
     html {
         font-family: var(--font-sans);
@@ -393,3 +391,48 @@ body {
     }
 }
 
+/* Project page animations */
+@keyframes project-enter {
+    from {
+        opacity: 0.55;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes project-fade {
+    from {
+        opacity: 0.55;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .project-enter {
+        animation: project-enter 500ms ease-out backwards;
+    }
+
+    .project-enter-delayed {
+        animation: project-enter 500ms 100ms ease-out backwards;
+    }
+
+    .project-map-fade {
+        animation: project-fade 600ms 150ms ease-out backwards;
+    }
+
+    .project-filter-fade {
+        animation: project-fade 500ms 200ms ease-out backwards;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-modal-motion {
+        transition: none !important;
+        animation: none !important;
+    }
+}
