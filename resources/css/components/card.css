@@ -251,3 +251,7 @@
     background-color: var(--color-background);
 }
 
+.background-foreground {
+    background-color: var(--color-foreground);
+}
+

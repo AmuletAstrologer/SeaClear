@@ -1,0 +1,209 @@
+<x-layout>
+    @php
+        $totalDonated = auth()->user()?->donations()->sum('amount_eur') ?? 0;
+        $bottlesRemoved = (int) floor($totalDonated * 53);
+        $sealsSaved = (int) floor($bottlesRemoved / 550);
+    @endphp
+
+    <x-slot name="dashboard">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Dashboard') }}
+        </h2>
+    </x-slot>
+
+    <div class="bg-gray-100 flex h-[calc(100dvh-4rem)] items-stretch gap-5 px-4 pt-6 pb-2 sm:px-6 lg:px-8">
+        <x-dashboard-sidebar :role="$role"/>
+
+        <main class="flex h-full min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto">
+            <section class="dashboard-panel relative shrink-0 overflow-hidden rounded-xl p-6 sm:p-8">
+                <div class="pointer-events-none absolute -right-10 -top-20 h-56 w-56 rounded-full bg-[#01CBE1]/10 blur-3xl"
+                     aria-hidden="true"></div>
+                <div class="relative">
+                    <p class="text-base font-semibold text-white">Your contribution</p>
+                    <h1 class="hbig mt-2 text-white">My total impact</h1>
+                    <p class="mt-3 max-w-2xl text-xl leading-relaxed text-white">
+                        With your
+                        <span class="font-semibold text-2xl text-[#01CBE1]">€{{ number_format($totalDonated, 2, ',', '.') }}</span>
+                        we have managed to accomplish the following:
+                    </p>
+                </div>
+            </section>
+
+            <section aria-label="Your impact statistics"
+                     class="grid min-h-0 flex-1 grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4 mt-6">
+                <article
+                        class="impact-stat-card group relative flex h-full min-h-80 flex-col overflow-visible rounded-xl p-7">
+                    <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#01CBE1]/15 text-[#01CBE1] transition group-hover:bg-[#01CBE1]/25">
+                        <svg aria-hidden="true" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M8 3h8m-7 0v3l-2 2v11a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8l-2-2V3M8 10h8m-7 4h6"/>
+                        </svg>
+                    </div>
+                    <p class="text-base font-semibold text-white">Plastic bottles</p>
+                    <h2 class="mt-2 font-bold text-5xl text-[#01CBE1]">
+                        {{ number_format($bottlesRemoved, 0, ',', '.') }}
+                    </h2>
+                    <p class="mt-1 text-base text-white">bottles out of the sea</p>
+                    <div class="mt-auto flex justify-end pt-5">
+                        <div x-data="{ open: false }"
+                             @click.outside="open = false"
+                             @keydown.escape.window="open = false"
+                             class="relative">
+                            <button type="button"
+                                    class="impact-help-button"
+                                    @click="open = !open"
+                                    :aria-expanded="open"
+                                    aria-controls="impact-help-bottles"
+                                    aria-label="More information about bottles out of the sea">?
+                            </button>
+                            <div id="impact-help-bottles" x-cloak x-show="open" x-transition role="dialog"
+                                 aria-labelledby="impact-help-title-bottles"
+                                 class="impact-help-popover">
+                                <h3 id="impact-help-title-bottles" class="hsmall text-[#01CBE1]">Info</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-white">1 euro equals 53 bottles cleaned from
+                                    our waters.</p>
+                                <button type="button" class="mt-3 text-sm font-semibold text-[#01CBE1] hover:text-white"
+                                        @click="open = false">Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article
+                        class="impact-stat-card group relative flex h-full min-h-80 flex-col overflow-visible rounded-xl p-7">
+                    <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#01CBE1]/15 text-[#01CBE1] transition group-hover:bg-[#01CBE1]/25">
+                        <svg aria-hidden="true" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M12 3c-3.8 4.1-6 7.3-6 10.5a6 6 0 0 0 12 0C18 10.3 15.8 7.1 12 3Z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>
+                        </svg>
+                    </div>
+                    <p class="text-base font-semibold text-white">Seals</p>
+                    <h2 class="mt-2 font-bold text-5xl text-[#01CBE1]">
+                        {{ number_format($sealsSaved, 0, ',', '.') }}
+                    </h2>
+                    <p class="mt-1 text-base text-white">seals saved</p>
+                    <div class="mt-auto flex justify-end pt-5">
+                        <div x-data="{ open: false }"
+                             @click.outside="open = false"
+                             @keydown.escape.window="open = false"
+                             class="relative">
+                            <button type="button"
+                                    class="impact-help-button"
+                                    @click="open = !open"
+                                    :aria-expanded="open"
+                                    aria-controls="impact-help-animals"
+                                    aria-label="More information about animal lives saved">?
+                            </button>
+                            <div id="impact-help-animals" x-cloak x-show="open" x-transition role="dialog"
+                                 aria-labelledby="impact-help-title-animals"
+                                 class="impact-help-popover">
+                                <h3 id="impact-help-title-animals" class="hsmall text-[#01CBE1]">Info</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-white">Seals need space to live, donating
+                                    allows us to free up space for them. Which in turn gives
+                                    them sufficient space to live.</p>
+                                <button type="button" class="mt-3 text-sm font-semibold text-[#01CBE1] hover:text-white"
+                                        @click="open = false">Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article
+                        class="impact-stat-card group relative flex h-full min-h-80 flex-col overflow-visible rounded-xl p-7">
+                    <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#01CBE1]/15 text-[#01CBE1] transition group-hover:bg-[#01CBE1]/25">
+                        <svg aria-hidden="true" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                            <circle cx="12" cy="10" r="2.5"/>
+                        </svg>
+                    </div>
+                    <p class="text-base font-semibold text-white">Top impact area</p>
+                    <h2 class="hmedium text-5xl font-bold text-[#01CBE1]">Sweden</h2>
+                    <p class="mt-1 text-base text-white">is your biggest impact area</p>
+                    <div class="mt-auto flex justify-end pt-5">
+                        <div x-data="{ open: false }"
+                             @click.outside="open = false"
+                             @keydown.escape.window="open = false"
+                             class="relative">
+                            <button type="button"
+                                    class="impact-help-button"
+                                    @click="open = !open"
+                                    :aria-expanded="open"
+                                    aria-controls="impact-help-area"
+                                    aria-label="More information about your biggest impact area">?
+                            </button>
+                            <div id="impact-help-area" x-cloak x-show="open" x-transition role="dialog"
+                                 aria-labelledby="impact-help-title-area"
+                                 class="impact-help-popover">
+                                <h3 id="impact-help-title-area" class="hsmall text-[#01CBE1]">Info</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-white">Most of your donations have gone to
+                                    Sweden, where you have made the biggest impact.</p>
+                                <button type="button" class="mt-3 text-sm font-semibold text-[#01CBE1] hover:text-white"
+                                        @click="open = false">Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article
+                        class="impact-stat-card group relative flex h-full min-h-80 flex-col overflow-visible rounded-xl p-7">
+                    <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#01CBE1]/15 text-[#01CBE1] transition group-hover:bg-[#01CBE1]/25">
+                        <svg aria-hidden="true" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/>
+                            <circle cx="12" cy="12" r="2.5"/>
+                        </svg>
+                    </div>
+                    <p class="text-base font-semibold text-white">Reach</p>
+                    <h2 class="mt-2 font-bold text-5xl text-[#01CBE1]">100</h2>
+                    <p class="mt-1 text-base text-white">how many people have seen your impact</p>
+                    <div class="mt-auto flex justify-end pt-5">
+                        <div x-data="{ open: false }"
+                             @click.outside="open = false"
+                             @keydown.escape.window="open = false"
+                             class="relative">
+                            <button type="button"
+                                    class="impact-help-button"
+                                    @click="open = !open"
+                                    :aria-expanded="open"
+                                    aria-controls="impact-help-reach"
+                                    aria-label="More information about people who have seen your impact">?
+                            </button>
+                            <div id="impact-help-reach" x-cloak x-show="open" x-transition role="dialog"
+                                 aria-labelledby="impact-help-title-reach"
+                                 class="impact-help-popover">
+                                <h3 id="impact-help-title-reach" class="hsmall text-[#01CBE1]">Info</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-white">This is the amount of people that
+                                    clicked your link after you shared it somewhere.</p>
+                                <button type="button" class="mt-3 text-sm font-semibold text-[#01CBE1] hover:text-white"
+                                        @click="open = false">Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <div class="flex shrink-0 justify-center pb-6">
+                <form action='https://www.instagram.com/'>
+                    <button type="submit" class="impact-share-button">
+                        <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M12 16V4m0 0L7 9m5-5 5 5M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>
+                        </svg>
+                        <span>Share</span>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+</x-layout>

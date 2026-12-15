@@ -14,6 +14,148 @@ body {
     color: var(--color-foreground);
 }
 
+.dashboard-panel {
+    background-color: #1f2937;
+    border: 2px solid #01CBE1;
+    box-shadow: 0 3px 10px rgb(1 40 60 / 18%);
+    color: #fff;
+}
+
+.dashboard-panel [class*="border-white"],
+.dashboard-panel [class*="divide-white"] > :not(:last-child) {
+    border-color: rgb(1 203 225 / 40%);
+}
+
+.dashboard-panel [class~="hover:bg-white"]:hover {
+    background-color: #fff;
+}
+
+.dashboard-panel a[class*="border-[#01283C"],
+.dashboard-panel button[class*="border-[#01283C"] {
+    background-color: #01CBE1;
+    border-color: #01CBE1;
+    border-width: 2px;
+    color: #012B3C;
+}
+
+.dashboard-panel a[class*="border-[#01283C"]:hover,
+.dashboard-panel button[class*="border-[#01283C"]:hover {
+    background-color: #fff;
+}
+
+.dashboard-panel input:not([type="checkbox"]):not([class*="border-red"]) {
+    background-color: #F3F7F8;
+    border-color: rgb(1 203 225 / 60%);
+    border-width: 2px;
+    color: #01283C;
+}
+
+.dashboard-panel2 {
+    background-color: #1f2937;
+    border: 2px solid #01CBE1;
+    box-shadow: 0 3px 10px rgb(1 40 60 / 18%);
+}
+
+.dashboard-panel2 [class*="border-white"],
+.dashboard-panel2 [class*="divide-white"] > :not(:last-child) {
+    border-color: rgb(1 203 225 / 40%);
+}
+
+.dashboard-panel2 [class~="hover:bg-white"]:hover {
+    background-color: #fff;
+}
+
+.dashboard-panel2 a[class*="border-[#01283C"],
+.dashboard-panel2 button[class*="border-[#01283C"] {
+    background-color: #01CBE1;
+    border-color: #01CBE1;
+    border-width: 2px;
+}
+
+.dashboard-panel2 a[class*="border-[#01283C"]:hover,
+.dashboard-panel2 button[class*="border-[#01283C"]:hover {
+    background-color: #fff;
+}
+
+.dashboard-panel2 input:not([type="checkbox"]):not([class*="border-red"]) {
+    background-color: #F3F7F8;
+    border-color: rgb(1 203 225 / 60%);
+    border-width: 2px;
+}
+
+.impact-stat-card {
+    background: #1f2937;
+    border: 2px solid #01CBE1;
+    box-shadow: 0 6px 18px rgb(1 40 60 / 20%);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.impact-stat-card:hover {
+    border-color: #01CBE1;
+    box-shadow: 0 12px 24px rgb(1 40 60 / 28%);
+    transform: translateY(-3px);
+}
+
+.impact-help-button {
+    display: flex;
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #01CBE1;
+    border-radius: 9999px;
+    color: #01CBE1;
+    font-weight: 700;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.impact-help-button:hover,
+.impact-help-button[aria-expanded="true"] {
+    background-color: #01CBE1;
+    color: #012B3C;
+}
+
+.impact-share-button {
+    display: inline-flex;
+    min-width: 10rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    border: 2px solid #01CBE1;
+    border-radius: 0.75rem;
+    background: #01CBE1;
+    padding: 0.9rem 1.75rem;
+    color: #012B3C;
+    font-size: 1.125rem;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgb(1 40 60 / 24%);
+    transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.impact-share-button:hover {
+    transform: translateY(-2px);
+    background: #fff;
+    box-shadow: 0 10px 24px rgb(1 40 60 / 30%);
+}
+
+.impact-share-button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.impact-help-popover {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.75rem);
+    z-index: 20;
+    width: 15rem;
+    border: 2px solid #01CBE1;
+    border-radius: 0.75rem;
+    background-color: #1f2937;
+    padding: 1rem;
+    box-shadow: 0 12px 28px rgb(1 20 30 / 35%);
+}
+
 @theme {
     --color-background: oklch(1 0 0);
     --color-foreground: oklch(0.9734 0.0045 214.33);
@@ -99,4 +241,48 @@ body {
 
 .seaclear-location-button:active {
     cursor: grabbing;
+}
+
+@media print {
+    @page {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    body {
+        padding-top: 72px;
+        padding-bottom: 72px;
+    }
+}
+
+/* COUNTRY PROJECT MARKERS */
+.seaclear-country-marker {
+    background: transparent;
+    border: none;
+}
+
+.seaclear-country-marker-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border: 2px solid #a5f3fc;
+    border-radius: 50%;
+
+    background: #0891b2;
+    color: white;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    box-shadow: 0 0 14px rgba(6, 182, 212, 0.45);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.seaclear-country-marker:hover .seaclear-country-marker-inner {
+    background: #06b6d4;
+    transform: scale(1.12);
 }
