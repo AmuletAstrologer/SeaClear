@@ -19,6 +19,11 @@ test('admins see the five most recently created users on the dashboard', functio
     $response = $this->actingAs($admin)->get(route('dashboard'));
 
     $response->assertOk()
+        ->assertDontSee('href="'.route('impact').'"', false)
+        ->assertSeeInOrder([
+            'border-[#01283C] bg-[#01CBE1] text-[#012B3C] mt-1 mb-1',
+            route('dashboard'),
+        ], false)
         ->assertSeeInOrder([
             'Recent User 6',
             'Recent User 5',
@@ -27,6 +32,27 @@ test('admins see the five most recently created users on the dashboard', functio
             'Recent User 2',
         ])
         ->assertDontSee('Recent User 1');
+});
+
+test('admin and support dashboards share the staff navigation without impact', function () {
+    foreach (['admin', 'support'] as $role) {
+        $staff = User::factory()->create();
+        $staff->forceFill(['role' => $role])->save();
+
+        $this->actingAs($staff)
+            ->get(route('supportdashboard'))
+            ->assertOk()
+            ->assertDontSee('href="'.route('impact').'"', false)
+            ->assertSeeInOrder([
+                'border-[#01283C] bg-[#01CBE1] text-[#012B3C] mt-1 mb-1',
+                route('dashboard'),
+            ], false);
+    }
+});
+
+test('the support dashboard requires authentication', function () {
+    $this->get(route('supportdashboard'))
+        ->assertRedirect(route('login'));
 });
 
 test('admins can make a user support', function () {
@@ -39,6 +65,23 @@ test('admins can make a user support', function () {
 
     $response->assertRedirect(route('dashboard.users'));
     expect($target->refresh()->role)->toBe('support');
+});
+
+test('admins see clear user actions with view first and delete last', function () {
+    $admin = User::factory()->create();
+    $admin->forceFill(['role' => 'admin'])->save();
+    $target = User::factory()->create();
+
+    $this->actingAs($admin)
+        ->get(route('dashboard.users'))
+        ->assertOk()
+        ->assertSeeInOrder([
+            'View',
+            'Make support',
+            'Delete',
+        ])
+        ->assertSee('bg-green-50 px-3 py-1.5 text-sm font-medium text-green-900', false)
+        ->assertSee('bg-red-50 px-3 py-1.5 text-sm font-medium text-red-900', false);
 });
 
 test('admins can change a user role from the details page', function () {
@@ -102,7 +145,14 @@ test('admins can view a user details page', function () {
         ->assertSee('Test User')
         ->assertSee('test@example.com')
         ->assertSee('Account information')
-        ->assertSee('Recent donations');
+        ->assertDontSee('Recent donations')
+        ->assertSee('dashboard-panel flex min-h-0 flex-1 flex-col rounded-xl p-6', false)
+        ->assertSee('form class="mt-6 flex w-full flex-col gap-5"', false)
+        ->assertDontSee('lg:grid-cols-[2fr_1fr]', false)
+        ->assertSeeInOrder([
+            'border-[#01283C] bg-[#01CBE1] text-[#012B3C] mt-1 mb-1',
+            route('dashboard.users'),
+        ], false);
 });
 
 test('users can view their own dashboard profile details', function () {
@@ -119,6 +169,13 @@ test('users can view their own dashboard profile details', function () {
         ->assertSee('my-profile@example.com')
         ->assertSee('Account information')
         ->assertSee('Donations')
+        ->assertSee('dashboard-panel flex min-h-0 flex-1 flex-col rounded-xl p-6', false)
+        ->assertSee('form class="mt-6 flex w-full flex-col gap-5"', false)
+        ->assertDontSee('lg:grid-cols-[2fr_1fr]', false)
+        ->assertSeeInOrder([
+            'border-[#01283C] bg-[#01CBE1] text-[#012B3C] mt-1 mb-1',
+            route('dashboard.showowndetails'),
+        ], false)
         ->assertDontSee('Users');
 });
 
@@ -134,12 +191,65 @@ test('users see only overview, donations, and profile on their dashboard', funct
     $this->get(route('userdashboard'))
         ->assertOk()
         ->assertSee('Welcome, Dashboard User!')
+        ->assertSeeInOrder([
+            'border-[#01283C] bg-[#01CBE1] text-[#012B3C] mt-1 mb-1',
+            route('userdashboard'),
+        ], false)
         ->assertSee('Overview')
         ->assertSee('Donations')
         ->assertSee('Profile')
         ->assertSee(route('userdashboard.donations'))
         ->assertSee('No donations yet.')
         ->assertDontSee('Users');
+});
+
+test('users see all impact metrics in a responsive card layout', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get(route('impact'))
+        ->assertOk()
+        ->assertSee('grid min-h-0 flex-1 grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4', false)
+        ->assertSee('min-h-80', false)
+        ->assertSee('My total impact')
+        ->assertSee('bottles out of the sea')
+        ->assertSee('animal lives saved')
+        ->assertSee('Sweden')
+        ->assertSee('is your biggest impact area')
+        ->assertSee('how many people have seen your impact')
+        ->assertSee('This is the help text.')
+        ->assertSee('impact-share-button', false)
+        ->assertSee('Share')
+        ->assertDontSee('file.garden');
+});
+
+test('users see their bottle impact on the overview', function () {
+    $user = User::factory()->create();
+    $otherUser = User::factory()->create();
+
+    Donation::query()->create([
+        'user_id' => $user->id,
+        'amount' => 10,
+        'currency' => 'EUR',
+        'amount_eur' => 10,
+        'monthly' => false,
+    ]);
+
+    Donation::query()->create([
+        'user_id' => $otherUser->id,
+        'amount' => 100,
+        'currency' => 'EUR',
+        'amount_eur' => 100,
+        'monthly' => false,
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('userdashboard'))
+        ->assertOk()
+        ->assertSee('Your impact')
+        ->assertSee('530')
+        ->assertSee('bottles out of the sea')
+        ->assertSee('href="'.route('impact').'"', false);
 });
 
 test('users see their total and five most recent donations only', function () {

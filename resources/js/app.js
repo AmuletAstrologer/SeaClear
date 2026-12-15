@@ -7,7 +7,7 @@ import 'leaflet/dist/leaflet.css';
 const cartoKey = import.meta.env.VITE_CARTO_API_KEY;
 
 // PROJECT MAP COMPONENT
-Alpine.data('projectMap', () => ({
+Alpine.data('projectMap', (projects) => ({
 
     // MAP
     map: null,
@@ -24,38 +24,8 @@ Alpine.data('projectMap', () => ({
     // FILTER
     filterStatus: 'All',
 
-    // PROJECT MOCK DATA
-    projects: [
-        {
-            location: 'Stockholm, Sweden',
-            year: '2026',
-            title: 'Sweden Ocean Cleanup',
-            description: 'During the summer of 2026, SeaClear carried out an ocean cleanup operation near Stockholm.',
-            result: '3,000 tons of waste removed from the water.',
-            status: 'Completed',
-            coordinates: [59.3293, 18.0686]
-        },
-
-        {
-            location: 'England',
-            year: '2026',
-            title: 'England Coastal Cleanup',
-            description: 'SeaClear worked along the English coastline to remove marine debris and protect local marine habitats.',
-            result: 'Mock result: 1,500 tons of waste collected.',
-            status: 'Completed',
-            coordinates: [51.5074, -0.1278]
-        },
-
-        {
-            location: 'Amsterdam, Netherlands',
-            year: '2026',
-            title: 'Amsterdam Water Cleanup',
-            description: 'SeaClear focused on removing waste from waterways around Amsterdam, helping keep local waters clean.',
-            result: 'Mock result: 800 tons of waste collected.',
-            status: 'Completed',
-            coordinates: [52.3676, 4.9041]
-        }
-    ],
+    // PROJECT DATA FROM DATABASE
+    projects: projects ?? [],
 
     // NEW PROJECT FORM
     newProject: {
@@ -69,6 +39,18 @@ Alpine.data('projectMap', () => ({
         longitude: ''
     },
 
+    editProjectModalOpen: false,
+
+    editProjectData: {
+        title: '',
+        location: '',
+        year: '',
+        status: 'Completed',
+        description: '',
+        result: '',
+        latitude: '',
+        longitude: ''
+    },
 
 
 // ADD CUSTOM LOCATION PICKER CONTROL
@@ -169,6 +151,7 @@ Alpine.data('projectMap', () => ({
     },
 
 
+
     // INITIALIZE MAP
     initMap(element) {
 
@@ -180,14 +163,9 @@ Alpine.data('projectMap', () => ({
         this.map = L.map(element, {
             center: [50, 10],
             zoom: 4,
-
-            // ZOOM LIMITS
             minZoom: 3,
             maxZoom: 19,
-
             scrollWheelZoom: true,
-
-            // WORLD BOUNDARIES
             maxBounds: worldBounds,
             maxBoundsViscosity: 1
         });
@@ -220,7 +198,7 @@ Alpine.data('projectMap', () => ({
     },
 
 
-   // LOCATION NAME -> COORDINATES
+    // LOCATION NAME -> COORDINATES
     async updateCoordinatesFromLocation() {
 
         const location = this.newProject.location.trim();
@@ -366,7 +344,8 @@ Alpine.data('projectMap', () => ({
 
     },
 
-    // CREATE PROJECT MARKER
+
+// CREATE PROJECT MARKER
     addProjectMarker(project) {
 
         const radius = this.markerRadius();
@@ -407,11 +386,15 @@ Alpine.data('projectMap', () => ({
             this.openProject(project);
         });
 
+        // CONNECT MARKER TO ITS PROJECT
+        marker.project = project;
+
         this.markers.push(marker);
 
         return marker;
 
     },
+
 
     // UPDATE MARKER SIZES WHEN ZOOMING
     updateMarkerSizes() {
@@ -460,8 +443,183 @@ Alpine.data('projectMap', () => ({
 
     },
 
-    // ADD NEW PROJECT
-    addProject() {
+    // OPEN EDIT PROJECT MODAL
+    openEditProject() {
+
+        const project = this.selectedProject;
+
+        if (!project) return;
+
+        this.editProjectData = {
+            title: project.title,
+            location: project.location,
+            year: project.year,
+            status: project.status,
+            description: project.description,
+            result: project.result,
+            latitude: project.coordinates[0],
+            longitude: project.coordinates[1]
+        };
+
+        this.editProjectModalOpen = true;
+
+    },
+
+
+    // UPDATE EDIT PROJECT COORDINATES FROM LOCATION NAME
+    async updateEditCoordinatesFromLocation() {
+
+        const location = this.editProjectData.location.trim();
+
+        if (!location) {
+            alert('Please enter a location.');
+            return false;
+        }
+
+        try {
+
+            const params = new URLSearchParams({
+                q: location,
+                format: 'jsonv2',
+                limit: '1'
+            });
+
+            const response = await fetch(
+                `https://nominatim.openstreetmap.org/search?${params}`
+            );
+
+            if (!response.ok) {
+                throw new Error('Location search failed.');
+            }
+
+            const results = await response.json();
+
+            if (results.length === 0) {
+                alert('Location not found. Please try another name.');
+                return false;
+            }
+
+            const result = results[0];
+
+            // UPDATE EDIT FORM COORDINATES
+            this.editProjectData.latitude = Number(result.lat).toFixed(6);
+            this.editProjectData.longitude = Number(result.lon).toFixed(6);
+
+            return true;
+
+        } catch (error) {
+
+            console.error('Geocoding error:', error);
+            alert('Could not find this location.');
+
+            return false;
+        }
+
+    },
+
+
+// SAVE PROJECT EDITS
+    async saveProjectEdits() {
+
+        // FIND COORDINATES USING THE LOCATION NAME
+        const locationFound = await this.updateEditCoordinatesFromLocation();
+
+        if (!locationFound) return;
+
+        const latitude = parseFloat(this.editProjectData.latitude);
+        const longitude = parseFloat(this.editProjectData.longitude);
+
+        // VALIDATE COORDINATES
+        if (
+            !Number.isFinite(latitude) ||
+            !Number.isFinite(longitude) ||
+            latitude < -90 ||
+            latitude > 90 ||
+            longitude < -180 ||
+            longitude > 180
+        ) {
+            alert('Please enter valid map coordinates.');
+            return;
+        }
+
+        // UPDATE PROJECT IN DATABASE
+        try {
+
+            const response = await fetch(`/project/${this.selectedProject.id}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify({
+                    title: this.editProjectData.title,
+                    location: this.editProjectData.location,
+                    year: this.editProjectData.year,
+                    status: this.editProjectData.status,
+                    description: this.editProjectData.description,
+                    result: this.editProjectData.result,
+                    latitude: latitude,
+                    longitude: longitude
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                const errors = Object.values(data.errors || {}).flat();
+
+                alert(errors.join('\n') || 'Could not update project.');
+                return;
+            }
+
+            // UPDATE EXISTING PROJECT
+            Object.assign(this.selectedProject, {
+                title: this.editProjectData.title,
+                location: this.editProjectData.location,
+                year: String(this.editProjectData.year),
+                status: this.editProjectData.status,
+                description: this.editProjectData.description,
+                result: this.editProjectData.result,
+                coordinates: [latitude, longitude]
+            });
+
+            // FIND THE MARKER CONNECTED TO THIS PROJECT
+            const marker = this.markers.find(marker =>
+                marker.project === this.selectedProject
+            );
+
+            if (marker) {
+                marker.setLatLng([latitude, longitude]);
+                marker.setTooltipContent(this.selectedProject.location);
+            }
+
+            // MOVE MAP TO UPDATED PROJECT LOCATION
+            this.map.flyTo(
+                [latitude, longitude],
+                Math.max(this.map.getZoom(), 6),
+                { duration: 1.2 }
+            );
+
+            // CLOSE MODALS
+            this.editProjectModalOpen = false;
+            this.modalOpen = true;
+
+            // SHOW SUCCESS MESSAGE
+            alert('Project updated successfully!');
+
+        } catch (error) {
+
+            console.error('Edit project error:', error);
+            alert('Something went wrong while updating the project.');
+
+        }
+
+    },
+
+
+// ADD NEW PROJECT
+    async addProject() {
 
         const latitude = Number(this.newProject.latitude);
         const longitude = Number(this.newProject.longitude);
@@ -481,53 +639,97 @@ Alpine.data('projectMap', () => ({
 
         }
 
-        // CREATE PROJECT
-        const project = {
-            title: this.newProject.title,
-            location: this.newProject.location,
-            year: String(this.newProject.year),
-            status: this.newProject.status,
-            description: this.newProject.description,
-            result: this.newProject.result,
-            coordinates: [latitude, longitude]
-        };
+        // SAVE PROJECT TO DATABASE
+        try {
 
-        // ADD TO PROJECT ARRAY
-        this.projects.push(project);
+            const response = await fetch('/project', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify({
+                    title: this.newProject.title,
+                    location: this.newProject.location,
+                    year: this.newProject.year,
+                    status: this.newProject.status,
+                    description: this.newProject.description,
+                    result: this.newProject.result,
+                    latitude: latitude,
+                    longitude: longitude
+                })
+            });
 
-        // CREATE MAP MARKER
-        this.addProjectMarker(project);
+            const data = await response.json();
 
-        // REMOVE TEMPORARY LOCATION MARKER
-        if (this.locationPickerMarker) {
-            this.map.removeLayer(this.locationPickerMarker);
-            this.locationPickerMarker = null;
+            if (!response.ok) {
+
+                const errors = Object.values(data.errors || {}).flat();
+
+                alert(errors.join('\n') || 'Could not add project.');
+                return;
+
+            }
+
+            // CREATE PROJECT
+            const project = {
+                id: data.id,
+                title: this.newProject.title,
+                location: this.newProject.location,
+                year: String(this.newProject.year),
+                status: this.newProject.status,
+                description: this.newProject.description,
+                result: this.newProject.result,
+                coordinates: [latitude, longitude]
+            };
+
+            // REMOVE TEMPORARY LOCATION MARKER
+            if (this.locationPickerMarker) {
+                this.map.removeLayer(this.locationPickerMarker);
+                this.locationPickerMarker = null;
+            }
+
+            // ADD PROJECT TO ARRAY
+            this.projects.push(project);
+
+            // CREATE MAP MARKER
+            this.addProjectMarker(project);
+
+            // RESET FILTER
+            this.filterStatus = 'All';
+
+            // CLOSE ADD PROJECT MODAL
+            this.addProjectModalOpen = false;
+
+            // RESET FORM
+            this.newProject = {
+                title: '',
+                location: '',
+                year: new Date().getFullYear(),
+                status: 'Completed',
+                description: '',
+                result: '',
+                latitude: '',
+                longitude: ''
+            };
+
+            // MOVE MAP TO NEW LOCATION
+            this.map.flyTo(
+                project.coordinates,
+                6,
+                { duration: 1.2 }
+            );
+
+            // SHOW SUCCESS MESSAGE
+            alert('Project added successfully!');
+
+        } catch (error) {
+
+            console.error('Add project error:', error);
+            alert('Something went wrong while adding the project.');
+
         }
-
-        // RESET FILTER
-        this.filterStatus = 'All';
-
-        // CLOSE ADD PROJECT MODAL
-        this.addProjectModalOpen = false;
-
-        // RESET FORM
-        this.newProject = {
-            title: '',
-            location: '',
-            year: new Date().getFullYear(),
-            status: 'Completed',
-            description: '',
-            result: '',
-            latitude: '',
-            longitude: ''
-        };
-
-        // MOVE MAP TO NEW LOCATION
-        this.map.flyTo(
-            project.coordinates,
-            6,
-            { duration: 1.2 }
-        );
 
     }
 

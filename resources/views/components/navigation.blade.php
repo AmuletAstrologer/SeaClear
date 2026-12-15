@@ -21,20 +21,20 @@
                         {{ __('Dashboard') }}
                     </x-laravel.nav-link>
                 @endauth
+                <x-laravel.nav-link :href="route('home')" :active="request()->routeIs('home')">
+                    {{ __('Home') }}
+                </x-laravel.nav-link>
 
-{{--                    @auth--}}
-{{--                        <x-laravel.nav-link :href="route('supportdashboard')" :active="request()->routeIs('dashboard')">--}}
-{{--                            {{ __('Supportdashboard') }}--}}
-{{--                        </x-laravel.nav-link>--}}
-{{--                    @endauth--}}
+                {{--                    @auth--}}
+                {{--                        <x-laravel.nav-link :href="route('supportdashboard')" :active="request()->routeIs('dashboard')">--}}
+                {{--                            {{ __('Supportdashboard') }}--}}
+                {{--                        </x-laravel.nav-link>--}}
+                {{--                    @endauth--}}
 
                 <x-laravel.nav-link :href="route('about')" :active="request()->routeIs('about')">
                     {{ __('About') }}
                 </x-laravel.nav-link>
 
-                <x-laravel.nav-link :href="route('user-impact')" :active="request()->routeIs('user-impact')">
-                    {{ __('Impact') }}
-                </x-laravel.nav-link>
 
                 <x-laravel.nav-link :href="route('project')" :active="request()->routeIs('project')">
                     {{ __('Project') }}
@@ -73,13 +73,6 @@
 
                         <x-slot name="content">
 
-                            <x-laravel.dropdown-link :href="route('profile.edit')">
-                                {{ __('Profile') }}
-                            </x-laravel.dropdown-link>
-
-                            <x-laravel.dropdown-link :href="route('receipt')">
-                                {{ __('Receipt') }}
-                            </x-laravel.dropdown-link>
 
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
@@ -165,12 +158,17 @@
                 </x-laravel.responsive-nav-link>
             @endauth
 
-{{--                @auth--}}
-{{--                    <x-laravel.nav-link :href="route('supportdashboard')" :active="request()->routeIs('dashboard')">--}}
-{{--                        {{ __('Supportdashboard') }}--}}
-{{--                    </x-laravel.nav-link>--}}
-{{--                @endauth--}}
-
+            {{--                @auth--}}
+            {{--                    <x-laravel.nav-link :href="route('supportdashboard')" :active="request()->routeIs('dashboard')">--}}
+            {{--                        {{ __('Supportdashboard') }}--}}
+            {{--                    </x-laravel.nav-link>--}}
+            {{--                @endauth--}}
+                <x-laravel.responsive-nav-link :href="route('userdashboard')" :active="request()->routeIs('userdashboard')">
+                    {{ __('Dashboard') }}
+                </x-laravel.responsive-nav-link>
+                <x-laravel.responsive-nav-link :href="route('home')" :active="request()->routeIs('home')">
+                    {{ __('Home') }}
+                </x-laravel.responsive-nav-link>
             <x-laravel.responsive-nav-link :href="route('about')" :active="request()->routeIs('about')">
                 {{ __('About') }}
             </x-laravel.responsive-nav-link>
@@ -188,7 +186,6 @@
             </x-laravel.responsive-nav-link>
 
         </div>
-
 
 
         <!-- Responsive Settings Options -->
