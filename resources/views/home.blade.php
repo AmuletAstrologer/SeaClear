@@ -124,6 +124,17 @@
                                 <span class="sc-region mt-1 block text-[#01CBE1] font-bold">
                                     Asia
                                 </span>
+                            @elseif($latestDonatedRegion->region == 'north_america')
+
+                                <span class="sc-region mt-1 block text-[#01CBE1] font-bold">
+                                    North-America
+                                </span>
+
+                            @elseif($latestDonatedRegion->region == 'south_america')
+
+                                <span class="sc-region mt-1 block text-[#01CBE1] font-bold">
+                                    South-America
+                                </span>
 
                             @else
 
