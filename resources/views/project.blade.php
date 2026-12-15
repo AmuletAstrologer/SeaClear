@@ -2,11 +2,11 @@
 
     {{-- OUR MISSION --}}
     <section class="mx-auto mt-8 w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="rounded-2xl border border-slate-200 bg-gray-800
+        <div class="rounded-2xl border-2 border-cyan-400 bg-gray-800
                 p-6 shadow-lg shadow-slate-200/70
                 sm:p-8 lg:p-10">
 
-            <h2 class="text-2xl font-semibold text-white
+            <h2 class="text-2xl text-white
                    sm:text-3xl md:text-4xl">
                 OUR MISSION
             </h2>
@@ -33,7 +33,7 @@
 
     <section class="mx-auto mt-10 w-full max-w-6xl px-4 pl-8 sm:px-6 sm:pl-10 lg:px-8 lg:pl-12">
 
-        <h2 class="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">
+        <h2 class="mt-2 text-3xl text-slate-900 sm:text-4xl">
             Projects
         </h2>
 
@@ -199,7 +199,7 @@
 
         {{-- FILTER AND ADD PROJECT --}}
         <section
-                class="mx-auto mt-8 w-full max-w-6xl rounded-xl border border-cyan-400 bg-slate-950 p-5 shadow-lg shadow-indigo-950/30">
+                class="mx-auto mt-8 w-full max-w-6xl rounded-xl border-2 border-cyan-400 bg-gray-800 p-5 shadow-lg shadow-indigo-950/30">
 
             <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
 
