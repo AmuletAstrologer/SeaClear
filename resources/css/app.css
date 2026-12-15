@@ -15,7 +15,7 @@ body {
 }
 
 .dashboard-panel {
-    background-color: #012B3C;
+    background-color: #1f2937;
     border: 2px solid #01CBE1;
     box-shadow: 0 3px 10px rgb(1 40 60 / 18%);
     color: #fff;
@@ -51,7 +51,7 @@ body {
 }
 
 .dashboard-panel2 {
-    background-color: #012B3C;
+    background-color: #1f2937;
     border: 2px solid #01CBE1;
     box-shadow: 0 3px 10px rgb(1 40 60 / 18%);
 }
@@ -84,7 +84,7 @@ body {
 }
 
 .impact-stat-card {
-    background: linear-gradient(145deg, #123647 0%, #012B3C 100%);
+    background: #1f2937;
     border: 2px solid #01CBE1;
     box-shadow: 0 6px 18px rgb(1 40 60 / 20%);
     transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
@@ -151,7 +151,7 @@ body {
     width: 15rem;
     border: 2px solid #01CBE1;
     border-radius: 0.75rem;
-    background-color: #012B3C;
+    background-color: #1f2937;
     padding: 1rem;
     box-shadow: 0 12px 28px rgb(1 20 30 / 35%);
 }
