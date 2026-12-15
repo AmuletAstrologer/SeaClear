@@ -708,6 +708,33 @@ Alpine.data('projectMap', (projects) => ({
 
     },
 
+    async deleteProject() {
+
+        if (!confirm('Are you sure you want to delete this project?')) {
+            return;
+        }
+
+        try {
+            const response = await fetch(`/project/${this.selectedProject.id}`, {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'Accept': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error('Failed to delete project.');
+            }
+
+            window.location.reload();
+
+        } catch (error) {
+            console.error(error);
+            alert('Something went wrong while deleting the project.');
+        }
+    },
+
 
 // ADD NEW PROJECT
     async addProject() {

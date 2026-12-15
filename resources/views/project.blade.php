@@ -122,18 +122,15 @@
 
                     {{-- MODAL FOOTER --}}
                     <div class="border-t border-slate-700 px-5 py-3 text-right sm:px-6">
-
-                       {{-- Only visible with projects that are "in progress" --}}
-{{--                        @if(auth()->user()->project == "in progress" )--}}
-                        <button
-                                type="button"
-                               {{-- To donate page, with project page and project name --}}
-                               {{-- @click="openEditProject()"--}}
-                                class="rounded-md border border-cyan-400 px-5 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500 hover:text-slate-950"
-                        >
-                            Donate
-                        </button>
-{{--                        @endif--}}
+                        <template x-if="selectedProject?.status === 'In Progress'">
+                            <a
+                                    :href="`/donate/${selectedProject.id}`"
+                                    @click.stop
+                                    class="rounded-md border border-cyan-400 mr-1 px-6 py-2.5 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500 hover:text-slate-950"
+                            >
+                                Donate
+                            </a>
+                        </template>
 
 
                         @auth
@@ -553,6 +550,7 @@
 
                 {{-- FORM --}}
                 <form
+                        id="edit-project-form"
                         @submit.prevent="saveProjectEdits()"
                         class="space-y-4 p-5 sm:p-6"
                 >
@@ -702,16 +700,18 @@
                     </div>
 
                     {{-- BUTTONS --}}
-                    <div class="flex justify-end gap-3 border-t border-slate-700 pt-4">
+                    <div class="flex justify-between gap-3 border-t border-slate-700 pt-4">
 
+                        {{-- DELETE PROJECT --}}
                         <button
                                 type="button"
-                                @click="editProjectModalOpen = false"
-                                class="rounded-md border border-slate-600 px-5 py-2 text-sm font-semibold text-slate-300 transition hover:bg-slate-800"
+                                @click="deleteProject()"
+                                class="rounded-md border border-red-500 px-5 py-2 text-sm font-semibold text-red-400 transition hover:bg-red-500 hover:text-white"
                         >
-                            Cancel
+                            Delete Project
                         </button>
 
+                        {{-- SAVE CHANGES --}}
                         <button
                                 type="submit"
                                 class="rounded-md bg-cyan-500 px-5 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
@@ -720,7 +720,6 @@
                         </button>
 
                     </div>
-
                 </form>
 
             </div>
@@ -749,7 +748,7 @@
 
                         <p class="mt-1 text-sm text-slate-400">
                             <span x-text="selectedFolder?.projects.length"></span>
-                            projects at this location
+                            projects in this country
                         </p>
                     </div>
 

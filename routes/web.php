@@ -22,10 +22,6 @@ Route::get('/impact', function () {
 })->name('impact');
 
 // Projects
-//Route::get('/project', function () {
-//    return view('project');
-//})->name('project');
-
 Route::get('/project', [ProjectController::class, 'index'])->name('project');
 Route::post('/project', [ProjectController::class, 'store'])->name('project.store');
 Route::put('/project/{project}', [ProjectController::class, 'update'])->name('project.update');
@@ -34,6 +30,9 @@ Route::delete('/project/{project}', [ProjectController::class, 'destroy'])->name
 // Donatieformulier tonen
 Route::get('/donate', [DonateController::class, 'create'])
     ->name('donate.create');
+
+Route::get('/donate/{project}', [DonateController::class, 'create'])
+    ->name('donate.project');
 
 // Donatieformulier verwerken
 Route::post('/donate', [DonateController::class, 'store'])
