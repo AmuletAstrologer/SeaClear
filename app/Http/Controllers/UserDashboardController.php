@@ -42,6 +42,17 @@ class UserDashboardController extends Controller
         return view('userdashboard.donations', compact('role', 'user', 'donations', 'monthlyDonations', 'regions', 'paymentMethods'));
     }
 
+    public function showDonation(Request $request, int $donation): View
+    {
+        $user = $request->user();
+        $donation = $user->donations()->findOrFail($donation);
+        $role = ucfirst($user->role);
+        $regions = Donation::REGIONS;
+        $paymentMethods = Donation::PAYMENT_METHODS;
+
+        return view('userdashboard.donation-details', compact('role', 'donation', 'regions', 'paymentMethods'));
+    }
+
     public function updateMonthlyDonation(Request $request, int $donation): RedirectResponse
     {
         $plan = $request->user()->donations()

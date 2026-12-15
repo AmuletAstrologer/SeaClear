@@ -28,6 +28,13 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+
+    public function questions(): HasMany
+    {
+        return $this->hasMany(Question::class);
+    }
+
+
     protected function casts(): array
     {
         return [
