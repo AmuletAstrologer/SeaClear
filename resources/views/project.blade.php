@@ -7,7 +7,7 @@
     </x-slot>
 
     <div
-            x-data="projectMap"
+            x-data="projectMap(@js($projects))"
             @keydown.escape.window="
             modalOpen = false;
             addProjectModalOpen = false;
@@ -121,6 +121,19 @@
 
                     {{-- MODAL FOOTER --}}
                     <div class="border-t border-slate-700 px-5 py-3 text-right sm:px-6">
+
+                       {{-- Only visible with projects that are "in progress" --}}
+{{--                        @if(auth()->user()->project == "in progress" )--}}
+                        <button
+                                type="button"
+                               {{-- To donate page, with project page and project name --}}
+                               {{-- @click="openEditProject()"--}}
+                                class="rounded-md border border-cyan-400 px-5 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500 hover:text-slate-950"
+                        >
+                            Donate
+                        </button>
+{{--                        @endif--}}
+
 
                         @auth
                             @if(auth()->user()->role == "admin" )
@@ -241,6 +254,15 @@
                         : 'bg-amber-900/50 text-amber-300'"
                         x-text="project.status"
                 ></span>
+                        {{-- Only visible with projects that are "in progress" --}}
+                        <button
+                                type="button"
+                                {{-- To donate page, with project page and project name --}}
+                                {{-- @click.stop="openProject(project)"--}}
+                                class="text-sm font-semibold text-cyan-400 transition hover:text-cyan-300"
+                        >
+                            Donate
+                        </button>
 
                         <button
                                 type="button"
@@ -532,6 +554,7 @@
                         <input
                                 type="text"
                                 x-model="editProjectData.location"
+                                @change="updateEditCoordinatesFromLocation()"
                                 required
                                 class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-cyan-400 focus:ring-cyan-400"
                         >

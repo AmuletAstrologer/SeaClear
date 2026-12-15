@@ -25,6 +25,17 @@
     font-size: var(--text-lg);
 }
 
+.textfield-sm-disabled {
+    border: 2px solid var(--color-input);
+    background-color: oklch(0.9273 0.0093 214.33 / 60%);
+    /*width: 39.8vw;*/
+    height: 6vh;
+    color: var(--color-primary);
+    font-weight: var(--font-weight-medium);
+    padding: calc(var(--spacing) * 2);
+    font-size: var(--text-lg);
+}
+
 .textarea-sm {
     border: 2px solid var(--color-input);
     background-color: var(--color-background);
