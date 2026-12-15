@@ -1,10 +1,48 @@
-
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-black leading-tight">
-            {{ __('Projects') }}
+
+    {{-- OUR MISSION --}}
+    <section class="mx-auto mt-8 w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl border border-slate-200 bg-[#01283C]
+                p-6 shadow-lg shadow-slate-200/70
+                sm:p-8 lg:p-10">
+
+            <h2 class="text-2xl font-semibold text-white
+                   sm:text-3xl md:text-4xl">
+                OUR MISSION
+            </h2>
+
+            <div class="mt-5 max-w-5xl space-y-6
+                    text-sm leading-7 text-shadow-white
+                    sm:mt-6 sm:text-base sm:leading-8 md:text-lg">
+
+                <p>
+                    At SeaClear we strive to rid the oceans of trash and transform
+                    it into usable everyday items. A world left for future
+                    generations to come for as many countries as our reach allows it.
+                </p>
+
+                <p>
+                    We do this with the newest and most advanced technology to date
+                    to ensure the best results, because our world and animals deserve it.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+
+    <section class="mx-auto mt-10 w-full max-w-6xl px-4 pl-8 sm:px-6 sm:pl-10 lg:px-8 lg:pl-12">
+
+        <h2 class="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">
+            Projects
         </h2>
-    </x-slot>
+
+        <p class="mt-3 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+            Explore our ocean cleanup projects and discover the impact
+            we are making around the world.
+        </p>
+    </section>
+
 
     <div
             x-data="projectMap(@js($projects))"
@@ -123,17 +161,17 @@
                     {{-- MODAL FOOTER --}}
                     <div class="border-t border-slate-700 px-5 py-3 text-right sm:px-6">
 
-                       {{-- Only visible with projects that are "in progress" --}}
-{{--                        @if(auth()->user()->project == "in progress" )--}}
+                        {{-- Only visible with projects that are "in progress" --}}
+                        {{--                        @if(auth()->user()->project == "in progress" )--}}
                         <button
                                 type="button"
-                               {{-- To donate page, with project page and project name --}}
-                               {{-- @click="openEditProject()"--}}
+                                {{-- To donate page, with project page and project name --}}
+                                {{-- @click="openEditProject()"--}}
                                 class="rounded-md border border-cyan-400 px-5 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500 hover:text-slate-950"
                         >
                             Donate
                         </button>
-{{--                        @endif--}}
+                        {{--                        @endif--}}
 
 
                         @auth
@@ -163,7 +201,8 @@
 
 
         {{-- FILTER AND ADD PROJECT --}}
-        <section class="mx-auto mt-8 w-full max-w-6xl rounded-xl border border-cyan-400 bg-slate-950 p-5 shadow-lg shadow-indigo-950/30">
+        <section
+                class="mx-auto mt-8 w-full max-w-6xl rounded-xl border border-cyan-400 bg-slate-950 p-5 shadow-lg shadow-indigo-950/30">
 
             <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
 
@@ -190,13 +229,13 @@
                 {{-- ADD PROJECT BUTTON --}}
                 @auth
                     @if (auth()->user()->role == "admin")
-                <button
-                        type="button"
-                        @click="addProjectModalOpen = true"
-                        class="rounded-md bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
-                >
-                    + Add new location
-                </button>
+                        <button
+                                type="button"
+                                @click="addProjectModalOpen = true"
+                                class="rounded-md bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
+                        >
+                            + Add new location
+                        </button>
                     @endauth
                 @endif
 
@@ -296,7 +335,6 @@
             </template>
 
         </section>
-
 
 
         {{-- ADD PROJECT MODAL --}}
