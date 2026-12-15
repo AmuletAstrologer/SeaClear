@@ -7,11 +7,12 @@
     </x-slot>
 
     <div
-            x-data="projectMap"
+            x-data="projectMap(@js($projects))"
             @keydown.escape.window="
             modalOpen = false;
             addProjectModalOpen = false;
             editProjectModalOpen = false;
+            folderModalOpen = false;
         "
             class="px-4 py-8 sm:px-6 sm:py-10 lg:px-8"
     >
@@ -122,6 +123,19 @@
                     {{-- MODAL FOOTER --}}
                     <div class="border-t border-slate-700 px-5 py-3 text-right sm:px-6">
 
+                       {{-- Only visible with projects that are "in progress" --}}
+{{--                        @if(auth()->user()->project == "in progress" )--}}
+                        <button
+                                type="button"
+                               {{-- To donate page, with project page and project name --}}
+                               {{-- @click="openEditProject()"--}}
+                                class="rounded-md border border-cyan-400 px-5 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500 hover:text-slate-950"
+                        >
+                            Donate
+                        </button>
+{{--                        @endif--}}
+
+
                         @auth
                             @if(auth()->user()->role == "admin" )
                                 <button
@@ -198,70 +212,88 @@
         >
 
             <template
-                    x-for="project in filteredProjects()"
-                    :key="project.title"
+                    x-for="group in filteredProjectGroups()"
+                    :key="group.key"
             >
+
                 <article
-                        @click="flyToProject(project)"
-                        class="group cursor-pointer rounded-xl border hover:border-slate-800 hover:bg-slate-900/70 p-6 text-left transition duration-300 border-cyan-400 bg-slate-900 shadow-lg shadow-cyan-950/30"
+                        @click="openFolder(group)"
+                        class="group relative cursor-pointer rounded-xl border border-cyan-400 bg-slate-900 p-6 text-left shadow-lg shadow-cyan-950/30 transition duration-300 hover:border-cyan-300 hover:bg-slate-900/70"
                 >
+
+                    {{-- FOLDER EFFECT --}}
+                    <div
+                            class="absolute -top-2 left-5 h-2 w-16 rounded-t-md border border-cyan-700 bg-cyan-950"
+                    ></div>
 
                     {{-- LOCATION AND YEAR --}}
                     <div class="flex items-center justify-between gap-3">
+
                 <span
                         class="text-sm font-medium text-cyan-400"
-                        x-text="project.location"
+                        x-text="group.country"
                 ></span>
 
                         <span
                                 class="rounded-md bg-slate-800 px-2 py-1 text-xs text-white"
-                                x-text="project.year"
+                                x-text="group.projects[0].year"
                         ></span>
+
                     </div>
 
-                    {{-- PROJECT TITLE --}}
+                    {{-- PROJECT COUNT --}}
+                    <div class="mt-4 flex items-center gap-2">
+
+                <span
+                        class="rounded-md bg-cyan-950 px-3 py-1 text-xs font-semibold text-cyan-300"
+                        x-text="group.projects.length + (group.projects.length === 1 ? ' project' : ' projects')"
+                ></span>
+
+                        <span
+                                x-show="group.projects.length > 1"
+                                class="text-xs text-slate-400"
+                        >
+                    <span x-text="group.projects.length"></span> items in folder
+                </span>
+
+                    </div>
+
+                    {{-- NEWEST PROJECT TITLE --}}
                     <h2
                             class="mt-4 text-lg font-semibold text-white transition group-hover:text-cyan-300"
-                            x-text="project.title"
+                            x-text="group.projects[0].title"
                     ></h2>
 
-                    {{-- PROJECT DESCRIPTION --}}
+                    {{-- NEWEST PROJECT DESCRIPTION --}}
                     <p
                             class="mt-2 text-sm leading-6 text-white"
-                            x-text="project.description"
+                            x-text="group.projects[0].description"
                     ></p>
 
-                    {{-- PROJECT STATUS AND VIEW BUTTON --}}
+                    {{-- PROJECT STATUS AND BUTTON --}}
                     <div class="mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
 
                 <span
                         class="rounded-md px-3 py-1 text-xs font-semibold"
-                        :class="project.status === 'Completed'
+                        :class="group.projects[0].status === 'Completed'
                         ? 'bg-emerald-900/50 text-emerald-300'
                         : 'bg-amber-900/50 text-amber-300'"
-                        x-text="project.status"
+                        x-text="group.projects[0].status"
                 ></span>
 
                         <button
                                 type="button"
-                                @click.stop="openProject(project)"
+                                @click.stop="openFolder(group)"
                                 class="text-sm font-semibold text-cyan-400 transition hover:text-cyan-300"
                         >
-                            View project →
+                            View folder →
                         </button>
 
                     </div>
 
                 </article>
-            </template>
 
-            {{-- EMPTY FILTER RESULT --}}
-            <p
-                    x-show="filteredProjects().length === 0"
-                    class="col-span-full py-8 text-center text-slate-400"
-            >
-                No projects found for this filter.
-            </p>
+            </template>
 
         </section>
 
@@ -331,6 +363,20 @@
                                 placeholder="e.g. Rotterdam, Netherlands"
                                 @change="updateCoordinatesFromLocation()"
                                 class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-cyan-400 focus:ring-cyan-400"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-sm font-medium text-cyan-300">
+                            Country
+                        </label>
+
+                        <input
+                                type="text"
+                                x-model="newProject.country"
+                                readonly
+                                placeholder="Automatically detected"
+                                class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-slate-300"
                         >
                     </div>
 
@@ -532,8 +578,23 @@
                         <input
                                 type="text"
                                 x-model="editProjectData.location"
+                                @change="updateEditCoordinatesFromLocation()"
                                 required
                                 class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-cyan-400 focus:ring-cyan-400"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-sm font-medium text-cyan-300">
+                            Country
+                        </label>
+
+                        <input
+                                type="text"
+                                x-model="editProjectData.country"
+                                readonly
+                                placeholder="Automatically detected"
+                                class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-slate-300"
                         >
                     </div>
 
@@ -663,6 +724,109 @@
                 </form>
 
             </div>
+        </div>
+
+        {{-- PROJECT FOLDER MODAL --}}
+        <div
+                x-show="folderModalOpen"
+                x-cloak
+                @click.self="folderModalOpen = false"
+                class="fixed inset-0 z-[2000] flex items-center justify-center bg-black/80 p-4"
+        >
+
+            <div
+                    class="w-full max-w-2xl rounded-xl border border-cyan-800 bg-slate-950 p-6 shadow-2xl shadow-indigo-950/40"
+            >
+
+                {{-- FOLDER HEADER --}}
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+
+                    <div>
+                        <h2
+                                class="text-xl font-bold text-cyan-300"
+                                x-text="selectedFolder?.country"
+                        ></h2>
+
+                        <p class="mt-1 text-sm text-slate-400">
+                            <span x-text="selectedFolder?.projects.length"></span>
+                            projects at this location
+                        </p>
+                    </div>
+
+                    <button
+                            type="button"
+                            @click="folderModalOpen = false"
+                            class="text-2xl text-slate-400 transition hover:text-white"
+                    >
+                        &times;
+                    </button>
+
+                </div>
+
+                {{-- PROJECT LIST --}}
+                <div class="mt-5 max-h-[60vh] space-y-3 overflow-y-auto">
+
+                    <template
+                            x-for="(project, index) in (selectedFolder?.projects || [])"
+                            :key="project.id"
+                    >
+
+                        <button
+                                type="button"
+                                @click="openProject(project)"
+                                class="w-full rounded-lg border border-cyan-900 bg-slate-900 p-4 text-left transition hover:border-cyan-400 hover:bg-slate-800"
+                        >
+
+                            <div class="flex items-center justify-between gap-3">
+
+                                <h3
+                                        class="font-semibold text-white"
+                                        x-text="project.title"
+                                ></h3>
+
+                                <span
+                                        x-show="index === 0"
+                                        class="rounded-md bg-cyan-950 px-2 py-1 text-xs font-semibold text-cyan-300"
+                                >
+                            Newest
+                        </span>
+
+                            </div>
+
+                            <div class="mt-2 flex items-center justify-between gap-3">
+
+                        <span
+                                class="text-sm text-slate-400"
+                                x-text="project.year"
+                        ></span>
+
+                                <span
+                                        class="rounded-md px-3 py-1 text-xs font-semibold"
+                                        :class="project.status === 'Completed'
+                                ? 'bg-emerald-900/50 text-emerald-300'
+                                : 'bg-amber-900/50 text-amber-300'"
+                                        x-text="project.status"
+                                ></span>
+
+                            </div>
+
+                            <p
+                                    class="mt-2 text-sm text-slate-300"
+                                    x-text="project.description"
+                            ></p>
+
+                            <p class="mt-3 text-sm font-semibold text-cyan-400">
+                                View project →
+                            </p>
+
+                        </button>
+
+                    </template>
+
+                </div>
+
+            </div>
+
         </div>
 
     </div>
