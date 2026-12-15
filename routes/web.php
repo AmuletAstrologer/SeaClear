@@ -4,6 +4,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DonateController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SupportController;
 use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
@@ -55,10 +56,14 @@ Route::get('/test', function () {
     return view('test');
 })->name('test');
 
-// Test
+// Support
 Route::get('/support', function () {
     return view('inquire');
 })->name('inquire');
+
+Route::post('/support', [SupportController::class, 'store'])
+    ->name('support.store')
+    ->middleware('auth');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
