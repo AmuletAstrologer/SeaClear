@@ -175,11 +175,38 @@
 
         @endif
 
+        {{-- Animated hero wave --}}
+        <div
+                aria-hidden="true"
+                class="pointer-events-none relative z-30 h-12 overflow-hidden md:h-16"
+        >
+            <div
+                    data-home-reveal="wave"
+                    class="absolute bottom-0 left-0 h-full w-[200%]"
+            >
+                <svg
+                        class="block h-full w-full"
+                        viewBox="0 0 2880 60"
+                        preserveAspectRatio="none"
+                >
+                    <path
+                            fill="#FFFFFF"
+                            d="M0,30
+                       C240,-5 480,-5 720,30
+                       S1200,65 1440,30
+                       S1920,-5 2160,30
+                       S2640,65 2880,30
+                       L2880,60
+                       L0,60 Z"
+                    />
+                </svg>
+            </div>
+        </div>
+
     </header>
 
-
     {{-- Statistics --}}
-    <section class="border-t-4 border-[#01CBE1] bg-white text-[#012B3C]">
+    <section class="bg-white text-[#012B3C]">
 
         <div class="mx-auto max-w-7xl px-6 py-12 md:px-12">
 
@@ -400,7 +427,7 @@
                     </p>
 
                     <a
-                            href="{{ url('/about') }}"
+                            href="{{ url('/project') }}"
                             class="sc-button-text inline-flex items-center justify-center rounded-lg bg-[#01CBE1] px-8 py-3 text-[#012B3C] transition duration-300 hover:bg-[#012B3C] hover:text-white motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#012B3C]"
                     >
                         Read more
