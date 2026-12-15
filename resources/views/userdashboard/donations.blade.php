@@ -52,7 +52,7 @@
                                 <td class="whitespace-nowrap px-4 py-4">
                                     <a href="{{ route('userdashboard.donations.show', $donation) }}"
                                        class="inline-flex rounded-lg border-2 border-[#01CBE1] bg-[#01CBE1] px-3 py-1.5 text-sm font-semibold text-[#012B3C] transition hover:bg-white hover:text-[#012B3C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01CBE1]">
-                                        Receipt
+                                        View
                                     </a>
                                 </td>
                             </tr>

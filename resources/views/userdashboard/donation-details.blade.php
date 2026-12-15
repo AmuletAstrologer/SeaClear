@@ -83,7 +83,7 @@
 
     {{--            receipt download           --}}
 
-    <section class="background-foreground max-w-200 h-250 mt-8 p-4 ">
+    <section class="background-foreground max-w-200 h-250 mt-8 p-4 hidden print:block">
 
         <div class="flex flex-row gap-4 ml-3 mt-3">
             <img class="h-30 w-30 object-cover" src="{{ asset('favicon.ico') }}" alt="Logo">

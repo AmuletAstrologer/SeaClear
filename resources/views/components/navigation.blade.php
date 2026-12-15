@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-gray-800 border-b border-gray-100">
+<nav x-data="{ open: false }" class="bg-gray-800 border-b border-gray-100 print:hidden">
 
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -163,12 +163,12 @@
             {{--                        {{ __('Supportdashboard') }}--}}
             {{--                    </x-laravel.nav-link>--}}
             {{--                @endauth--}}
-                <x-laravel.responsive-nav-link :href="route('userdashboard')" :active="request()->routeIs('userdashboard')">
-                    {{ __('Dashboard') }}
-                </x-laravel.responsive-nav-link>
-                <x-laravel.responsive-nav-link :href="route('home')" :active="request()->routeIs('home')">
-                    {{ __('Home') }}
-                </x-laravel.responsive-nav-link>
+            <x-laravel.responsive-nav-link :href="route('userdashboard')" :active="request()->routeIs('userdashboard')">
+                {{ __('Dashboard') }}
+            </x-laravel.responsive-nav-link>
+            <x-laravel.responsive-nav-link :href="route('home')" :active="request()->routeIs('home')">
+                {{ __('Home') }}
+            </x-laravel.responsive-nav-link>
             <x-laravel.responsive-nav-link :href="route('about')" :active="request()->routeIs('about')">
                 {{ __('About') }}
             </x-laravel.responsive-nav-link>
