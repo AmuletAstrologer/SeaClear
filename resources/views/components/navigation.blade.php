@@ -31,9 +31,9 @@
                 {{--                        </x-laravel.nav-link>--}}
                 {{--                    @endauth--}}
 
-                <x-laravel.nav-link :href="route('about')" :active="request()->routeIs('about')">
-                    {{ __('About') }}
-                </x-laravel.nav-link>
+                {{--                <x-laravel.nav-link :href="route('about')" :active="request()->routeIs('about')">--}}
+                {{--                    {{ __('About') }}--}}
+                {{--                </x-laravel.nav-link>--}}
 
 
                 <x-laravel.nav-link :href="route('project')" :active="request()->routeIs('project')">
