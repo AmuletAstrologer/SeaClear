@@ -20,10 +20,7 @@
 
                 <div class="max-w-xl">
 
-                    <h1
-                            data-home-hero
-                            class="mb-5 text-4xl font-bold md:text-5xl lg:text-6xl"
-                    >
+                    <h1 data-home-hero class="mb-5">
                         Join our cause
                     </h1>
 
@@ -74,12 +71,8 @@
 
                 <div class="max-w-4xl">
 
-                    <h1
-                            data-home-hero
-                            class="mb-8 flex flex-wrap items-baseline gap-x-4 text-4xl font-bold md:text-5xl lg:text-6xl"
-                    >
-                        <span class="whitespace-nowrap">Welcome back,</span>
-                        <span class="whitespace-nowrap">{{ auth()->user()->name }}</span>
+                    <h1 data-home-hero class="mb-8">
+                        Welcome back, {{ auth()->user()->name }}
                     </h1>
 
                     <p
