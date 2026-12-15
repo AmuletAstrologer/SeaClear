@@ -20,16 +20,13 @@
 
                 <div class="max-w-xl">
 
-                    <h1
-                            data-home-hero
-                            class="mb-5 text-4xl font-bold md:text-5xl lg:text-6xl"
-                    >
+                    <h1 data-home-hero class="mb-5">
                         Join our cause
                     </h1>
 
                     <p
                             data-home-hero
-                            class="mb-4 text-lg leading-relaxed md:text-xl"
+                            class="mb-4"
                     >
                         SeaClear is an international non-profit organisation
                         dedicated to removing plastic from oceans and rivers worldwide.
@@ -37,7 +34,7 @@
 
                     <p
                             data-home-hero
-                            class="mb-8 text-lg leading-relaxed"
+                            class="mb-8"
                     >
                         Together, we can create cleaner waters and a healthier
                         future for our planet.
@@ -50,14 +47,14 @@
 
                         <a
                                 href="{{ url('/donate') }}"
-                                class="inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] bg-[#01CBE1] px-6 py-3 font-bold text-[#012B3C] transition duration-300 hover:bg-white motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                                class="sc-button-text inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] bg-[#01CBE1] px-6 py-3 text-[#012B3C] transition duration-300 hover:bg-white motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
                             Donate
                         </a>
 
                         <a
                                 href="{{ url('/project') }}"
-                                class="inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] px-6 py-3 font-bold text-white transition duration-300 hover:bg-[#01CBE1] hover:text-[#012B3C] motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                                class="sc-button-text inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] px-6 py-3 text-white transition duration-300 hover:bg-[#01CBE1] hover:text-[#012B3C] motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
                             Past Projects
                         </a>
@@ -74,24 +71,20 @@
 
                 <div class="max-w-4xl">
 
-                    <h1
-                            data-home-hero
-                            class="mb-8 flex flex-wrap items-baseline gap-x-4 text-4xl font-bold md:text-5xl lg:text-6xl"
-                    >
-                        <span class="whitespace-nowrap">Welcome back,</span>
-                        <span class="whitespace-nowrap">{{ auth()->user()->name }}</span>
+                    <h1 data-home-hero class="mb-8">
+                        Welcome back, {{ auth()->user()->name }}
                     </h1>
 
                     <p
                             data-home-hero
-                            class="mb-6 max-w-3xl text-lg leading-relaxed md:text-xl"
+                            class="mb-6 max-w-3xl"
                     >
                         With your donation we have successfully cleaned up the seas even more.
                     </p>
 
                     <p
                             data-home-hero
-                            class="mb-10 max-w-3xl text-lg leading-relaxed"
+                            class="mb-10 max-w-3xl"
                     >
                         This is where you were able to make the biggest impact with your donation:
                     </p>
@@ -127,13 +120,13 @@
 
                             @if($latestDonatedRegion->region == 'where_needed')
 
-                                <span class="mt-1 block text-4xl font-bold text-[#01CBE1]">
+                                <span class="sc-region mt-1 block text-[#01CBE1] font-bold">
                                     Asia
                                 </span>
 
                             @else
 
-                                <span class="mt-1 block capitalize text-4xl font-bold text-[#01CBE1]">
+                                <span class="sc-region mt-1 block capitalize text-[#01CBE1] font-bold">
                                     {{ $latestDonatedRegion->region }}
                                 </span>
 
@@ -150,14 +143,14 @@
 
                         <a
                                 href="{{ route('donate.create') }}"
-                                class="inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] bg-[#01CBE1] px-6 py-3 font-bold text-[#012B3C] transition duration-300 hover:bg-white motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                                class="sc-button-text inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] bg-[#01CBE1] px-6 py-3 text-[#012B3C] transition duration-300 hover:bg-white motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
                             Donate again
                         </a>
 
                         <a
                                 href="{{ route('impact') }}"
-                                class="inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] px-6 py-3 font-bold text-white transition duration-300 hover:bg-[#01CBE1] hover:text-[#012B3C] motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                                class="sc-button-text inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] px-6 py-3 text-white transition duration-300 hover:bg-[#01CBE1] hover:text-[#012B3C] motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
                             View your impact
                         </a>
@@ -185,11 +178,11 @@
                 {{-- Statistic 1 --}}
                 <div class="flex flex-col items-center">
 
-                    <p class="text-5xl font-bold tabular-nums lg:text-6xl" data-roll-number>
+                    <p class="sc-statistic" data-roll-number>
                         65M
                     </p>
 
-                    <p class="mt-2 text-lg">
+                    <p class="sc-statistic-label mt-2">
                         KG trash removed
                     </p>
 
@@ -204,11 +197,11 @@
                 {{-- Statistic 2 --}}
                 <div class="flex flex-col items-center">
 
-                    <p class="text-5xl font-bold tabular-nums lg:text-6xl" data-roll-number>
+                    <p class="sc-statistic" data-roll-number>
                         1M
                     </p>
 
-                    <p class="mt-2 text-lg">
+                    <p class="sc-statistic-label mt-2">
                         Donations worldwide
                     </p>
 
@@ -223,11 +216,11 @@
                 {{-- Statistic 3 --}}
                 <div class="flex flex-col items-center">
 
-                    <p class="text-5xl font-bold tabular-nums lg:text-6xl" data-roll-number>
+                    <p class="sc-statistic" data-roll-number>
                         2.5 - 3%
                     </p>
 
-                    <p class="mt-2 text-lg">
+                    <p class="sc-statistic-label mt-2">
                         Of waters cleaned
                     </p>
 
@@ -250,7 +243,7 @@
 
         <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 py-16 md:px-12 lg:grid-cols-2 lg:py-24">
 
-            {{-- Information text: slide in from left --}}
+            {{-- Information text --}}
             <div>
 
                 <div
@@ -258,30 +251,30 @@
                         class="mb-5 h-1 w-24 origin-left bg-[#01CBE1]"
                 ></div>
 
-                <h2 class="mb-6 text-3xl font-bold text-[#01CBE1] md:text-4xl">
+                <h2 class="mb-6 text-[#01CBE1]">
                     A worldwide problem
                 </h2>
 
-                <p class="mb-5 text-lg leading-relaxed">
+                <p class="mb-5">
                     Plastic pollution threatens oceans and rivers across
                     the world, harming marine wildlife and ecosystems.
                 </p>
 
-                <p class="mb-8 text-lg leading-relaxed">
+                <p class="mb-8">
                     Plastics can persist for decades, breaking down into
                     microplastics that can enter the human food chain.
                 </p>
 
-                <h3 class="mb-4 text-2xl font-bold text-[#01CBE1]">
+                <h3 class="mb-4 text-[#01CBE1]">
                     How we make a difference
                 </h3>
 
-                <p class="mb-5 text-lg leading-relaxed">
+                <p class="mb-5">
                     SeaClear combines technology, research and cleanup
                     projects to remove plastic from polluted waters.
                 </p>
 
-                <p class="text-lg leading-relaxed">
+                <p>
                     With the support of our donors, we can contribute
                     to cleaner oceans and rivers worldwide.
                 </p>
@@ -289,7 +282,7 @@
             </div>
 
 
-            {{-- Information image: slide in and hover zoom --}}
+            {{-- Information image --}}
             <div>
 
                 <div class="overflow-hidden rounded-xl border-2 border-[#01CBE1]">
@@ -325,12 +318,12 @@
                     <path
                             fill="#F3F7F8"
                             d="M0,30
-                   C240,-5 480,-5 720,30
-                   S1200,65 1440,30
-                   S1920,-5 2160,30
-                   S2640,65 2880,30
-                   L2880,60
-                   L0,60 Z"
+                           C240,-5 480,-5 720,30
+                           S1200,65 1440,30
+                           S1920,-5 2160,30
+                           S2640,65 2880,30
+                           L2880,60
+                           L0,60 Z"
                     />
                 </svg>
             </div>
@@ -347,7 +340,7 @@
                 class="mx-auto max-w-7xl px-6 py-16 text-center md:px-12"
         >
 
-            <h2 class="text-3xl font-bold md:text-4xl">
+            <h2>
                 The latest news
             </h2>
 
@@ -356,14 +349,14 @@
                     class="mx-auto mt-4 h-0.5 w-32 origin-left bg-[#012B3C]"
             ></div>
 
-            <p class="mx-auto mb-8 mt-6 max-w-2xl text-lg leading-relaxed">
+            <p class="mx-auto mb-8 mt-6 max-w-2xl">
                 Discover our latest cleanup projects, progress and
                 developments in the fight against plastic pollution.
             </p>
 
             <a
                     href="{{ url('/about') }}"
-                    class="inline-flex items-center justify-center rounded-lg bg-[#01CBE1] px-8 py-3 font-bold text-[#012B3C] transition duration-300 hover:bg-[#012B3C] hover:text-white motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#012B3C]"
+                    class="sc-button-text inline-flex items-center justify-center rounded-lg bg-[#01CBE1] px-8 py-3 text-[#012B3C] transition duration-300 hover:bg-[#012B3C] hover:text-white motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#012B3C]"
             >
                 Read more
             </a>
@@ -460,7 +453,7 @@
                 });
 
 
-                // 4. Personal donation impact highlight
+                // 3. Personal donation impact highlight
                 const impact = document.querySelector(
                     '[data-home-impact]'
                 );
@@ -482,48 +475,12 @@
                 });
 
 
-                // 5. Scroll reveal animations
+                // 4. Scroll reveal animations
                 function revealElement(element) {
 
                     const type = element.dataset.homeReveal;
 
                     switch (type) {
-
-                        case 'left':
-
-                            animateElement(element, [
-                                {
-                                    opacity: 0.35,
-                                    transform: 'translateX(-35px)'
-                                },
-                                {
-                                    opacity: 1,
-                                    transform: 'translateX(0)'
-                                }
-                            ], {
-                                duration: 850
-                            });
-
-                            break;
-
-
-                        case 'right':
-
-                            animateElement(element, [
-                                {
-                                    opacity: 0.35,
-                                    transform: 'translateX(35px)'
-                                },
-                                {
-                                    opacity: 1,
-                                    transform: 'translateX(0)'
-                                }
-                            ], {
-                                duration: 850
-                            });
-
-                            break;
-
 
                         case 'line':
 
@@ -582,7 +539,7 @@
                 }
 
 
-                // 6. Rolling number animation
+                // 5. Rolling number animation
                 function rollNumber(counter) {
 
                     const value = counter.textContent.trim();
@@ -665,7 +622,7 @@
                 }
 
 
-                // 7. Activate scroll animations when visible
+                // 6. Activate scroll animations when visible
                 let observer = null;
 
                 if ('IntersectionObserver' in window) {
@@ -683,7 +640,7 @@
 
                             const element = entry.target;
 
-                            // Only animate each element once.
+                            // Only trigger each animation once.
                             observer.unobserve(element);
 
                             if (element.hasAttribute('data-roll-number')) {
@@ -714,7 +671,7 @@
                 }
 
 
-                // 8. Respect accessibility preference changes
+                // 7. Respect accessibility preference changes
                 reducedMotion.addEventListener('change', event => {
 
                     if (!event.matches) {
