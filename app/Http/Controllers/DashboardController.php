@@ -114,14 +114,18 @@ class DashboardController extends Controller
         return redirect()->route('dashboard.showowndetails');
     }
 
-    public function donations()
+    public function donations(): View
     {
         $user = auth()->user();
         $role = ucfirst($user->role);
 
-        $allDonations = Donation::all();
+        $allDonations = Donation::query()
+            ->with('user:id,name,email')
+            ->latest()
+            ->get();
+        $regions = Donation::REGIONS;
         $paymentMethods = Donation::PAYMENT_METHODS;
 
-        return view('dashboard.donations', compact('allDonations', 'role', 'paymentMethods'));
+        return view('dashboard.donations', compact('allDonations', 'role', 'regions', 'paymentMethods'));
     }
 }

@@ -31,7 +31,7 @@
                             <th scope="col" class="px-4 py-3 font-medium">Monthly</th>
                             <th scope="col" class="px-4 py-3 font-medium">Destination</th>
                             <th scope="col" class="px-4 py-3 font-medium">Payment method</th>
-                            <th scope="col" class="px-4 py-3 font-medium">Action</th>
+                            <th scope="col" class="px-4 py-3 font-medium">Overview</th>
                         </tr>
                         </thead>
                         <tbody class="divide-y divide-white/10">
@@ -52,7 +52,7 @@
                                 <td class="whitespace-nowrap px-4 py-4">
                                     <a href="{{ route('userdashboard.donations.show', $donation) }}"
                                        class="inline-flex rounded-lg border-2 border-[#01CBE1] bg-[#01CBE1] px-3 py-1.5 text-sm font-semibold text-[#012B3C] transition hover:bg-white hover:text-[#012B3C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01CBE1]">
-                                        View details
+                                        View
                                     </a>
                                 </td>
                             </tr>

@@ -4,9 +4,9 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DonateController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SupportController;
 use App\Http\Controllers\UserDashboardController;
-use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 
 // Home
@@ -85,6 +85,15 @@ Route::middleware('auth')->group(function () {
         Route::get('/dashboard/users/{user}', [DashboardController::class, 'userdetails'])->name('dashboard.userdetails');
         Route::patch('/dashboard/users/{user}', [DashboardController::class, 'edituserdetails'])->name('dashboard.useredithandler');
         Route::get('/dashboard/donations', [DashboardController::class, 'donations'])->name('dashboard.donations');
+        Route::get('/dashboard/donations/{donation}', [UserDashboardController::class, 'showDonation'])
+            ->whereNumber('donation')
+            ->name('dashboard.donations.show');
+        Route::patch('/dashboard/donations/{donation}/monthly', [UserDashboardController::class, 'updateMonthlyDonation'])
+            ->whereNumber('donation')
+            ->name('dashboard.donations.update');
+        Route::delete('/dashboard/donations/{donation}/monthly', [UserDashboardController::class, 'cancelMonthlyDonation'])
+            ->whereNumber('donation')
+            ->name('dashboard.donations.cancel');
     });
 
     // User Dashboard
@@ -94,6 +103,9 @@ Route::middleware('auth')->group(function () {
     Route::patch('/userdashboard/donations/{donation}', [UserDashboardController::class, 'updateMonthlyDonation'])
         ->whereNumber('donation')
         ->name('userdashboard.donations.update');
+    Route::delete('/userdashboard/donations/{donation}/monthly', [UserDashboardController::class, 'cancelMonthlyDonation'])
+        ->whereNumber('donation')
+        ->name('userdashboard.donations.cancel');
 
     Route::get('/userdashboard/donations/{donation}', [UserDashboardController::class, 'showDonation'])
         ->whereNumber('donation')

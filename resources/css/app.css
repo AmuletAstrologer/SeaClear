@@ -6,6 +6,7 @@
 @import "components/form.css" layer(components);
 @import "components/faq.css" layer(components);
 
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../**/*.blade.php';
 
@@ -15,7 +16,7 @@ body {
 }
 
 .dashboard-panel {
-    background-color: #012B3C;
+    background-color: #1f2937;
     border: 2px solid #01CBE1;
     box-shadow: 0 3px 10px rgb(1 40 60 / 18%);
     color: #fff;
@@ -50,8 +51,41 @@ body {
     color: #01283C;
 }
 
+.dashboard-panel2 {
+    background-color: #1f2937;
+    border: 2px solid #01CBE1;
+    box-shadow: 0 3px 10px rgb(1 40 60 / 18%);
+}
+
+.dashboard-panel2 [class*="border-white"],
+.dashboard-panel2 [class*="divide-white"] > :not(:last-child) {
+    border-color: rgb(1 203 225 / 40%);
+}
+
+.dashboard-panel2 [class~="hover:bg-white"]:hover {
+    background-color: #fff;
+}
+
+.dashboard-panel2 a[class*="border-[#01283C"],
+.dashboard-panel2 button[class*="border-[#01283C"] {
+    background-color: #01CBE1;
+    border-color: #01CBE1;
+    border-width: 2px;
+}
+
+.dashboard-panel2 a[class*="border-[#01283C"]:hover,
+.dashboard-panel2 button[class*="border-[#01283C"]:hover {
+    background-color: #fff;
+}
+
+.dashboard-panel2 input:not([type="checkbox"]):not([class*="border-red"]) {
+    background-color: #F3F7F8;
+    border-color: rgb(1 203 225 / 60%);
+    border-width: 2px;
+}
+
 .impact-stat-card {
-    background: linear-gradient(145deg, #123647 0%, #012B3C 100%);
+    background: #1f2937;
     border: 2px solid #01CBE1;
     box-shadow: 0 6px 18px rgb(1 40 60 / 20%);
     transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
@@ -118,7 +152,7 @@ body {
     width: 15rem;
     border: 2px solid #01CBE1;
     border-radius: 0.75rem;
-    background-color: #012B3C;
+    background-color: #1f2937;
     padding: 1rem;
     box-shadow: 0 12px 28px rgb(1 20 30 / 35%);
 }
@@ -131,6 +165,7 @@ body {
     --color-input: oklch(0.8074 0.0209 229.11);
     --color-interactable: oklch(0.4585 0.0434 234.48);
     --color-utilities: oklch(0.703 0 0);
+    --font-sans: 'Figtree Variable', Arial, sans-serif;
 }
 
 
@@ -210,6 +245,18 @@ body {
     cursor: grabbing;
 }
 
+@media print {
+    @page {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    body {
+        padding-top: 72px;
+        padding-bottom: 72px;
+    }
+}
+
 /* COUNTRY PROJECT MARKERS */
 .seaclear-country-marker {
     background: transparent;
@@ -241,3 +288,108 @@ body {
     background: #06b6d4;
     transform: scale(1.12);
 }
+
+/* SeaClear Typography */
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1 {
+        font-size: 50px;
+        font-weight: 300;
+        letter-spacing: -0.035em;
+        line-height: 0.95;
+        text-transform: uppercase;
+        text-wrap: balance;
+    }
+
+    h2 {
+        font-size: 40px;
+        font-weight: 300;
+        letter-spacing: -0.035em;
+        line-height: 1.05;
+        text-transform: uppercase;
+        text-wrap: balance;
+    }
+
+    h3 {
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        line-height: 1.2;
+    }
+
+    p {
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 767px) {
+        h1 {
+            font-size: 36px;
+        }
+
+        h2 {
+            font-size: 30px;
+        }
+
+        h3 {
+            font-size: 22px;
+        }
+
+        p {
+            font-size: 16px;
+        }
+    }
+}
+
+@layer components {
+    .sc-button-text {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.035em;
+        line-height: 1.25;
+        text-transform: uppercase;
+    }
+
+    .sc-statistic {
+        font-size: 60px;
+        font-weight: 300;
+        letter-spacing: -0.035em;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .sc-statistic-label {
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.4;
+    }
+
+    .sc-region {
+        font-size: 40px;
+        font-weight: 300;
+        letter-spacing: -0.035em;
+        line-height: 1.1;
+    }
+
+    @media (max-width: 767px) {
+        .sc-statistic {
+            font-size: 48px;
+        }
+
+        .sc-statistic-label {
+            font-size: 16px;
+        }
+
+        .sc-region {
+            font-size: 32px;
+        }
+    }
+}
+
