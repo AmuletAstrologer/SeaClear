@@ -152,19 +152,40 @@
             {{--    form field    --}}
 
             <form action="" method="post" class="m-6">
+                @csrf
 
                 <h2 class="primary-text hbig mb-2 text-center md:text-left">New inquiry</h2>
 
                 <div class="form-field-style1">
                     <label for="name" class="input-label text-center md:text-left">Name</label>
-                    <input type="text" id="name" name="name" class="textfield-sm w-auto lg:w-191"
-                           placeholder="Enter your name.">
+                    <div class="relative w-auto lg:w-191">
+                        <input type="text" id="name" name="name"
+                               class="textfield-sm-disabled w-full pr-12"
+                               placeholder="Enter your name." disabled="disabled" value="{{ Auth::user()->name }}">
+                        <svg class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2"
+                             xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none"
+                             stroke="#01283c" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
                 </div>
 
                 <div class="form-field-style1">
                     <label for="email" class="input-label text-center md:text-left">E-mail</label>
-                    <input type="text" id="email" name="email" class="textfield-sm w-auto lg:w-191"
-                           placeholder="Enter your e-mail.">
+                    <div class="relative w-auto lg:w-191">
+                        <input type="text" id="email" name="email"
+                               class="textfield-sm-disabled w-full pr-12"
+                               placeholder="Enter your e-mail." disabled="disabled" value="{{ Auth::user()->email }}">
+                        <svg class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2"
+                             xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none"
+                             stroke="#01283c" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
                 </div>
 
                 <div class="form-field-style1">
@@ -173,12 +194,20 @@
                            placeholder="Write your question here...">
                 </div>
 
+                @error('question')
+                <p class="text-red-600">{{ $message }}</p>
+                @enderror
+
                 <div class="form-field-style1 mt-5">
                     <label for="description" class="input-label text-center md:text-left">Description</label>
                     <textarea id="description" name="description" rows="4" cols="50"
                               class="textarea-sm primary-text w-auto lg:w-191"
                               placeholder="Describe your question in detail here..."></textarea>
                 </div>
+
+                @error('description')
+                <p class="text-red-600">{{ $message }}</p>
+                @enderror
 
                 <button type="submit" class="btn-big btn-style1 mt-8 formbutton w-auto lg:w-191">Send</button>
 

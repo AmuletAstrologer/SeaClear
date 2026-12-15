@@ -24,6 +24,21 @@ it('renders the public donation form for guests', function () {
         ->assertSeeHtml('action="'.route('donate.store').'"');
 });
 
+it('associates labels with every project form control', function () {
+    $response = $this->get(route('project'));
+
+    $response->assertOk();
+
+    foreach (['title', 'location', 'country', 'year', 'status', 'description', 'result', 'latitude', 'longitude'] as $field) {
+        foreach (['add', 'edit'] as $form) {
+            $id = "{$form}-project-{$field}";
+
+            $response->assertSeeHtml('for="'.$id.'"')
+                ->assertSeeHtml('id="'.$id.'"');
+        }
+    }
+});
+
 it('renders a placeholder for unfinished navigation pages', function (string $route, string $title) {
     $response = $this->get(route($route));
 

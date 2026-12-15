@@ -30,7 +30,7 @@
             </section>
 
             <section aria-label="Your impact statistics"
-                     class="grid min-h-0 flex-1 grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+                     class="grid min-h-0 flex-1 grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4 mt-6">
                 <article
                         class="impact-stat-card group relative flex h-full min-h-80 flex-col overflow-visible rounded-xl p-7">
                     <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#01CBE1]/15 text-[#01CBE1] transition group-hover:bg-[#01CBE1]/25">

@@ -6,7 +6,7 @@
     </x-slot>
 
     <div class="bg-gray-100 flex h-[calc(100dvh-4rem)] items-stretch gap-5 px-4 pt-6 pb-2 sm:px-6 lg:px-8">
-        <x-dashboard-sidebar :role="$role" />
+        <x-dashboard-sidebar :role="$role"/>
 
         <main class="flex h-full min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-hidden">
             <section
@@ -18,50 +18,6 @@
                 <span class="text-xl text-white/60">{{ $donations->count() }} donation(s)</span>
             </section>
 
-            @if ($monthlyDonations->isNotEmpty())
-                <section class="dashboard-panel max-h-2/5 shrink-0 overflow-y-auto rounded-xl p-4 sm:p-6">
-                    <h2 class="hbig">Monthly donations</h2>
-                    <p class="mt-2 text-white/75">Changes apply to future simulated donations.</p>
-
-                    @if (session('monthly_donation_updated'))
-                        <p role="status" class="mt-3 text-[#01cbe1]">Monthly donation updated.</p>
-                    @endif
-                    @error('amount', 'monthlyDonation')
-                    <p role="alert" class="mt-3 text-red-200">{{ $message }}</p>
-                    @enderror
-
-                    <ul class="mt-4 divide-y divide-white/15">
-                        @foreach ($monthlyDonations as $plan)
-                            <li class="py-4">
-                                <p class="mb-3 text-white/75">
-                                    {{ $regions[$plan->region] ?? 'Monthly donation' }}
-                                    &middot; Next on
-                                    <time datetime="{{ $plan->next_charge_at->toDateString() }}">{{ $plan->next_charge_at->format('M j, Y') }}</time>
-                                </p>
-                                <form method="POST" action="{{ route('userdashboard.donations.update', $plan) }}"
-                                      class="flex flex-wrap items-end gap-3">
-                                    @csrf
-                                    @method('PATCH')
-                                    <div>
-                                        <label for="monthly-amount-{{ $plan->id }}"
-                                               class="mb-1 block text-sm font-medium">
-                                            Monthly amount ({{ $plan->currency }})
-                                        </label>
-                                        <input id="monthly-amount-{{ $plan->id }}" name="amount" type="number" min="1"
-                                               max="100000" step="0.01" inputmode="decimal" required
-                                               value="{{ $plan->next_monthly_amount ?? $plan->amount }}"
-                                               class="w-36 rounded-lg border border-[#CAD8DE] bg-white px-3 py-2 text-[#012B3C] focus:border-[#01cbe1] focus:ring-[#01cbe1]">
-                                    </div>
-                                    <button type="submit"
-                                            class="rounded-lg border border-[#01283C] bg-[#01283C]/5 px-4 py-2 text-sm font-medium text-[#01283C] transition hover:bg-[#01283C]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01283C]">
-                                        Save amount
-                                    </button>
-                                </form>
-                            </li>
-                        @endforeach
-                    </ul>
-                </section>
-            @endif
 
             <section class="dashboard-panel flex min-h-[12rem] flex-1 flex-col rounded-xl p-4 sm:p-6">
                 <h2 class="hbig">Donation history</h2>
@@ -75,6 +31,7 @@
                             <th scope="col" class="px-4 py-3 font-medium">Monthly</th>
                             <th scope="col" class="px-4 py-3 font-medium">Destination</th>
                             <th scope="col" class="px-4 py-3 font-medium">Payment method</th>
+                            <th scope="col" class="px-4 py-3 font-medium">Overview</th>
                         </tr>
                         </thead>
                         <tbody class="divide-y divide-white/10">
@@ -92,10 +49,16 @@
                                 </td>
                                 <td class="whitespace-nowrap px-4 py-4 text-white/70">{{ $regions[$donation->region] ?? '—' }}</td>
                                 <td class="whitespace-nowrap px-4 py-4 text-white/70">{{ $paymentMethods[$donation->payment_method] ?? '—' }}</td>
+                                <td class="whitespace-nowrap px-4 py-4">
+                                    <a href="{{ route('userdashboard.donations.show', $donation) }}"
+                                       class="inline-flex rounded-lg border-2 border-[#01CBE1] bg-[#01CBE1] px-3 py-1.5 text-sm font-semibold text-[#012B3C] transition hover:bg-white hover:text-[#012B3C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01CBE1]">
+                                        View
+                                    </a>
+                                </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="px-4 py-10 text-center text-white/60">
+                                <td colspan="7" class="px-4 py-10 text-center text-white/60">
                                     No donations found.
                                 </td>
                             </tr>
