@@ -1,7 +1,7 @@
-
 import Alpine from 'alpinejs';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import '@fontsource-variable/figtree';
 
 // CARTO API KEY
 const cartoKey = import.meta.env.VITE_CARTO_API_KEY;
@@ -154,7 +154,6 @@ Alpine.data('projectMap', (projects) => ({
     },
 
 
-
     // INITIALIZE MAP
     initMap(element) {
 
@@ -250,7 +249,7 @@ Alpine.data('projectMap', (projects) => ({
         }
     },
 
- // COORDINATES -> LOCATION NAME
+    // COORDINATES -> LOCATION NAME
     async updateLocationFromCoordinates() {
 
         const latitude = Number(this.newProject.latitude);
@@ -501,7 +500,7 @@ Alpine.data('projectMap', (projects) => ({
         this.map.flyTo(
             project.coordinates,
             Math.max(this.map.getZoom(), 6),
-            { duration: 1.2 }
+            {duration: 1.2}
         );
 
     },
@@ -689,7 +688,7 @@ Alpine.data('projectMap', (projects) => ({
             this.map.flyTo(
                 [latitude, longitude],
                 Math.max(this.map.getZoom(), 6),
-                { duration: 1.2 }
+                {duration: 1.2}
             );
 
             // CLOSE MODALS
@@ -812,7 +811,7 @@ Alpine.data('projectMap', (projects) => ({
             this.map.flyTo(
                 project.coordinates,
                 6,
-                { duration: 1.2 }
+                {duration: 1.2}
             );
 
             // SHOW SUCCESS MESSAGE

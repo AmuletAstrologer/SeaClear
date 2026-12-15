@@ -6,6 +6,7 @@
 @import "components/form.css" layer(components);
 @import "components/faq.css" layer(components);
 
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../**/*.blade.php';
 
@@ -164,6 +165,7 @@ body {
     --color-input: oklch(0.8074 0.0209 229.11);
     --color-interactable: oklch(0.4585 0.0434 234.48);
     --color-utilities: oklch(0.703 0 0);
+    --font-sans: 'Figtree Variable', Arial, sans-serif;
 }
 
 
@@ -285,4 +287,10 @@ body {
 .seaclear-country-marker:hover .seaclear-country-marker-inner {
     background: #06b6d4;
     transform: scale(1.12);
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+    }
 }
