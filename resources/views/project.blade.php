@@ -2,11 +2,11 @@
 
     {{-- OUR MISSION --}}
     <section class="mx-auto mt-8 w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="rounded-2xl border border-slate-200 bg-gray-800
+        <div class="rounded-2xl border-2 border-cyan-400 bg-gray-800
                 p-6 shadow-lg shadow-slate-200/70
                 sm:p-8 lg:p-10">
 
-            <h2 class="text-2xl font-semibold text-white
+            <h2 class="text-2xl text-white
                    sm:text-3xl md:text-4xl">
                 OUR MISSION
             </h2>
@@ -33,7 +33,7 @@
 
     <section class="mx-auto mt-10 w-full max-w-6xl px-4 pl-8 sm:px-6 sm:pl-10 lg:px-8 lg:pl-12">
 
-        <h2 class="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">
+        <h2 class="mt-2 text-3xl text-slate-900 sm:text-4xl">
             Projects
         </h2>
 
@@ -119,7 +119,7 @@
                     </div>
 
                     {{-- MODAL CONTENT --}}
-                    <div class="space-y-5 p-5 sm:p-6">
+                    <div class="space-y-5 p-5 sm:p-6 bg-gray-800">
 
                         <div class="flex flex-wrap items-center gap-3">
                             <span class="rounded-md bg-slate-800 px-3 py-1 text-sm font-semibold text-cyan-300"
@@ -199,7 +199,7 @@
 
         {{-- FILTER AND ADD PROJECT --}}
         <section
-                class="mx-auto mt-8 w-full max-w-6xl rounded-xl border border-cyan-400 bg-slate-950 p-5 shadow-lg shadow-indigo-950/30">
+                class="mx-auto mt-8 w-full max-w-6xl rounded-xl border-2 border-cyan-400 bg-gray-800 p-5 shadow-lg shadow-indigo-950/30">
 
             <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
 
@@ -254,12 +254,12 @@
 
                 <article
                         @click="openFolder(group)"
-                        class="group relative cursor-pointer rounded-xl border border-cyan-400 bg-slate-900 p-6 text-left shadow-lg shadow-cyan-950/30 transition duration-300 hover:border-cyan-300 hover:bg-slate-900/70"
+                        class="group relative cursor-pointer rounded-xl border border-cyan-400 bg-gray-800 p-6 text-left shadow-lg shadow-cyan-950/30 transition duration-300 hover:border-cyan-300 hover:bg-slate-900/70"
                 >
 
                     {{-- FOLDER EFFECT --}}
                     <div
-                            class="absolute -top-2 left-5 h-2 w-16 rounded-t-md border border-cyan-700 bg-cyan-950"
+                            class="absolute -top-2 left-5 h-2 w-16 rounded-t-md border border-cyan-700 bg-gray-800"
                     ></div>
 
                     {{-- LOCATION AND YEAR --}}
@@ -790,7 +790,7 @@
         >
 
             <div
-                    class="w-full max-w-2xl rounded-xl border border-cyan-800 bg-slate-950 p-6 shadow-2xl shadow-indigo-950/40"
+                    class="w-full max-w-2xl rounded-xl border border-cyan-800 bg-gray-800 p-6 shadow-2xl shadow-indigo-950/40"
             >
 
                 {{-- FOLDER HEADER --}}

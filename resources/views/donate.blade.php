@@ -1,11 +1,5 @@
 <x-app-layout title="Donate">
 
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-black leading-tight">
-            {{ __('Donate') }}
-        </h2>
-    </x-slot>
-
     <section class="bg-[#F3F7F8] text-[#012B3C]">
         <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 md:px-12 lg:py-16">
             <div class="mx-auto max-w-2xl border-t-4 border-[#01CBE1] bg-white p-5 shadow-sm sm:p-8 md:p-10">

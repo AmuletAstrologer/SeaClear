@@ -209,7 +209,7 @@ test('users see all impact metrics in a responsive card layout', function () {
     $this->actingAs($user)
         ->get(route('impact'))
         ->assertOk()
-        ->assertSee('grid min-h-0 flex-1 grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4', false)
+        ->assertSee('mt-6 grid shrink-0 grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4', false)
         ->assertSee('min-h-80', false)
         ->assertSee('My total impact')
         ->assertSee('bottles out of the sea')
