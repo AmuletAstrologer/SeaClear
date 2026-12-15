@@ -414,7 +414,7 @@ test('admins and support can update the next monthly donation amount', function 
     }
 });
 
-test('users and admins can stop monthly donations but support cannot', function () {
+test('users, admins, and support can stop monthly donations', function () {
     $owner = User::factory()->create();
     $plan = $owner->donations()->create([
         'amount' => 20,
@@ -471,9 +471,10 @@ test('users and admins can stop monthly donations but support cannot', function 
     $this->actingAs($support)
         ->get(route('dashboard.donations.show', $supportPlan))
         ->assertOk()
-        ->assertDontSeeText('Stop monthly donation')
+        ->assertSeeText('Stop monthly donation')
         ->assertSeeText('Update amount');
     $this->delete(route('dashboard.donations.cancel', $supportPlan))
-        ->assertForbidden();
-    expect($supportPlan->refresh()->next_charge_at)->not->toBeNull();
+        ->assertRedirect(route('dashboard.donations.show', $supportPlan));
+    expect($supportPlan->refresh()->next_charge_at)->toBeNull()
+        ->and($supportPlan->next_monthly_amount)->toBeNull();
 });
