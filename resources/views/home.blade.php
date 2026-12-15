@@ -120,13 +120,13 @@
 
                             @if($latestDonatedRegion->region == 'where_needed')
 
-                                <span class="sc-region mt-1 block text-[#01CBE1]">
+                                <span class="sc-region mt-1 block text-[#01CBE1] font-bold">
                                     Asia
                                 </span>
 
                             @else
 
-                                <span class="sc-region mt-1 block capitalize text-[#01CBE1]">
+                                <span class="sc-region mt-1 block capitalize text-[#01CBE1] font-bold">
                                     {{ $latestDonatedRegion->region }}
                                 </span>
 
