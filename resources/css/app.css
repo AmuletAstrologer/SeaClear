@@ -50,6 +50,39 @@ body {
     color: #01283C;
 }
 
+.dashboard-panel2 {
+    background-color: #012B3C;
+    border: 2px solid #01CBE1;
+    box-shadow: 0 3px 10px rgb(1 40 60 / 18%);
+}
+
+.dashboard-panel2 [class*="border-white"],
+.dashboard-panel2 [class*="divide-white"] > :not(:last-child) {
+    border-color: rgb(1 203 225 / 40%);
+}
+
+.dashboard-panel2 [class~="hover:bg-white"]:hover {
+    background-color: #fff;
+}
+
+.dashboard-panel2 a[class*="border-[#01283C"],
+.dashboard-panel2 button[class*="border-[#01283C"] {
+    background-color: #01CBE1;
+    border-color: #01CBE1;
+    border-width: 2px;
+}
+
+.dashboard-panel2 a[class*="border-[#01283C"]:hover,
+.dashboard-panel2 button[class*="border-[#01283C"]:hover {
+    background-color: #fff;
+}
+
+.dashboard-panel2 input:not([type="checkbox"]):not([class*="border-red"]) {
+    background-color: #F3F7F8;
+    border-color: rgb(1 203 225 / 60%);
+    border-width: 2px;
+}
+
 .impact-stat-card {
     background: linear-gradient(145deg, #123647 0%, #012B3C 100%);
     border: 2px solid #01CBE1;
@@ -208,6 +241,18 @@ body {
 
 .seaclear-location-button:active {
     cursor: grabbing;
+}
+
+@media print {
+    @page {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    body {
+        padding-top: 72px;
+        padding-bottom: 72px;
+    }
 }
 
 /* COUNTRY PROJECT MARKERS */
