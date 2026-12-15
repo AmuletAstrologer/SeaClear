@@ -1,20 +1,18 @@
-
 <x-app-layout>
-
 
     {{-- OUR MISSION --}}
     <section class="mx-auto mt-8 w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="rounded-2xl border border-slate-200 bg-white
+        <div class="rounded-2xl border border-slate-200 bg-slate-800
                 p-6 shadow-lg shadow-slate-200/70
                 sm:p-8 lg:p-10">
 
-            <h2 class="text-2xl font-semibold text-cyan-600
+            <h2 class="text-2xl font-semibold text-white
                    sm:text-3xl md:text-4xl">
                 OUR MISSION
             </h2>
 
             <div class="mt-5 max-w-5xl space-y-6
-                    text-sm leading-7 text-slate-700
+                    text-sm leading-7 text-shadow-white
                     sm:mt-6 sm:text-base sm:leading-8 md:text-lg">
 
                 <p>
@@ -85,7 +83,8 @@
                 <div
                         x-show="modalOpen"
                         x-transition
-                        class="relative w-full max-w-lg overflow-hidden rounded-xl border-2 border-cyan-400 bg-white shadow-none">
+                        class="relative w-full max-w-lg overflow-hidden rounded-xl border-2 border-cyan-400 bg-slate-900 shadow-2xl shadow-cyan-950/40"
+                >
 
                     {{-- MODAL HEADER --}}
                     <div class="flex items-center justify-between gap-4 bg-cyan-500 px-5 py-4 sm:px-6">
@@ -123,14 +122,14 @@
                     <div class="space-y-5 p-5 sm:p-6">
 
                         <div class="flex flex-wrap items-center gap-3">
-                            <span class="rounded-md bg-cyan-50 px-3 py-1 text-sm font-semibold text-cyan-800"
+                            <span class="rounded-md bg-slate-800 px-3 py-1 text-sm font-semibold text-cyan-300"
                                   x-text="selectedProject?.year"></span>
 
                             <span
                                     class="rounded-md px-3 py-1 text-sm font-semibold"
                                     :class="selectedProject?.status === 'Completed'
-        ? 'bg-emerald-100 text-emerald-700'
-        : 'bg-amber-100 text-amber-700'"
+        ? 'bg-emerald-900/50 text-emerald-300'
+        : 'bg-amber-900/50 text-amber-300'"
                                     x-text="selectedProject?.status"
                             ></span>
                         </div>
@@ -141,18 +140,18 @@
                             </h3>
 
                             <p
-                                    class="text-sm leading-7 text-slate-600 sm:text-base"
+                                    class="text-sm leading-7 text-slate-300 sm:text-base"
                                     x-text="selectedProject?.description"
                             ></p>
                         </div>
 
-                        <div class="border-t border-slate-200 pt-4">
+                        <div class="border-t border-slate-700 pt-4">
                             <h3 class="mb-2 text-lg font-semibold text-cyan-300">
                                 Project Results
                             </h3>
 
                             <p
-                                    class="text-sm leading-7 text-slate-800 sm:text-base"
+                                    class="text-sm leading-7 text-white sm:text-base"
                                     x-text="selectedProject?.result"
                             ></p>
                         </div>
@@ -160,19 +159,19 @@
                     </div>
 
                     {{-- MODAL FOOTER --}}
-                    <div class="border-t border-slate-200 px-5 py-3 text-right sm:px-6">
+                    <div class="border-t border-slate-700 px-5 py-3 text-right sm:px-6">
 
-                       {{-- Only visible with projects that are "in progress" --}}
-{{--                        @if(auth()->user()->project == "in progress" )--}}
+                        {{-- Only visible with projects that are "in progress" --}}
+                        {{--                        @if(auth()->user()->project == "in progress" )--}}
                         <button
                                 type="button"
-                               {{-- To donate page, with project page and project name --}}
-                               {{-- @click="openEditProject()"--}}
+                                {{-- To donate page, with project page and project name --}}
+                                {{-- @click="openEditProject()"--}}
                                 class="rounded-md border border-cyan-400 px-5 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500 hover:text-slate-950"
                         >
                             Donate
                         </button>
-{{--                        @endif--}}
+                        {{--                        @endif--}}
 
 
                         @auth
@@ -203,7 +202,7 @@
 
         {{-- FILTER AND ADD PROJECT --}}
         <section
-                class="mx-auto mt-8 w-full max-w-6xl rounded-xl border bg-white p-5 shadow-lg shadow-slate-200/70">
+                class="mx-auto mt-8 w-full max-w-6xl rounded-xl border border-cyan-400 bg-slate-950 p-5 shadow-lg shadow-indigo-950/30">
 
             <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
 
@@ -211,7 +210,7 @@
                 <div class="w-full sm:max-w-xs">
                     <label
                             for="projectFilter"
-                            class="mb-2 block text-sm font-semibold text-cyan-700"
+                            class="mb-2 block text-sm font-semibold text-cyan-300"
                     >
                         Filter projects
                     </label>
@@ -219,7 +218,7 @@
                     <select
                             id="projectFilter"
                             x-model="filterStatus"
-                            class="w-full rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 focus:border-cyan-500 focus:ring-cyan-500"
+                            class="w-full rounded-md border border-cyan-900 bg-slate-900 px-4 py-2.5 text-sm text-cyan-100 focus:border-cyan-400 focus:ring-cyan-400"
                     >
                         <option value="All">All projects</option>
                         <option value="Completed">Completed</option>
@@ -332,18 +331,10 @@
                     </div>
 
                 </article>
+
             </template>
 
-            {{-- EMPTY FILTER RESULT --}}
-            <p
-                    x-show="filteredProjects().length === 0"
-                    class="col-span-full py-8 text-center text-slate-400"
-            >
-                No projects found for this filter.
-            </p>
-
         </section>
-
 
 
         {{-- ADD PROJECT MODAL --}}
@@ -385,11 +376,12 @@
                 >
 
                     <div>
-                        <label class="mb-1 block text-sm font-medium text-cyan-300">
+                        <label for="add-project-title" class="mb-1 block text-sm font-medium text-cyan-300">
                             Project title
                         </label>
 
                         <input
+                                id="add-project-title"
                                 type="text"
                                 x-model="newProject.title"
                                 required
@@ -399,11 +391,12 @@
 
 
                     <div>
-                        <label class="mb-1 block text-sm font-medium text-cyan-300">
+                        <label for="add-project-location" class="mb-1 block text-sm font-medium text-cyan-300">
                             Location
                         </label>
 
                         <input
+                                id="add-project-location"
                                 type="text"
                                 x-model="newProject.location"
                                 required
@@ -414,11 +407,12 @@
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-sm font-medium text-cyan-300">
+                        <label for="add-project-country" class="mb-1 block text-sm font-medium text-cyan-300">
                             Country
                         </label>
 
                         <input
+                                id="add-project-country"
                                 type="text"
                                 x-model="newProject.country"
                                 readonly
@@ -431,11 +425,12 @@
                     <div class="grid gap-4 sm:grid-cols-2">
 
                         <div>
-                            <label class="mb-1 block text-sm font-medium text-cyan-300">
+                            <label for="add-project-year" class="mb-1 block text-sm font-medium text-cyan-300">
                                 Year
                             </label>
 
                             <input
+                                    id="add-project-year"
                                     type="number"
                                     x-model="newProject.year"
                                     min="2000"
@@ -446,11 +441,12 @@
                         </div>
 
                         <div>
-                            <label class="mb-1 block text-sm font-medium text-cyan-300">
+                            <label for="add-project-status" class="mb-1 block text-sm font-medium text-cyan-300">
                                 Status
                             </label>
 
                             <select
+                                    id="add-project-status"
                                     x-model="newProject.status"
                                     class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-cyan-400 focus:ring-cyan-400"
                             >
@@ -463,11 +459,12 @@
 
 
                     <div>
-                        <label class="mb-1 block text-sm font-medium text-cyan-300">
+                        <label for="add-project-description" class="mb-1 block text-sm font-medium text-cyan-300">
                             Description
                         </label>
 
                         <textarea
+                                id="add-project-description"
                                 x-model="newProject.description"
                                 required
                                 rows="3"
@@ -477,11 +474,12 @@
 
 
                     <div>
-                        <label class="mb-1 block text-sm font-medium text-cyan-300">
+                        <label for="add-project-result" class="mb-1 block text-sm font-medium text-cyan-300">
                             Project results
                         </label>
 
                         <textarea
+                                id="add-project-result"
                                 x-model="newProject.result"
                                 required
                                 rows="2"
@@ -504,11 +502,12 @@
                         <div class="grid gap-4 sm:grid-cols-2">
 
                             <div>
-                                <label class="mb-1 block text-sm text-slate-300">
+                                <label for="add-project-latitude" class="mb-1 block text-sm text-slate-300">
                                     Latitude
                                 </label>
 
                                 <input
+                                        id="add-project-latitude"
                                         type="number"
                                         x-model="newProject.latitude"
                                         min="-90"
@@ -522,11 +521,12 @@
                             </div>
 
                             <div>
-                                <label class="mb-1 block text-sm text-slate-300">
+                                <label for="add-project-longitude" class="mb-1 block text-sm text-slate-300">
                                     Longitude
                                 </label>
 
                                 <input
+                                        id="add-project-longitude"
                                         type="number"
                                         x-model="newProject.longitude"
                                         min="-180"
@@ -605,11 +605,12 @@
                 >
 
                     <div>
-                        <label class="mb-1 block text-sm font-medium text-cyan-300">
+                        <label for="edit-project-title" class="mb-1 block text-sm font-medium text-cyan-300">
                             Project title
                         </label>
 
                         <input
+                                id="edit-project-title"
                                 type="text"
                                 x-model="editProjectData.title"
                                 required
@@ -618,11 +619,12 @@
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-sm font-medium text-cyan-300">
+                        <label for="edit-project-location" class="mb-1 block text-sm font-medium text-cyan-300">
                             Location
                         </label>
 
                         <input
+                                id="edit-project-location"
                                 type="text"
                                 x-model="editProjectData.location"
                                 @change="updateEditCoordinatesFromLocation()"
@@ -632,11 +634,12 @@
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-sm font-medium text-cyan-300">
+                        <label for="edit-project-country" class="mb-1 block text-sm font-medium text-cyan-300">
                             Country
                         </label>
 
                         <input
+                                id="edit-project-country"
                                 type="text"
                                 x-model="editProjectData.country"
                                 readonly
@@ -648,11 +651,12 @@
                     <div class="grid gap-4 sm:grid-cols-2">
 
                         <div>
-                            <label class="mb-1 block text-sm font-medium text-cyan-300">
+                            <label for="edit-project-year" class="mb-1 block text-sm font-medium text-cyan-300">
                                 Year
                             </label>
 
                             <input
+                                    id="edit-project-year"
                                     type="number"
                                     x-model="editProjectData.year"
                                     min="2000"
@@ -663,11 +667,12 @@
                         </div>
 
                         <div>
-                            <label class="mb-1 block text-sm font-medium text-cyan-300">
+                            <label for="edit-project-status" class="mb-1 block text-sm font-medium text-cyan-300">
                                 Status
                             </label>
 
                             <select
+                                    id="edit-project-status"
                                     x-model="editProjectData.status"
                                     class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-cyan-400 focus:ring-cyan-400"
                             >
@@ -679,11 +684,12 @@
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-sm font-medium text-cyan-300">
+                        <label for="edit-project-description" class="mb-1 block text-sm font-medium text-cyan-300">
                             Description
                         </label>
 
                         <textarea
+                                id="edit-project-description"
                                 x-model="editProjectData.description"
                                 required
                                 rows="3"
@@ -692,11 +698,12 @@
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-sm font-medium text-cyan-300">
+                        <label for="edit-project-result" class="mb-1 block text-sm font-medium text-cyan-300">
                             Project results
                         </label>
 
                         <textarea
+                                id="edit-project-result"
                                 x-model="editProjectData.result"
                                 required
                                 rows="2"
@@ -714,11 +721,12 @@
                         <div class="grid gap-4 sm:grid-cols-2">
 
                             <div>
-                                <label class="mb-1 block text-sm text-slate-300">
+                                <label for="edit-project-latitude" class="mb-1 block text-sm text-slate-300">
                                     Latitude
                                 </label>
 
                                 <input
+                                        id="edit-project-latitude"
                                         type="number"
                                         x-model="editProjectData.latitude"
                                         min="-90"
@@ -730,11 +738,12 @@
                             </div>
 
                             <div>
-                                <label class="mb-1 block text-sm text-slate-300">
+                                <label for="edit-project-longitude" class="mb-1 block text-sm text-slate-300">
                                     Longitude
                                 </label>
 
                                 <input
+                                        id="edit-project-longitude"
                                         type="number"
                                         x-model="editProjectData.longitude"
                                         min="-180"
@@ -879,4 +888,3 @@
     </div>
 
 </x-app-layout>
-
