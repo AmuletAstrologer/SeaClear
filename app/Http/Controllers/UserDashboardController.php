@@ -67,11 +67,9 @@ class UserDashboardController extends Controller
         $monthlyDonationUpdateRoute = $isStaff
             ? route('dashboard.donations.update', $donation)
             : route('userdashboard.donations.update', $donation);
-        $monthlyDonationCancelRoute = $userRole === 'support'
-            ? null
-            : ($isStaff
-                ? route('dashboard.donations.cancel', $donation)
-                : route('userdashboard.donations.cancel', $donation));
+        $monthlyDonationCancelRoute = in_array($userRole, ['user', 'admin', 'support'], true)
+            ? route($isStaff ? 'dashboard.donations.cancel' : 'userdashboard.donations.cancel', $donation)
+            : null;
 
         return view('userdashboard.donation-details', compact(
             'role',
@@ -102,7 +100,7 @@ class UserDashboardController extends Controller
     public function cancelMonthlyDonation(Request $request, int $donation): RedirectResponse
     {
         $userRole = $request->user()->role ?? 'user';
-        abort_unless(in_array($userRole, ['user', 'admin'], true), 403);
+        abort_unless(in_array($userRole, ['user', 'admin', 'support'], true), 403);
 
         $plan = $this->findActiveMonthlyDonation($request, $donation);
         $plan->timestamps = false;
