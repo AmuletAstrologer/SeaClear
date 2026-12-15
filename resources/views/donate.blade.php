@@ -11,7 +11,8 @@
             <div class="mx-auto max-w-2xl border-t-4 border-[#01CBE1] bg-white p-5 shadow-sm sm:p-8 md:p-10">
                 <div class="mb-8">
                     <h1 class="mb-4 text-3xl font-bold uppercase leading-tight tracking-tight sm:text-4xl md:text-5xl">
-                        Donate for<br>a clean ocean
+                        Donate for<br>
+                        a clean ocean
                     </h1>
                     <p class="text-base leading-relaxed text-[#58707D] sm:text-lg">
                         Help remove plastic from the ocean.<br>
@@ -23,7 +24,7 @@
                     $frequency = old('frequency', $pendingDonation['frequency'] ?? 'one_time') === 'monthly' ? 'monthly' : 'one_time';
                     $amount = old('amount', $pendingDonation['amount'] ?? '25');
                     $currency = old('currency', $pendingDonation['currency'] ?? 'EUR') === 'USD' ? 'USD' : 'EUR';
-                    $region = old('region', $pendingDonation['region'] ?? null);
+                    $region = old('region', $selectedRegion ?? $pendingDonation['region'] ?? null);
                     $paymentMethod = old('payment_method', $pendingDonation['payment_method'] ?? 'ideal');
                     $name = $user?->name ?? old('name', $pendingDonation['name'] ?? '');
                     $email = $user?->email ?? old('email', $pendingDonation['email'] ?? '');
@@ -33,6 +34,22 @@
                     <p class="mb-6 border-l-4 border-[#01CBE1] bg-[#F3F7F8] p-4 text-[#012B3C]">
                         Review your donation details, then confirm your donation.
                     </p>
+                @endif
+
+                @if ($project)
+                    <div class="mb-6 border-l-4 border-[#01CBE1] bg-[#F3F7F8] p-4 text-[#012B3C]">
+                        <p class="mb-2 text-sm font-bold uppercase tracking-wide text-[#58707D]">
+                            Supporting project
+                        </p>
+
+                        <h2 class="text-xl font-bold">
+                            {{ $project->title }}
+                        </h2>
+
+                        <p class="mt-1 text-sm text-[#58707D]">
+                            {{ $project->location }}, {{ $project->country }}
+                        </p>
+                    </div>
                 @endif
 
                 <form id="donate-form" method="POST" action="{{ route('donate.store') }}" class="space-y-7">
@@ -134,6 +151,10 @@
 
                     <input type="hidden" name="currency" value="{{ $currency }}" id="currency">
 
+                    @if($project)
+                        <input type="hidden" name="project_id" value="{{ $project->id }}">
+                    @endif
+
                     {{-- Payment method --}}
                     <fieldset>
                         <legend class="mb-3 text-base font-bold text-[#012B3C]">Payment method</legend>
@@ -222,4 +243,6 @@
             })();
         </script>
     @endpush
+
+    @include('profile.partials.footer')
 </x-app-layout>
