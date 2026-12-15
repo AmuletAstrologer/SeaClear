@@ -1,4 +1,4 @@
-<footer class="bg-[#062B3D] text-white">
+<footer class="bg-gray-800 text-white">
     <div class="mx-auto w-full max-w-[1250px] px-6 py-10 md:px-10 md:py-12">
 
         {{-- Footer columns --}}
