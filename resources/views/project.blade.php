@@ -119,7 +119,7 @@
                     </div>
 
                     {{-- MODAL CONTENT --}}
-                    <div class="space-y-5 p-5 sm:p-6">
+                    <div class="space-y-5 p-5 sm:p-6 bg-gray-800">
 
                         <div class="flex flex-wrap items-center gap-3">
                             <span class="rounded-md bg-slate-800 px-3 py-1 text-sm font-semibold text-cyan-300"
@@ -254,12 +254,12 @@
 
                 <article
                         @click="openFolder(group)"
-                        class="group relative cursor-pointer rounded-xl border border-cyan-400 bg-slate-900 p-6 text-left shadow-lg shadow-cyan-950/30 transition duration-300 hover:border-cyan-300 hover:bg-slate-900/70"
+                        class="group relative cursor-pointer rounded-xl border border-cyan-400 bg-gray-800 p-6 text-left shadow-lg shadow-cyan-950/30 transition duration-300 hover:border-cyan-300 hover:bg-slate-900/70"
                 >
 
                     {{-- FOLDER EFFECT --}}
                     <div
-                            class="absolute -top-2 left-5 h-2 w-16 rounded-t-md border border-cyan-700 bg-cyan-950"
+                            class="absolute -top-2 left-5 h-2 w-16 rounded-t-md border border-cyan-700 bg-gray-800"
                     ></div>
 
                     {{-- LOCATION AND YEAR --}}
@@ -790,7 +790,7 @@
         >
 
             <div
-                    class="w-full max-w-2xl rounded-xl border border-cyan-800 bg-slate-950 p-6 shadow-2xl shadow-indigo-950/40"
+                    class="w-full max-w-2xl rounded-xl border border-cyan-800 bg-gray-800 p-6 shadow-2xl shadow-indigo-950/40"
             >
 
                 {{-- FOLDER HEADER --}}
