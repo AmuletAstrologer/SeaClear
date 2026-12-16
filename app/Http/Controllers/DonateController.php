@@ -37,7 +37,7 @@ class DonateController extends Controller
             'pendingDonation' => $pendingDonation,
             'submissionId' => is_string($submissionId) && Str::isUuid($submissionId)
                 ? $submissionId
-                : (string) Str::uuid(),
+                : (string)Str::uuid(),
             'regions' => Donation::REGIONS,
             'paymentMethods' => Donation::PAYMENT_METHODS,
             'project' => $project,
@@ -121,7 +121,7 @@ class DonateController extends Controller
         $request->session()->forget('pending_donation');
         $request->session()->put('completed_donation_id', $donation->id);
 
-        return redirect()->route('donate.thank-you');
+        return redirect()->route('impact');
     }
 
     public function thankYou(Request $request): View|RedirectResponse
