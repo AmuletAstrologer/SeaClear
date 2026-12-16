@@ -6,8 +6,11 @@
 
 # SeaClear
 > **Important:** SeaClear's virtual machine is scheduled to remain available until the end of January 2027. The website may no longer be accessible after this date.
-<h3 align="center"> <a href="[http://145.24.237.139/](http://145.24.237.139/)" target="\_blank"> SeaClear's Website</a></h2>
-
+<h3 align="center">
+    <a href="http://145.24.237.139/" target="_blank">
+        SeaClear's Website
+    </a>
+</h3>
 ## Table of Contents
 
 1. [About SeaClear](#about-seaclear)
