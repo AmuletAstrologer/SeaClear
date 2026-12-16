@@ -47,14 +47,14 @@
                     >
 
                         <a
-                                href="{{ url('/donate') }}"
+                                href="{{ route('donate.create')}}"
                                 class="sc-button-text inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] bg-[#01CBE1] px-6 py-3 text-[#012B3C] transition duration-300 hover:bg-white motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
                             Donate
                         </a>
 
                         <a
-                                href="{{ url('/project') }}"
+                                href="{{ route('project') }}"
                                 class="sc-button-text inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] px-6 py-3 text-white transition duration-300 hover:bg-[#01CBE1] hover:text-[#012B3C] motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
                             Past Projects
@@ -154,17 +154,17 @@
                     >
 
                         <a
-                                href="{{ route('donate.create') }}"
+                                href="{{ route('impact') }}"
                                 class="sc-button-text inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] bg-[#01CBE1] px-6 py-3 text-[#012B3C] transition duration-300 hover:bg-white motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
-                            Donate again
+                            View your impact
                         </a>
 
                         <a
-                                href="{{ route('impact') }}"
+                                href="{{ route('donate.create') }}"
                                 class="sc-button-text inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] px-6 py-3 text-white transition duration-300 hover:bg-[#01CBE1] hover:text-[#012B3C] motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
-                            View your impact
+                            Donate again
                         </a>
 
                     </div>

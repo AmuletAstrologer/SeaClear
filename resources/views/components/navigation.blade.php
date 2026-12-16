@@ -47,7 +47,7 @@
                 @auth
                     @if (Auth::user()->role === 'user')
                         <x-laravel.nav-link :href="route('inquire')" :active="request()->routeIs('inquire')">
-                            {{ __('Contact') }}
+                            {{ __('Support') }}
                         </x-laravel.nav-link>
                     @endif
                 @endif
@@ -82,6 +82,13 @@
 
                         <x-slot name="content">
 
+                            <x-laravel.dropdown-link :href="route('profile.edit')">
+                                {{ __('Profile') }}
+                            </x-laravel.dropdown-link>
+
+                            <x-laravel.dropdown-link :href="route('receipt')">
+                                {{ __('Receipt') }}
+                            </x-laravel.dropdown-link>
 
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
@@ -167,37 +174,22 @@
                 </x-laravel.responsive-nav-link>
             @endauth
 
-            {{--                @auth--}}
-            {{--                    <x-laravel.nav-link :href="route('supportdashboard')" :active="request()->routeIs('dashboard')">--}}
-            {{--                        {{ __('Supportdashboard') }}--}}
-            {{--                    </x-laravel.nav-link>--}}
-            {{--                @endauth--}}
-            <x-laravel.responsive-nav-link :href="route('userdashboard')" :active="request()->routeIs('userdashboard')">
-                {{ __('Dashboard') }}
-            </x-laravel.responsive-nav-link>
             <x-laravel.responsive-nav-link :href="route('home')" :active="request()->routeIs('home')">
                 {{ __('Home') }}
             </x-laravel.responsive-nav-link>
-            <x-laravel.responsive-nav-link :href="route('about')" :active="request()->routeIs('about')">
-                {{ __('About') }}
-            </x-laravel.responsive-nav-link>
-
-            <x-laravel.responsive-nav-link :href="route('user-impact')" :active="request()->routeIs('user-impact')">
-                {{ __('Impact') }}
-            </x-laravel.responsive-nav-link>
 
             <x-laravel.responsive-nav-link :href="route('project')" :active="request()->routeIs('project')">
-                {{ __('Project') }}
+                {{ __('Projects') }}
             </x-laravel.responsive-nav-link>
 
             <x-laravel.responsive-nav-link :href="route('donate.create')" :active="request()->routeIs('donate.create')">
-                {{ __('Donation') }}
+                {{ __('Donate') }}
             </x-laravel.responsive-nav-link>
 
             @auth
                 @if (Auth::user()->role === 'user')
                     <x-laravel.responsive-nav-link :href="route('inquire')" :active="request()->routeIs('inquire')">
-                        {{ __('Contact') }}
+                        {{ __('Support') }}
                     </x-laravel.responsive-nav-link>
                 @endif
             @endauth
@@ -222,14 +214,6 @@
                 </div>
 
                 <div class="mt-3 space-y-1">
-
-                    <x-laravel.responsive-nav-link :href="route('profile.edit')">
-                        {{ __('Profile') }}
-                    </x-laravel.responsive-nav-link>
-
-                    <x-laravel.responsive-nav-link :href="route('receipt')">
-                        {{ __('Receipt') }}
-                    </x-laravel.responsive-nav-link>
 
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

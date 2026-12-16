@@ -14,11 +14,11 @@
     </head>
     <body>
 
-    <main>
+    <main class="flow-root min-h-screen bg-gray-100 pb-10">
 
         <section class="m-4 text-center">
-            <h1 class="hextrabig primary-text p-1 mt-5">Support</h1>
-            <p class="p-big primary-text p-3">You can ask your questions here, or read the FAQ.</p>
+            <h1 class="hextrabig p-1 mt-5 text-[#012B3C]">Support</h1>
+            <p class="p-big p-3 text-[#012B3C]/75">You can ask your questions here, or read the FAQ.</p>
         </section>
 
 
@@ -26,7 +26,7 @@
 
             <section class="faq-container w-auto m-2 md:w-180 md:m-4"
             >
-                <h1 class="hbig primary-text p-1 text-center md:text-left">FAQ</h1>
+                <h1 class="hbig p-1 text-center text-white md:text-left">FAQ</h1>
 
                 <div class="faq-item" x-data="{ open: false }">
 
@@ -151,13 +151,14 @@
 
             {{--    form field    --}}
 
-            <form action="" method="post" class="m-6">
+            <form action="" method="post"
+                  class="m-6 rounded-xl border-2 border-[#01CBE1] bg-[#1f2937] p-6 shadow-lg sm:p-8">
                 @csrf
 
-                <h2 class="primary-text hbig mb-2 text-center md:text-left">New inquiry</h2>
+                <h2 class="hbig mb-2 text-center text-white md:text-left">New inquiry</h2>
 
                 <div class="form-field-style1">
-                    <label for="name" class="input-label text-center md:text-left">Name</label>
+                    <label for="name" class="input-label text-center text-white/85 md:text-left">Name</label>
                     <div class="relative w-auto lg:w-191">
                         <input type="text" id="name" name="name"
                                class="textfield-sm-disabled w-full pr-12"
@@ -173,7 +174,7 @@
                 </div>
 
                 <div class="form-field-style1">
-                    <label for="email" class="input-label text-center md:text-left">E-mail</label>
+                    <label for="email" class="input-label text-center text-white/85 md:text-left">E-mail</label>
                     <div class="relative w-auto lg:w-191">
                         <input type="text" id="email" name="email"
                                class="textfield-sm-disabled w-full pr-12"
@@ -189,7 +190,7 @@
                 </div>
 
                 <div class="form-field-style1">
-                    <label for="question" class="input-label text-center md:text-left">Question</label>
+                    <label for="question" class="input-label text-center text-white/85 md:text-left">Question</label>
                     <input type="text" id="question" name="question" class="textfield-sm w-auto lg:w-191"
                            placeholder="Write your question here...">
                 </div>
@@ -199,7 +200,7 @@
                 @enderror
 
                 <div class="form-field-style1 mt-5">
-                    <label for="description" class="input-label text-center md:text-left">Description</label>
+                    <label for="description" class="input-label text-center text-white/85 md:text-left">Description</label>
                     <textarea id="description" name="description" rows="4" cols="50"
                               class="textarea-sm primary-text w-auto lg:w-191"
                               placeholder="Describe your question in detail here..."></textarea>
