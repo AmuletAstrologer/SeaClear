@@ -7,40 +7,10 @@
 
 
     <div class="bg-gray-100 flex h-[calc(100dvh-4rem)] items-stretch gap-5 px-4 pt-6 pb-2 sm:px-6 lg:px-8">
-        <nav class="flex h-full w-56 shrink-0 flex-col justify-evenly rounded-xl bg-[#01283C] px-6 py-8">
-            <x-laravel.application-logo></x-laravel.application-logo>
-            @if (in_array(auth()->user()->role, ['admin', 'support'], true))
-                <x-dashboardnav href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
-                    Overview
-                </x-dashboardnav>
-                <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-                <x-dashboardnav href="{{ route('dashboard.users') }}">Users</x-dashboardnav>
-                <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-                <x-dashboardnav href="{{ route('dashboard.donations') }}"
-                                :active="request()->routeIs('dashboard.donations')">
-                    Donations
-                </x-dashboardnav>
-            @else
-                <x-dashboardnav href="{{ route('userdashboard') }}" :active="request()->routeIs('userdashboard')">
-                    Overview
-                </x-dashboardnav>
-                <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-                <x-dashboardnav href="{{ route('userdashboard.donations') }}"
-                                :active="request()->routeIs('userdashboard.donations')">
-                    Donations
-                </x-dashboardnav>
-            @endif
-            <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-            <x-dashboardnav href="{{ route('dashboard.showowndetails') }}"
-                            :active="request()->routeIs('dashboard.showowndetails')">
-                Profile
-            </x-dashboardnav>
-            <span aria-hidden="true" class="h-px w-3/4 bg-[#01cbe1]"></span>
-            <span class="text-white font-bold mt-6 text-2xl">{{ $role }}</span>
-        </nav>
-        <main class="flex h-full min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto py-4">
+        <x-dashboard-sidebar :role="$role" />
+        <main class="flex h-full min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto">
             <section
-                    class="flex shrink-0 flex-col gap-4 rounded-xl bg-[#01283C] p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+                    class="dashboard-panel flex shrink-0 flex-col gap-4 rounded-xl p-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h1 class="hbig">User details</h1>
                     <p class="mt-2 text-xl text-white/75">Manage your own account details.</p>
@@ -49,11 +19,11 @@
 
             </section>
 
-            <div class="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-[2fr_1fr]">
-                <section class="rounded-xl bg-[#01283C] p-6 text-white">
+            <div class="flex min-h-0 flex-1 flex-col gap-4">
+                <section class="dashboard-panel flex min-h-0 flex-1 flex-col rounded-xl p-6">
                     <h2 class="hbig">Account information</h2>
 
-                    <form class="mt-6 flex max-w-2xl flex-col gap-5"
+                    <form class="mt-6 flex w-full flex-col gap-5"
                           method="POST"
                           action="{{ route('dashboard.ownuseredithandler') }}">
                         @csrf
@@ -65,7 +35,7 @@
                                    name="name"
                                    type="text"
                                    value="{{ old('name', $ownUser->name) }}"
-                                   class="rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-white/40 focus:border-[#01cbe1] focus:ring-2 focus:ring-[#01cbe1]/20 @error('name') border-red-400/70 focus:border-red-400 focus:ring-red-400/20 @enderror">
+                                   class="w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-white/40 focus:border-[#01cbe1] focus:ring-2 focus:ring-[#01cbe1]/20 @error('name') border-red-400/70 focus:border-red-400 focus:ring-red-400/20 @enderror">
                             @error('name')
                             <p class="text-sm text-red-300">{{ $message }}</p>
                             @enderror
@@ -77,7 +47,7 @@
                                    name="email"
                                    type="email"
                                    value="{{ old('email', $ownUser->email) }}"
-                                   class="rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-white/40 focus:border-[#01cbe1] focus:ring-2 focus:ring-[#01cbe1]/20 @error('email') border-red-400/70 focus:border-red-400 focus:ring-red-400/20 @enderror">
+                                   class="w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-white/40 focus:border-[#01cbe1] focus:ring-2 focus:ring-[#01cbe1]/20 @error('email') border-red-400/70 focus:border-red-400 focus:ring-red-400/20 @enderror">
                             @error('email')
                             <p class="text-sm text-red-300">{{ $message }}</p>
                             @enderror
@@ -87,7 +57,7 @@
                         <div class="pt-2">
                             <div class="flex flex-wrap gap-3">
                                 <button type="submit"
-                                        class="rounded-lg border border-[#01cbe1]/40 px-5 py-2.5 text-sm font-medium text-[#01cbe1] transition hover:bg-[#01cbe1]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01cbe1]">
+                                        class="rounded-lg border border-[#01283C] bg-[#01283C]/5 px-5 py-2.5 text-sm font-medium text-[#01283C] transition hover:bg-[#01283C]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01283C]">
                                     Save changes
                                 </button>
 
@@ -95,6 +65,12 @@
                                    class="rounded-lg border border-white/20 px-5 py-2.5 text-sm font-medium text-white/75 transition hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                                     Go back
                                 </a>
+                                @if (auth()->user()->role === 'user')
+                                    <a href="{{ route('inquire') }}"
+                                       class="ml-auto rounded-lg border border-[#01CBE1] bg-[#01CBE1] px-5 py-2.5 text-sm font-semibold text-[#012B3C] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                                        Need support?
+                                    </a>
+                                @endif
                             </div>
                         </div>
                     </form>

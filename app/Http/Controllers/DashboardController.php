@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
 use App\Models\Donation;
+use App\Models\Question;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -31,13 +32,16 @@ class DashboardController extends Controller
                 ->limit(5)
                 ->get(['id', 'name', 'created_at']);
 
+            $questions = Question::all();
+
+            $totalSupportQuestions = $questions->count();
             $totalDonations = $donations->count();
             $totalUsers = $users->count();
             $staffCount = User::query()
                 ->where('role', 'support')
                 ->count();
 
-            return view('supportdashboard', compact('role', 'users', 'totalUsers', 'totalDonations', 'staffCount', 'donations'));
+            return view('supportdashboard', compact('role', 'totalSupportQuestions', 'users', 'totalUsers', 'totalDonations', 'staffCount', 'donations'));
         }
 
         return redirect()->route('userdashboard');
@@ -114,13 +118,18 @@ class DashboardController extends Controller
         return redirect()->route('dashboard.showowndetails');
     }
 
-    public function donations()
+    public function donations(): View
     {
         $user = auth()->user();
         $role = ucfirst($user->role);
 
-        $allDonations = Donation::all();
+        $allDonations = Donation::query()
+            ->with('user:id,name,email')
+            ->latest()
+            ->get();
+        $regions = Donation::REGIONS;
+        $paymentMethods = Donation::PAYMENT_METHODS;
 
-        return view('dashboard.donations', compact('allDonations', 'role'));
+        return view('dashboard.donations', compact('allDonations', 'role', 'regions', 'paymentMethods'));
     }
 }

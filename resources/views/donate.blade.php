@@ -1,21 +1,14 @@
 <x-app-layout title="Donate">
 
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-black leading-tight">
-            {{ __('Donate') }}
-        </h2>
-    </x-slot>
-
-    <section class="bg-[#F3F7F8] text-[#012B3C]">
+    <section class="bg-[#F3F7F8] text-white">
         <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 md:px-12 lg:py-16">
-            <div class="mx-auto max-w-2xl border-t-4 border-[#01CBE1] bg-white p-5 shadow-sm sm:p-8 md:p-10">
+            <div class="mx-auto max-w-6xl rounded-2xl border-2 border-cyan-400 bg-gray-800 p-5 text-white shadow-sm sm:p-8 md:p-10">
                 <div class="mb-8">
-                    <h1 class="mb-4 text-3xl font-bold uppercase leading-tight tracking-tight sm:text-4xl md:text-5xl">
-                        Donate for<br>a clean ocean
+                    <h1 class="mb-4 text-3xl uppercase leading-tight text-white sm:text-4xl md:text-5xl">
+                        Donate for a clean ocean
                     </h1>
-                    <p class="text-base leading-relaxed text-[#58707D] sm:text-lg">
-                        Help remove plastic from the ocean.<br>
-                        Every contribution counts.
+                    <p class="text-base leading-relaxed text-white sm:text-lg">
+                        Help remove plastic from the ocean. Every contribution counts.
                     </p>
                 </div>
 
@@ -23,16 +16,32 @@
                     $frequency = old('frequency', $pendingDonation['frequency'] ?? 'one_time') === 'monthly' ? 'monthly' : 'one_time';
                     $amount = old('amount', $pendingDonation['amount'] ?? '25');
                     $currency = old('currency', $pendingDonation['currency'] ?? 'EUR') === 'USD' ? 'USD' : 'EUR';
-                    $region = old('region', $pendingDonation['region'] ?? null);
+                    $region = old('region', $selectedRegion ?? $pendingDonation['region'] ?? null);
                     $paymentMethod = old('payment_method', $pendingDonation['payment_method'] ?? 'ideal');
                     $name = $user?->name ?? old('name', $pendingDonation['name'] ?? '');
                     $email = $user?->email ?? old('email', $pendingDonation['email'] ?? '');
                 @endphp
 
                 @if ($user && $pendingDonation)
-                    <p class="mb-6 border-l-4 border-[#01CBE1] bg-[#F3F7F8] p-4 text-[#012B3C]">
+                    <p class="mb-6 rounded-xl border-l-4 border-[#01CBE1] bg-gray-700 p-4 text-white">
                         Review your donation details, then confirm your donation.
                     </p>
+                @endif
+
+                @if ($project)
+                    <div class="mb-6 rounded-xl border-l-4 border-[#01CBE1] bg-gray-700 p-4 text-white">
+                        <p class="mb-2 text-sm uppercase text-white">
+                            Supporting project
+                        </p>
+
+                        <h2 class="text-xl">
+                            {{ $project->title }}
+                        </h2>
+
+                        <p class="mt-1 text-sm text-white">
+                            {{ $project->location }}, {{ $project->country }}
+                        </p>
+                    </div>
                 @endif
 
                 <form id="donate-form" method="POST" action="{{ route('donate.store') }}" class="space-y-7">
@@ -40,14 +49,14 @@
                     <input type="hidden" name="submission_id" value="{{ $submissionId }}">
 
                     {{-- Donation frequency --}}
-                    <fieldset class="grid grid-cols-2 gap-1 bg-[#F3F7F8] p-1">
+                    <fieldset class="grid grid-cols-2 gap-1 rounded-xl bg-gray-700 p-1">
                         <legend class="sr-only">Donation frequency</legend>
-                        <label class="relative flex min-h-12 cursor-pointer items-center justify-center border border-[#CAD8DE] bg-white px-3 py-3 text-center font-semibold text-[#012B3C] transition hover:border-[#012B3C] has-[:checked]:border-[#012B3C] has-[:checked]:bg-[#012B3C] has-[:checked]:text-white focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#01CBE1]">
+                        <label class="relative flex min-h-12 cursor-pointer items-center justify-center rounded-lg border border-gray-600 bg-gray-700 px-3 py-3 text-center text-white transition hover:border-[#01CBE1] has-[:checked]:border-[#01CBE1] has-[:checked]:bg-gray-900">
                             <input class="peer sr-only" type="radio" name="frequency"
                                    value="one_time" @checked($frequency === 'one_time')>
                             <span>One-time</span>
                         </label>
-                        <label class="relative flex min-h-12 cursor-pointer items-center justify-center border border-[#CAD8DE] bg-white px-3 py-3 text-center font-semibold text-[#012B3C] transition hover:border-[#012B3C] has-[:checked]:border-[#012B3C] has-[:checked]:bg-[#012B3C] has-[:checked]:text-white focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#01CBE1]">
+                        <label class="relative flex min-h-12 cursor-pointer items-center justify-center rounded-lg border border-gray-600 bg-gray-700 px-3 py-3 text-center text-white transition hover:border-[#01CBE1] has-[:checked]:border-[#01CBE1] has-[:checked]:bg-gray-900">
                             <input class="peer sr-only" type="radio" name="frequency"
                                    value="monthly" @checked($frequency === 'monthly')>
                             <span>Monthly</span>
@@ -56,30 +65,30 @@
 
                     {{-- Donation amount --}}
                     <fieldset>
-                        <legend class="mb-3 text-base font-bold text-[#012B3C]">Choose your donation amount</legend>
+                        <legend class="mb-3 text-base text-white">Choose your donation amount</legend>
                         <div class="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3"
                              aria-label="Suggested donation amounts">
                             <button type="button"
-                                    class="amount-option min-h-12 border border-[#CAD8DE] bg-white px-2 py-3 font-bold text-[#012B3C] transition hover:-translate-y-0.5 hover:border-[#012B3C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01CBE1]"
+                                    class="amount-option min-h-12 rounded-lg border border-gray-600 bg-gray-700 px-2 py-3 text-white transition hover:-translate-y-0.5 hover:border-[#01CBE1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01CBE1]"
                                     data-amount="10" aria-pressed="false">€ 10
                             </button>
                             <button type="button"
-                                    class="amount-option active min-h-12 border border-[#012B3C] bg-[#012B3C] px-2 py-3 font-bold text-white transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01CBE1]"
+                                    class="amount-option active min-h-12 rounded-lg border border-[#01CBE1] bg-gray-900 px-2 py-3 text-white transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01CBE1]"
                                     data-amount="25" aria-pressed="true">€ 25
                             </button>
                             <button type="button"
-                                    class="amount-option min-h-12 border border-[#CAD8DE] bg-white px-2 py-3 font-bold text-[#012B3C] transition hover:-translate-y-0.5 hover:border-[#012B3C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01CBE1]"
+                                    class="amount-option min-h-12 rounded-lg border border-gray-600 bg-gray-700 px-2 py-3 text-white transition hover:-translate-y-0.5 hover:border-[#01CBE1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01CBE1]"
                                     data-amount="50" aria-pressed="false">€ 50
                             </button>
                             <button type="button"
-                                    class="amount-option min-h-12 border border-[#CAD8DE] bg-white px-2 py-3 font-bold text-[#012B3C] transition hover:-translate-y-0.5 hover:border-[#012B3C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01CBE1]"
+                                    class="amount-option min-h-12 rounded-lg border border-gray-600 bg-gray-700 px-2 py-3 text-white transition hover:-translate-y-0.5 hover:border-[#01CBE1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01CBE1]"
                                     data-amount="100" aria-pressed="false">€ 100
                             </button>
                         </div>
 
-                        <label class="flex min-h-14 items-center gap-3 border border-[#CAD8DE] bg-white px-4 transition focus-within:border-[#01CBE1] focus-within:ring-2 focus-within:ring-[#01CBE1]">
-                            <span class="currency-symbol font-semibold text-[#58707D]" id="currency-symbol">€</span>
-                            <input class="w-full min-w-0 border-0 bg-transparent py-3 text-[#012B3C] outline-none placeholder:text-[#718692] focus:ring-0"
+                        <label class="flex min-h-14 items-center gap-3 rounded-lg border border-gray-600 bg-gray-700 px-4 transition focus-within:border-[#01CBE1] focus-within:ring-2 focus-within:ring-[#01CBE1]">
+                            <span class="currency-symbol text-white" id="currency-symbol">€</span>
+                            <input class="w-full min-w-0 border-0 bg-transparent py-3 text-white outline-none placeholder:text-gray-400 focus:ring-0"
                                    type="number" id="donation-amount" name="amount" min="1" max="100000" step="0.01"
                                    inputmode="decimal" value="{{ is_scalar($amount) ? $amount : '' }}"
                                    placeholder="Other amount" aria-label="Donation amount" required>
@@ -87,23 +96,23 @@
                     </fieldset>
 
                     {{-- Impact calculator --}}
-                    <section class="border-l-4 border-[#01CBE1] bg-[#F3F7F8] p-4 sm:p-5" aria-live="polite">
-                        <p class="mb-2 text-xs font-extrabold uppercase tracking-wide text-[#58707D]" id="impact-label">
+                    <section class="rounded-xl border-l-4 border-[#01CBE1] bg-gray-700 p-4 sm:p-5" aria-live="polite">
+                        <p class="mb-2 text-xs uppercase text-white" id="impact-label">
                             Your €25 impact</p>
-                        <h2 class="mb-2 text-2xl font-extrabold leading-tight text-[#012B3C] sm:text-3xl"
+                        <h2 class="mb-2 text-2xl leading-tight text-white sm:text-3xl"
                             id="impact-bottles">1,325 plastic bottles</h2>
-                        <p class="text-sm leading-relaxed text-[#58707D] sm:text-base">will be removed from the
+                        <p class="text-sm leading-relaxed text-white sm:text-base">will be removed from the
                             ocean.</p>
-                        <p class="mt-1 text-sm leading-relaxed text-[#58707D]">Every €1 helps remove 53 plastic
+                        <p class="mt-1 text-sm leading-relaxed text-white">Every €1 helps remove 53 plastic
                             bottles.</p>
                     </section>
 
                     {{-- Destination --}}
-                    <section class="bg-[#F3F7F8] p-4 sm:p-5">
-                        <label class="mb-3 block text-base font-bold leading-snug text-[#58707D] sm:text-lg"
+                    <section class="rounded-xl bg-gray-700 p-4 sm:p-5">
+                        <label class="mb-3 block text-base leading-snug text-white sm:text-lg"
                                for="region">Where do you want your money to go?</label>
                         <div>
-                            <select class="min-h-14 w-full border border-[#CAD8DE] bg-white px-4 py-3 text-base text-[#012B3C] outline-none transition focus:border-[#01CBE1] focus:ring-2 focus:ring-[#01CBE1]"
+                            <select class="min-h-14 w-full rounded-lg border border-gray-600 bg-gray-800 px-4 py-3 text-base text-white outline-none transition focus:border-[#01CBE1] focus:ring-2 focus:ring-[#01CBE1]"
                                     id="region" name="region" required>
                                 <option value="" @selected(! is_string($region) || ! isset($regions[$region])) disabled>
                                     Choose which part of the world
@@ -113,33 +122,35 @@
                                 @endforeach
                             </select>
                         </div>
-                        <p class="mt-2 text-sm leading-relaxed text-[#58707D]">Choose close to home, locally or help
-                            somewhere new. All would be appreciated.</p>
                     </section>
 
                     {{-- Personal details --}}
                     <div>
-                        <label class="mb-2 block font-semibold text-[#012B3C]" for="name">Name</label>
-                        <input class="min-h-14 w-full border border-[#CAD8DE] bg-white px-4 py-3 text-base text-[#012B3C] outline-none transition placeholder:text-[#718692] focus:border-[#01CBE1] focus:ring-2 focus:ring-[#01CBE1]"
+                        <label class="mb-2 block text-white" for="name">Name</label>
+                        <input class="min-h-14 w-full rounded-lg border border-gray-600 bg-gray-700 px-4 py-3 text-base text-white outline-none transition placeholder:text-gray-400 focus:border-[#01CBE1] focus:ring-2 focus:ring-[#01CBE1]"
                                type="text" id="name" name="name" placeholder="Your full name" autocomplete="name"
                                value="{{ is_scalar($name) ? $name : '' }}" maxlength="255" @readonly($user) required>
                     </div>
 
                     <div>
-                        <label class="mb-2 block font-semibold text-[#012B3C]" for="email">Email address</label>
-                        <input class="min-h-14 w-full border border-[#CAD8DE] bg-white px-4 py-3 text-base text-[#012B3C] outline-none transition placeholder:text-[#718692] focus:border-[#01CBE1] focus:ring-2 focus:ring-[#01CBE1]"
+                        <label class="mb-2 block text-white" for="email">Email address</label>
+                        <input class="min-h-14 w-full rounded-lg border border-gray-600 bg-gray-700 px-4 py-3 text-base text-white outline-none transition placeholder:text-gray-400 focus:border-[#01CBE1] focus:ring-2 focus:ring-[#01CBE1]"
                                type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email"
                                value="{{ is_scalar($email) ? $email : '' }}" maxlength="255" @readonly($user) required>
                     </div>
 
                     <input type="hidden" name="currency" value="{{ $currency }}" id="currency">
 
+                    @if($project)
+                        <input type="hidden" name="project_id" value="{{ $project->id }}">
+                    @endif
+
                     {{-- Payment method --}}
                     <fieldset>
-                        <legend class="mb-3 text-base font-bold text-[#012B3C]">Payment method</legend>
+                        <legend class="mb-3 text-base text-white">Payment method</legend>
                         <div class="grid grid-cols-2 gap-2 sm:gap-3">
                             @foreach ($paymentMethods as $value => $label)
-                                <label class="relative flex min-h-12 cursor-pointer items-center justify-center border border-[#CAD8DE] bg-white px-3 py-3 text-center font-semibold text-[#012B3C] transition hover:border-[#012B3C] hover:bg-[#F3F7F8] has-[:checked]:border-[#012B3C] has-[:checked]:bg-[#F3F7F8] focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#01CBE1]">
+                                <label class="relative flex min-h-12 cursor-pointer items-center justify-center rounded-lg border border-gray-600 bg-gray-700 px-3 py-3 text-center text-white transition hover:border-[#01CBE1] has-[:checked]:border-[#01CBE1] has-[:checked]:bg-gray-900">
                                     <input class="sr-only" type="radio" name="payment_method" value="{{ $value }}"
                                            @checked($paymentMethod === $value || ($value === 'ideal' && ! in_array($paymentMethod, array_keys($paymentMethods), true))) required>
                                     <span>{{ $label }}</span>
@@ -150,12 +161,12 @@
 
                     {{-- Submit --}}
                     <button type="submit"
-                            class="w-full min-h-14 border-2 border-[#01CBE1] bg-[#01CBE1] px-5 py-4 text-center text-base font-extrabold text-[#012B3C] transition hover:border-[#012B3C] hover:bg-[#012B3C] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#012B3C]"
+                            class="w-full min-h-14 rounded-xl border-2 border-[#01CBE1] bg-[#01CBE1] px-5 py-4 text-center text-base text-gray-900 transition hover:border-white hover:bg-gray-900 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                             id="donate-button">{{ $user ? 'CONFIRM DONATION' : 'CONTINUE' }}
                     </button>
 
                     @if ($errors->any())
-                        <ul class="mt-4 list-disc space-y-1 border-l-4 border-red-700 bg-red-50 py-4 pl-8 pr-4 text-red-800"
+                        <ul class="mt-4 list-disc space-y-1 rounded-lg border-l-4 border-red-700 bg-red-50 py-4 pl-8 pr-4 text-red-800"
                             role="alert">
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
@@ -190,12 +201,10 @@
 
                     amountButtons.forEach(button => {
                         const active = Number(button.dataset.amount) === amount;
-                        button.classList.toggle('bg-[#012B3C]', active);
-                        button.classList.toggle('border-[#012B3C]', active);
-                        button.classList.toggle('text-white', active);
-                        button.classList.toggle('bg-white', !active);
-                        button.classList.toggle('border-[#CAD8DE]', !active);
-                        button.classList.toggle('text-[#012B3C]', !active);
+                        button.classList.toggle('bg-gray-900', active);
+                        button.classList.toggle('border-[#01CBE1]', active);
+                        button.classList.toggle('bg-gray-700', !active);
+                        button.classList.toggle('border-gray-600', !active);
                         button.setAttribute('aria-pressed', String(active));
                         button.textContent = symbol + ' ' + button.dataset.amount;
                     });
@@ -222,4 +231,6 @@
             })();
         </script>
     @endpush
+
+    @include('profile.partials.footer')
 </x-app-layout>

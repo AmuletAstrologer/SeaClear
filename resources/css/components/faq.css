@@ -11,10 +11,13 @@
 
 .faq-container {
     margin: calc(var(--spacing) * 4);
-    background-color: var(--color-foreground);
+    background-color: #1f2937;
+    border-color: #01cbe1;
+    border-width: calc(var(--spacing) * 0.5);
     border-radius: var(--radius-lg);
     width: calc(var(--spacing) * 180);
     padding: calc(var(--spacing) * 2);
+    color: #fff;
 
     h1 {
         margin-left: calc(var(--spacing) * 3);
@@ -23,15 +26,15 @@
 
 
 .faq-item {
-    color: var(--color-primary);
-    background-color: oklch(0.899 0.015 228.98);
+    color: #fff;
+    background-color: #37465b;
     margin: calc(var(--spacing) * 3);
     border-radius: var(--radius-lg);
     padding: calc(var(--spacing) * 4);
 }
 
 .faq-item:hover {
-    background-color: oklch(0.872 0.017 236.721);
+    background-color: #475a70;
 }
 
 .faq-question {

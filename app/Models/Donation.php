@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 
 #[Fillable([
-    'user_id', 'amount', 'currency', 'amount_eur', 'monthly', 'region',
+    'user_id', 'project_id', 'amount', 'currency', 'amount_eur', 'monthly', 'region',
     'payment_method', 'submission_id', 'next_monthly_amount', 'next_charge_at',
     'recurring_donation_id',
 ])]
@@ -92,5 +92,10 @@ class Donation extends Model
                 'payment_method' => $plan->payment_method,
             ]);
         }, attempts: 3);
+    }
+
+    public function project(): BelongsTo
+    {
+        return $this->belongsTo(Project::class);
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Donation;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
@@ -88,6 +89,120 @@ test('a submission key deduplicates retries but allows an intentional second don
 
     $this->actingAs($user)->post(route('donate.store'), donationForm())->assertRedirect(route('donate.thank-you'));
     $this->assertDatabaseCount('donations', 2);
+});
+
+test('a user can view the payment details of their own donation', function () {
+    $user = User::factory()->create();
+    $donation = $user->donations()->create([
+        'amount' => 25.50,
+        'currency' => 'EUR',
+        'amount_eur' => 25.50,
+        'monthly' => true,
+        'region' => 'north_america',
+        'payment_method' => 'credit_card',
+        'next_monthly_amount' => 30,
+        'next_charge_at' => '2027-01-15 12:00:00',
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('userdashboard.donations'))
+        ->assertOk()
+        ->assertSeeText('Destination')
+        ->assertSeeText('View')
+        ->assertSeeHtml('href="'.route('userdashboard.donations.show', $donation).'"');
+
+    $this->get(route('userdashboard.donations.show', $donation))
+        ->assertOk()
+        ->assertSeeText('Donation details')
+        ->assertSeeText('EUR 25.50')
+        ->assertSeeText('Monthly')
+        ->assertSeeText('North America')
+        ->assertSeeText('Credit card')
+        ->assertSeeText($user->name)
+        ->assertSeeText($user->email)
+        ->assertSeeText('EUR 30.00')
+        ->assertSeeText('Jan 15, 2027')
+        ->assertSeeText('Save receipt as PDF')
+        ->assertSeeHtml('href="'.route('userdashboard.donations').'"');
+});
+
+test('admins and support can view any donation and its receipt', function () {
+    $donor = User::factory()->create([
+        'name' => 'SeaClear Donor',
+        'email' => 'donor@example.com',
+    ]);
+    $donation = $donor->donations()->create([
+        'amount' => 25.50,
+        'currency' => 'EUR',
+        'monthly' => true,
+        'region' => 'north_america',
+        'payment_method' => 'credit_card',
+        'next_monthly_amount' => 30,
+        'next_charge_at' => '2027-01-15 12:00:00',
+    ]);
+
+    foreach (['admin', 'support'] as $role) {
+        $staff = User::factory()->create();
+        $staff->forceFill(['role' => $role])->save();
+
+        $this->actingAs($staff)
+            ->get(route('dashboard.donations'))
+            ->assertOk()
+            ->assertSeeText('Destination')
+            ->assertSeeText('North America')
+            ->assertSeeText('View')
+            ->assertSeeHtml('href="'.route('dashboard.donations.show', $donation).'"');
+
+        $this->get(route('dashboard.donations.show', $donation))
+            ->assertOk()
+            ->assertSeeText('Donation details')
+            ->assertSeeText('SeaClear Donor')
+            ->assertSeeText('donor@example.com')
+            ->assertSeeText('North America')
+            ->assertSeeText('Save receipt as PDF')
+            ->assertSeeHtml('value="SeaClear Donor"')
+            ->assertSeeHtml('value="donor@example.com"')
+            ->assertSeeHtml('href="'.route('dashboard.donations').'"');
+    }
+});
+
+test('regular users cannot view staff donation details', function () {
+    $donation = User::factory()->create()->donations()->create([
+        'amount' => 25,
+        'currency' => 'EUR',
+        'monthly' => false,
+    ]);
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get(route('dashboard.donations.show', $donation))
+        ->assertForbidden();
+});
+
+test('guests are redirected to sign in before viewing donation details', function () {
+    $user = User::factory()->create();
+    $donation = $user->donations()->create([
+        'amount' => 25,
+        'currency' => 'EUR',
+        'monthly' => false,
+    ]);
+
+    $this->get(route('userdashboard.donations.show', $donation))
+        ->assertRedirect(route('login'));
+});
+
+test('a user cannot view another users donation details', function () {
+    $owner = User::factory()->create();
+    $otherUser = User::factory()->create();
+    $donation = $owner->donations()->create([
+        'amount' => 25,
+        'currency' => 'EUR',
+        'monthly' => false,
+    ]);
+
+    $this->actingAs($otherUser)
+        ->get(route('userdashboard.donations.show', $donation))
+        ->assertNotFound();
 });
 
 test('a guest can confirm the pending donation after registering through the existing flow', function () {
@@ -192,6 +307,11 @@ test('changing a monthly donation updates only future simulated renewals', funct
     $this->get(route('userdashboard.donations'))
         ->assertOk()
         ->assertSee(route('userdashboard.donations.update', $plan));
+    $this->get(route('userdashboard.donations.show', $plan))
+        ->assertOk()
+        ->assertSeeText('Next payment amount')
+        ->assertSeeText('Update amount')
+        ->assertSeeText('Stop monthly donation');
 
     $this->travelTo(Carbon::parse('2027-02-27 12:00:00'));
     $this->artisan('donations:simulate-monthly')->assertSuccessful();
@@ -200,10 +320,10 @@ test('changing a monthly donation updates only future simulated renewals', funct
     $historicalFields = $plan->only(['amount', 'amount_eur', 'currency', 'monthly', 'region', 'payment_method', 'created_at', 'updated_at']);
 
     $this->patch(route('userdashboard.donations.update', $plan), ['amount' => '42.75', 'currency' => 'USD'])
-        ->assertRedirect(route('userdashboard.donations'))
+        ->assertRedirect(route('userdashboard.donations.show', $plan))
         ->assertSessionHasNoErrors();
 
-    $this->get(route('userdashboard.donations'))
+    $this->get(route('userdashboard.donations.show', $plan))
         ->assertSeeText('Monthly donation updated.')
         ->assertSeeHtml('value="42.75"')
         ->assertSeeText('EUR 25.50');
@@ -247,6 +367,7 @@ test('a monthly amount change requires ownership and a valid amount, and cannot 
 
     $this->patch($path, ['amount' => 30])->assertRedirect(route('login'));
     $this->actingAs($otherUser)->patch($path, ['amount' => 30])->assertNotFound();
+    $this->delete(route('userdashboard.donations.cancel', $plan))->assertNotFound();
     $this->get(route('userdashboard.donations'))->assertOk()->assertDontSee($path);
 
     $this->actingAs($owner)->from(route('userdashboard.donations'))
@@ -258,4 +379,102 @@ test('a monthly amount change requires ownership and a valid amount, and cannot 
 
     expect($plan->refresh()->next_monthly_amount)->toBeNull()
         ->and($oneTime->refresh()->amount)->toBe('20.00');
+});
+
+test('admins and support can update the next monthly donation amount', function () {
+    $donor = User::factory()->create();
+
+    foreach (['admin', 'support'] as $role) {
+        $staff = User::factory()->create();
+        $staff->forceFill(['role' => $role])->save();
+        $plan = $donor->donations()->create([
+            'amount' => 20,
+            'monthly' => true,
+            'next_charge_at' => now()->addMonth(),
+        ]);
+
+        $staffDonationDetails = $this->actingAs($staff)
+            ->get(route('dashboard.donations.show', $plan))
+            ->assertOk()
+            ->assertSeeText('Update amount');
+        if ($role === 'admin') {
+            $staffDonationDetails->assertSeeText('Stop monthly donation');
+        } else {
+            $staffDonationDetails->assertDontSeeText('Stop monthly donation');
+        }
+        $this->patch(route('dashboard.donations.update', $plan), ['amount' => '42.75'])
+            ->assertRedirect(route('dashboard.donations.show', $plan))
+            ->assertSessionHasNoErrors();
+
+        expect($plan->refresh()->next_monthly_amount)->toBe('42.75');
+        $this->get(route('dashboard.donations.show', $plan))
+            ->assertOk()
+            ->assertSeeHtml('value="42.75"')
+            ->assertSeeText('Monthly donation updated.');
+    }
+});
+
+test('users, admins, and support can stop monthly donations', function () {
+    $owner = User::factory()->create();
+    $plan = $owner->donations()->create([
+        'amount' => 20,
+        'monthly' => true,
+        'next_monthly_amount' => 35,
+        'next_charge_at' => now()->addMonth(),
+    ]);
+
+    $this->actingAs($owner)
+        ->get(route('userdashboard.donations.show', $plan))
+        ->assertOk()
+        ->assertSeeText('Stop monthly donation');
+
+    $this->delete(route('userdashboard.donations.cancel', $plan))
+        ->assertRedirect(route('userdashboard.donations.show', $plan));
+
+    expect($plan->refresh()->monthly)->toBeTrue()
+        ->and($plan->next_charge_at)->toBeNull()
+        ->and($plan->next_monthly_amount)->toBeNull();
+    $this->get(route('userdashboard.donations.show', $plan))
+        ->assertOk()
+        ->assertSeeText('Monthly (stopped)')
+        ->assertDontSeeText('Stop monthly donation');
+
+    $donationCount = Donation::count();
+    $this->travelTo(now()->addYear());
+    $this->artisan('donations:simulate-monthly')->assertSuccessful();
+    $this->assertDatabaseCount('donations', $donationCount);
+
+    $admin = User::factory()->create();
+    $admin->forceFill(['role' => 'admin'])->save();
+    $adminPlan = $owner->donations()->create([
+        'amount' => 20,
+        'monthly' => true,
+        'next_charge_at' => now()->addMonth(),
+    ]);
+
+    $this->actingAs($admin)
+        ->get(route('dashboard.donations.show', $adminPlan))
+        ->assertOk()
+        ->assertSeeText('Stop monthly donation');
+    $this->delete(route('dashboard.donations.cancel', $adminPlan))
+        ->assertRedirect(route('dashboard.donations.show', $adminPlan));
+    expect($adminPlan->refresh()->next_charge_at)->toBeNull();
+
+    $support = User::factory()->create();
+    $support->forceFill(['role' => 'support'])->save();
+    $supportPlan = $owner->donations()->create([
+        'amount' => 20,
+        'monthly' => true,
+        'next_charge_at' => now()->addMonth(),
+    ]);
+
+    $this->actingAs($support)
+        ->get(route('dashboard.donations.show', $supportPlan))
+        ->assertOk()
+        ->assertSeeText('Stop monthly donation')
+        ->assertSeeText('Update amount');
+    $this->delete(route('dashboard.donations.cancel', $supportPlan))
+        ->assertRedirect(route('dashboard.donations.show', $supportPlan));
+    expect($supportPlan->refresh()->next_charge_at)->toBeNull()
+        ->and($supportPlan->next_monthly_amount)->toBeNull();
 });
