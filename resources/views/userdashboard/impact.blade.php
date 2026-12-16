@@ -44,7 +44,7 @@
                     <h2 class="mt-2 font-bold text-5xl text-[#01CBE1]">
                         {{ number_format($bottlesRemoved, 0, ',', '.') }}
                     </h2>
-                    <p class="mt-1 text-base text-white">bottles out of the sea</p>
+                    <p class="mt-1 text-base text-white">Bottles out of the sea</p>
                     <div class="mt-auto flex justify-end pt-5">
                         <div x-data="{ open: false }"
                              @click.outside="open = false"
@@ -85,7 +85,7 @@
                     <h2 class="mt-2 font-bold text-5xl text-[#01CBE1]">
                         {{ number_format($sealsSaved, 0, ',', '.') }}
                     </h2>
-                    <p class="mt-1 text-base text-white">seals saved</p>
+                    <p class="mt-1 text-base text-white">Seals saved</p>
                     <div class="mt-auto flex justify-end pt-5">
                         <div x-data="{ open: false }"
                              @click.outside="open = false"
@@ -142,7 +142,7 @@
                             {{$latestDonatedRegion->region}}</h2>
                     @endif
 
-                    <p class="mt-1 text-base text-white">is your biggest impact area</p>
+                    <p class="mt-1 text-base text-white">Is your biggest impact area</p>
                     <div class="mt-auto flex justify-end pt-5">
                         <div x-data="{ open: false }"
                              @click.outside="open = false"
@@ -182,7 +182,7 @@
                     </div>
                     <p class="text-base font-semibold text-white">Donations</p>
                     <h2 class="mt-2 font-bold text-5xl text-[#01CBE1]">{{$totalDonations}}</h2>
-                    <p class="mt-1 text-base text-white">how many donations you have made</p>
+                    <p class="mt-1 text-base text-white">How many donations you have made</p>
                     <div class="mt-auto flex justify-end pt-5">
                         <div x-data="{ open: false }"
                              @click.outside="open = false"
@@ -201,6 +201,89 @@
                                 <h3 id="impact-help-title-reach" class="hsmall text-[#01CBE1]">Info</h3>
                                 <p class="mt-2 text-sm leading-relaxed text-white">This is the amount of donations you
                                     have made since first joining our cause, SeaClear thanks you.</p>
+                                <button type="button" class="mt-3 text-sm font-semibold text-[#01CBE1] hover:text-white"
+                                        @click="open = false">Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <section aria-label="More impact statistics"
+                     class="grid shrink-0 grid-cols-1 gap-4 sm:grid-cols-2">
+                <article
+                        class="impact-stat-card group relative flex h-full min-h-80 flex-col overflow-visible rounded-xl p-7">
+                    <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#01CBE1]/15 text-[#01CBE1] transition group-hover:bg-[#01CBE1]/25">
+                        <svg aria-hidden="true" class="h-7 w-7" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>
+                        </svg>
+                    </div>
+                    <p class="text-base font-semibold text-white">Sea cleaned</p>
+                    <h2 aria-hidden="true" class="mt-2 font-bold text-5xl text-[#01CBE1]">{{$totalDonated * 250}}
+                        m²</h2>
+                    <p class="mt-1 text-base text-white">Area of sea cleaned</p>
+                    <div class="mt-auto flex justify-end pt-5">
+                        <div x-data="{ open: false }"
+                             @click.outside="open = false"
+                             @keydown.escape.window="open = false"
+                             class="relative">
+                            <button type="button"
+                                    class="impact-help-button"
+                                    @click="open = !open"
+                                    :aria-expanded="open"
+                                    aria-controls="impact-help-sea-cleaned"
+                                    aria-label="More information about the area of sea cleaned">?
+                            </button>
+                            <div id="impact-help-sea-cleaned" x-cloak x-show="open" x-transition role="dialog"
+                                 aria-labelledby="impact-help-title-sea-cleaned"
+                                 class="impact-help-popover">
+                                <h3 id="impact-help-title-sea-cleaned" class="hsmall text-[#01CBE1]">Info</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-white">This shows the area of sea cleaned
+                                    through your support. 1 euro equals ~250 m²</p>
+                                <button type="button" class="mt-3 text-sm font-semibold text-[#01CBE1] hover:text-white"
+                                        @click="open = false">Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article
+                        class="impact-stat-card group relative flex h-full min-h-80 flex-col overflow-visible rounded-xl p-7">
+                    <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#01CBE1]/15 text-[#01CBE1] transition group-hover:bg-[#01CBE1]/25">
+                        <svg aria-hidden="true" class="h-7 w-7" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M12 7v5l3 2M8 3.5 6 5M16 3.5 18 5"/>
+                        </svg>
+                    </div>
+                    <p class="text-base font-semibold text-white">Member since</p>
+                    <h2 class="mt-2 font-bold text-5xl text-[#01CBE1]">
+                        {{ $member->created_at->format('F Y') }}
+                    </h2>
+                    <p class="mt-1 text-base text-white">When you joined our cause</p>
+                    <div class="mt-auto flex justify-end pt-5">
+                        <div x-data="{ open: false }"
+                             @click.outside="open = false"
+                             @keydown.escape.window="open = false"
+                             class="relative">
+                            <button type="button"
+                                    class="impact-help-button"
+                                    @click="open = !open"
+                                    :aria-expanded="open"
+                                    aria-controls="impact-help-member-since"
+                                    aria-label="More information about your membership duration">?
+                            </button>
+                            <div id="impact-help-member-since" x-cloak x-show="open" x-transition role="dialog"
+                                 aria-labelledby="impact-help-title-member-since"
+                                 class="impact-help-popover">
+                                <h3 id="impact-help-title-member-since" class="hsmall text-[#01CBE1]">Info</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-white">This shows since when you have been a
+                                    SeaClear member.</p>
                                 <button type="button" class="mt-3 text-sm font-semibold text-[#01CBE1] hover:text-white"
                                         @click="open = false">Close
                                 </button>

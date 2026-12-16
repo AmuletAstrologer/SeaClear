@@ -139,11 +139,11 @@ class UserDashboardController extends Controller
 
     public function impact()
     {
+        $member = auth()->user();
         $latestDonatedRegion = Donation::query()->latest()->where('user_id', auth()->id())->first();
         $totalDonations = Donation::query()->where('user_id', auth()->id())->count();
-        $user = auth()->user();
-        $role = ucfirst($user->role);
+        $role = ucfirst($member->role);
 
-        return view('userdashboard.impact', compact('role', 'latestDonatedRegion', 'totalDonations'));
+        return view('userdashboard.impact', compact('role', 'latestDonatedRegion', 'totalDonations', 'member'));
     }
 }
