@@ -1,7 +1,7 @@
 <x-app-layout>
 
     {{-- OUR MISSION --}}
-    <section class="mx-auto mt-8 w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section class="project-enter mx-auto mt-8 w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="rounded-2xl border-2 border-cyan-400 bg-gray-800
                 p-6 shadow-lg shadow-slate-200/70
                 sm:p-8 lg:p-10">
@@ -31,7 +31,7 @@
     </section>
 
 
-    <section class="mx-auto mt-10 w-full max-w-6xl px-4 pl-8 sm:px-6 sm:pl-10 lg:px-8 lg:pl-12">
+    <section class="project-enter-delayed mx-auto mt-10 w-full max-w-6xl px-4 pl-8 sm:px-6 sm:pl-10 lg:px-8 lg:pl-12">
 
         <h2 class="mt-2 text-3xl text-slate-900 sm:text-4xl">
             Projects
@@ -63,7 +63,7 @@
             {{-- INTERACTIVE PROJECT MAP --}}
             <div
                     x-init="initMap($refs.map)"
-                    class="relative w-full overflow-hidden"
+                    class="project-map-fade relative w-full overflow-hidden"
             >
                 <div
                         x-ref="map"
@@ -75,14 +75,12 @@
             {{-- PROJECT MODAL --}}
             <div
                     x-show="modalOpen"
-                    x-transition.opacity
+                    x-transition.opacity.duration.180ms
                     x-cloak
                     @click.self="modalOpen = false"
-                    class="fixed inset-0 z-[2000] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+                    class="project-modal-motion fixed inset-0 z-[2000] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
             >
                 <div
-                        x-show="modalOpen"
-                        x-transition
                         class="relative w-full max-w-lg overflow-hidden rounded-xl border-2 border-cyan-400 bg-slate-900 shadow-2xl shadow-cyan-950/40"
                 >
 
@@ -199,7 +197,7 @@
 
         {{-- FILTER AND ADD PROJECT --}}
         <section
-                class="mx-auto mt-8 w-full max-w-6xl rounded-xl border-2 border-cyan-400 bg-gray-800 p-5 shadow-lg shadow-indigo-950/30">
+                class="project-filter-fade mx-auto mt-8 w-full max-w-6xl rounded-xl border-2 border-cyan-400 bg-gray-800 p-5 shadow-lg shadow-indigo-950/30">
 
             <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
 
@@ -233,8 +231,8 @@
                         >
                             + Add new location
                         </button>
-                    @endauth
-                @endif
+                    @endif
+                @endauth
 
             </div>
 
@@ -254,7 +252,7 @@
 
                 <article
                         @click="openFolder(group)"
-                        class="group relative cursor-pointer rounded-xl border border-cyan-400 bg-gray-800 p-6 text-left shadow-lg shadow-cyan-950/30 transition duration-300 hover:border-cyan-300 hover:bg-slate-900/70"
+                        class="group relative cursor-pointer rounded-xl border border-cyan-400 bg-gray-800 p-6 text-left shadow-lg shadow-cyan-950/30 transition duration-200 hover:border-cyan-300 hover:bg-slate-900/70 hover:shadow-xl motion-safe:hover:-translate-y-0.5 motion-safe:focus-within:-translate-y-0.5 motion-reduce:transition-none"
                 >
 
                     {{-- FOLDER EFFECT --}}
@@ -322,7 +320,9 @@
                                 @click.stop="openFolder(group)"
                                 class="text-sm font-semibold text-cyan-400 transition hover:text-cyan-300"
                         >
-                            View folder →
+                            View folder
+                            <span aria-hidden="true"
+                                  class="inline-block transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-within:translate-x-1 motion-reduce:transition-none">→</span>
                         </button>
 
                     </div>
@@ -337,15 +337,13 @@
         {{-- ADD PROJECT MODAL --}}
         <div
                 x-show="addProjectModalOpen"
-                x-transition.opacity
+                x-transition.opacity.duration.180ms
                 x-cloak
                 @click.self="addProjectModalOpen = false"
-                class="fixed inset-0 z-[2100] flex items-center justify-center overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-sm"
+                class="project-modal-motion fixed inset-0 z-[2100] flex items-center justify-center overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-sm"
         >
 
             <div
-                    x-show="addProjectModalOpen"
-                    x-transition
                     class="my-auto w-full max-w-xl overflow-hidden rounded-xl border-2 border-cyan-400 bg-slate-900 shadow-2xl shadow-cyan-950/40"
             >
 
@@ -569,14 +567,12 @@
         {{-- EDIT PROJECT MODAL --}}
         <div
                 x-show="editProjectModalOpen"
-                x-transition.opacity
+                x-transition.opacity.duration.180ms
                 x-cloak
                 @click.self="editProjectModalOpen = false"
-                class="fixed inset-0 z-[2200] flex items-center justify-center overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-sm"
+                class="project-modal-motion fixed inset-0 z-[2200] flex items-center justify-center overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-sm"
         >
             <div
-                    x-show="editProjectModalOpen"
-                    x-transition
                     class="my-auto w-full max-w-xl overflow-hidden rounded-xl border-2 border-cyan-400 bg-slate-900 shadow-2xl shadow-cyan-950/40"
             >
 
@@ -784,9 +780,10 @@
         {{-- PROJECT FOLDER MODAL --}}
         <div
                 x-show="folderModalOpen"
+                x-transition.opacity.duration.180ms
                 x-cloak
                 @click.self="folderModalOpen = false"
-                class="fixed inset-0 z-[2000] flex items-center justify-center bg-black/80 p-4"
+                class="project-modal-motion fixed inset-0 z-[2000] flex items-center justify-center bg-black/80 p-4"
         >
 
             <div

@@ -65,6 +65,12 @@
                                    class="rounded-lg border border-white/20 px-5 py-2.5 text-sm font-medium text-white/75 transition hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                                     Go back
                                 </a>
+                                @if (auth()->user()->role === 'user')
+                                    <a href="{{ route('inquire') }}"
+                                       class="ml-auto rounded-lg border border-[#01CBE1] bg-[#01CBE1] px-5 py-2.5 text-sm font-semibold text-[#012B3C] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                                        Need support?
+                                    </a>
+                                @endif
                             </div>
                         </div>
                     </form>

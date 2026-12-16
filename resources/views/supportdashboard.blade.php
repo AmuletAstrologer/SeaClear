@@ -7,7 +7,7 @@
 
 
     <div class="flex h-[calc(100dvh-4rem)] items-stretch gap-5 px-4 pt-6 pb-2 bg-gray-100 sm:px-6 lg:px-8">
-        <x-dashboard-sidebar :role="$role" />
+        <x-dashboard-sidebar :role="$role"/>
         <main class="flex h-full min-h-0 min-w-0 flex-1 flex-col gap-4">
             <section
                     class="dashboard-panel flex shrink-0 flex-col gap-4 rounded-xl p-6 sm:flex-row sm:items-center sm:justify-between">
@@ -34,6 +34,10 @@
                     <div class="flex flex-col justify-center">
                         <p class="pt-6 text-white/60 text-xl">Total support staff count</p>
                         <span class="text-3xl text-white">{{$staffCount}}</span>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <p class="pt-6 text-white/60 text-xl">Total pending support questions</p>
+                        <span class="text-3xl text-white">{{$totalSupportQuestions}}</span>
                     </div>
                 </section>
                 <section class="dashboard-panel flex min-h-0 flex-col rounded-xl p-6">

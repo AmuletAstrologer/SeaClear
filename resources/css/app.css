@@ -6,7 +6,6 @@
 @import "components/form.css" layer(components);
 @import "components/faq.css" layer(components);
 
-
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../**/*.blade.php';
 
@@ -141,6 +140,35 @@ body {
 
 .impact-share-button:focus-visible {
     outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.impact-home-button {
+    display: inline-flex;
+    min-width: 8.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border: 2px solid #012B3C;
+    border-radius: 9999px;
+    background: #fff;
+    padding: 0.75rem 1.25rem;
+    color: #012B3C;
+    font-size: 1rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgb(1 40 60 / 16%);
+    transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.impact-home-button:hover {
+    transform: translateY(-2px);
+    background: #012B3C;
+    color: #fff;
+    box-shadow: 0 8px 20px rgb(1 40 60 / 24%);
+}
+
+.impact-home-button:focus-visible {
+    outline: 3px solid #01CBE1;
     outline-offset: 3px;
 }
 
@@ -290,7 +318,6 @@ body {
 }
 
 /* SeaClear Typography */
-
 @layer base {
     html {
         font-family: var(--font-sans);
@@ -299,7 +326,7 @@ body {
     }
 
     h1 {
-        font-size: 50px;
+        font-size: 60px;
         font-weight: 300;
         letter-spacing: -0.035em;
         line-height: 0.95;
@@ -393,3 +420,48 @@ body {
     }
 }
 
+/* Project page animations */
+@keyframes project-enter {
+    from {
+        opacity: 0.55;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes project-fade {
+    from {
+        opacity: 0.55;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .project-enter {
+        animation: project-enter 500ms ease-out backwards;
+    }
+
+    .project-enter-delayed {
+        animation: project-enter 500ms 100ms ease-out backwards;
+    }
+
+    .project-map-fade {
+        animation: project-fade 600ms 150ms ease-out backwards;
+    }
+
+    .project-filter-fade {
+        animation: project-fade 500ms 200ms ease-out backwards;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-modal-motion {
+        transition: none !important;
+        animation: none !important;
+    }
+}

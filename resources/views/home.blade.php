@@ -5,7 +5,7 @@
 
         {{-- Background image --}}
         <img
-                src="{{ asset('images/OceanCleanupHero.webp') }}"
+                src="{{ asset('images/OceanCleanupHero.png') }}"
                 alt=""
                 data-home-background
                 fetchpriority="high"
@@ -47,14 +47,14 @@
                     >
 
                         <a
-                                href="{{ url('/donate') }}"
+                                href="{{ route('donate.create')}}"
                                 class="sc-button-text inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] bg-[#01CBE1] px-6 py-3 text-[#012B3C] transition duration-300 hover:bg-white motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
                             Donate
                         </a>
 
                         <a
-                                href="{{ url('/project') }}"
+                                href="{{ route('project') }}"
                                 class="sc-button-text inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] px-6 py-3 text-white transition duration-300 hover:bg-[#01CBE1] hover:text-[#012B3C] motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
                             Past Projects
@@ -72,29 +72,29 @@
 
                 <div class="max-w-4xl">
 
-                    <h1 data-home-hero class="mb-8">
+                    <h1 data-home-hero class="mb-5">
                         Welcome back, {{ auth()->user()->name }}
                     </h1>
 
                     <p
                             data-home-hero
-                            class="mb-6 max-w-3xl"
+                            class="mb-8 max-w-3xl"
                     >
                         With your donation we have successfully cleaned up the seas even more.
                     </p>
 
                     <p
                             data-home-hero
-                            class="mb-10 max-w-3xl"
+                            class="mb-6 max-w-3xl"
                     >
-                        This is where you were able to make the biggest impact with your donation:
+                        This is where you made the biggest impact with your donation:
                     </p>
 
                     {{-- Personal impact highlight --}}
                     <div
                             data-home-hero
                             data-home-impact
-                            class="mt-auto mb-10 flex w-fit max-w-full items-center gap-5 rounded-xl border-2 border-[#01CBE1] bg-[#01CBE1]/10 p-5 transition hover:bg-[#01CBE1]/15 motion-reduce:transition-none"
+                            class="mt-auto mb-10 flex w-fit max-w-full items-center gap-5 rounded-xl border-2 border-[#01CBE1] bg-[#01CBE1]/10 p-5"
                     >
 
                         <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[#01CBE1]/15 text-[#01CBE1]">
@@ -154,17 +154,17 @@
                     >
 
                         <a
-                                href="{{ route('donate.create') }}"
+                                href="{{ route('impact') }}"
                                 class="sc-button-text inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] bg-[#01CBE1] px-6 py-3 text-[#012B3C] transition duration-300 hover:bg-white motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
-                            Donate again
+                            View your impact
                         </a>
 
                         <a
-                                href="{{ route('impact') }}"
+                                href="{{ route('donate.create') }}"
                                 class="sc-button-text inline-flex items-center justify-center rounded-lg border-2 border-[#01CBE1] px-6 py-3 text-white transition duration-300 hover:bg-[#01CBE1] hover:text-[#012B3C] motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
-                            View your impact
+                            Donate again
                         </a>
 
                     </div>
@@ -175,11 +175,38 @@
 
         @endif
 
+        {{-- Animated hero wave --}}
+        <div
+                aria-hidden="true"
+                class="pointer-events-none relative z-30 h-12 overflow-hidden md:h-16"
+        >
+            <div
+                    data-home-reveal="wave"
+                    class="absolute bottom-0 left-0 h-full w-[200%]"
+            >
+                <svg
+                        class="block h-full w-full"
+                        viewBox="0 0 2880 60"
+                        preserveAspectRatio="none"
+                >
+                    <path
+                            fill="#FFFFFF"
+                            d="M0,30
+                       C240,-5 480,-5 720,30
+                       S1200,65 1440,30
+                       S1920,-5 2160,30
+                       S2640,65 2880,30
+                       L2880,60
+                       L0,60 Z"
+                    />
+                </svg>
+            </div>
+        </div>
+
     </header>
 
-
     {{-- Statistics --}}
-    <section class="border-t-4 border-[#01CBE1] bg-white text-[#012B3C]">
+    <section class="bg-white text-[#012B3C]">
 
         <div class="mx-auto max-w-7xl px-6 py-12 md:px-12">
 
@@ -191,7 +218,7 @@
                 <div class="flex flex-col items-center">
 
                     <p class="sc-statistic" data-roll-number>
-                        65M
+                        70M
                     </p>
 
                     <p class="sc-statistic-label mt-2">
@@ -400,7 +427,7 @@
                     </p>
 
                     <a
-                            href="{{ url('/about') }}"
+                            href="{{ url('/project') }}"
                             class="sc-button-text inline-flex items-center justify-center rounded-lg bg-[#01CBE1] px-8 py-3 text-[#012B3C] transition duration-300 hover:bg-[#012B3C] hover:text-white motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#012B3C]"
                     >
                         Read more
