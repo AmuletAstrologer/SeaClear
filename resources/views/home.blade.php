@@ -5,7 +5,7 @@
 
         {{-- Background image --}}
         <img
-                src="{{ asset('images/OceanCleanupHero.webp') }}"
+                src="{{ asset('images/OceanCleanupHero.png') }}"
                 alt=""
                 data-home-background
                 fetchpriority="high"
