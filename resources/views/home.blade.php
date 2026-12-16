@@ -218,7 +218,7 @@
                 <div class="flex flex-col items-center">
 
                     <p class="sc-statistic" data-roll-number>
-                        65M
+                        70M
                     </p>
 
                     <p class="sc-statistic-label mt-2">
