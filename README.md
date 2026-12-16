@@ -1,58 +1,235 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<p align="center"><a href="http://145.24.237.139/" target="_blank"><img src="./public/favicon.ico" width="400" alt="SeaClear Logo"></a></p>
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## About Laravel
+# SeaClear
+> **Important:** SeaClear's virtual machine is scheduled to remain available until the end of January 2027. The website may no longer be accessible after this date.
+> 
+<h2 align="center">   <a href="[http://145.24.237.139/](http://145.24.237.139/)" target="\_blank"> SeaClear Website  </a></h2>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Table of Contents
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. [About SeaClear](#about-seaclear)
+2. [Features](#features)
+3. [Installation & Deployment](#installation--deployment)
+4. [Project Map & Location Grouping](#project-map--location-grouping)
+5. [Edge Cases](#edge-cases)
+6. [Entity Relationship Diagram](#entity-relationship-diagram)
+7. [External Libraries & APIs](#external-libraries--apis)
+8. [Troubleshooting](#troubleshooting)
+9. [License](#license)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## About SeaClear
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+SeaClear is a web application developed as part of the TLE 2 project.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+The project focuses on connecting donors with environmental cleanup initiatives by providing a platform where users can discover projects, explore their locations, and learn more about the initiatives they can support.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Our primary target audience consists of individual donors who want to feel connected to an organization and see the tangible impact of their donations.
 
-## Agentic Development
+Our main objective is to connect users with environmental initiatives and maintain that connection through transparency, accessibility, and engagement.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Features
+SeaClear provides several features that allow users to explore environmental projects and support cleanup initiatives.
+
+**Project Management**
+
+- Create, edit and delete environmental projects.
+- View project descriptions, locations and results.
+- Organize projects according to their geographical locations.
+- Filter projects based on their available information and status.
+
+**Interactive Map**
+
+- Explore projects through an interactive world map.
+- Display project locations using map markers.
+- Group projects sharing the same geographical location.
+- Navigate between project cards and their corresponding map locations.
+
+**Donation System**
+
+- Make one-time or monthly donations.
+- Choose between EUR and USD.
+- Select a geographical donation region.
+- Choose an available payment method.
+- Handle donations from registered and guest users.
+- Receive donation confirmation.
+
+**User Management**
+
+- Register and log in to an account.
+- Access functionality according to user permissions.
+- Restrict administrative actions to authorized users.
+
+## Installation & Deployment
+
+### Requirements
+
+Before installing SeaClear, make sure the following software is available:
+
+- PHP (compatible with the version specified in `composer.json`).
+- Composer.
+- Node.js and npm.
+- A supported database configured for the application.
+- Git (optional, for cloning the repository).
+
+### Local Installation
+
+Clone the repository:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <repository-url>
+cd seaclear
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Install the required dependencies:
 
-## Contributing
+```bash
+composer install
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Create your environment configuration:
 
-## Code of Conduct
+```bash
+cp .env.example .env
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Generate the Laravel application key:
 
-## Security Vulnerabilities
+```bash
+php artisan key:generate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Configure your database credentials and other required environment variables in the `.env` file.
+
+Run the database migrations:
+
+```bash
+php artisan migrate
+```
+
+Create the public storage symlink:
+
+```bash
+php artisan storage:link
+```
+
+Build the frontend assets:
+
+```bash
+npm run build
+```
+
+Finally, start the development environment:
+
+```bash
+composer run dev
+```
+
+The application should now be accessible through the local development URL displayed in your terminal, usually:
+
+`http://127.0.0.1:8000`
+
+### Production Deployment
+
+SeaClear is deployed on an Ubuntu virtual machine using Nginx and PHP-FPM.
+
+Remember that the production `.env` file contains environment-specific configuration and should not be committed to the repository.
+
+## Project Map & Location Grouping
+
+SeaClear includes an interactive map on its Projects page, allowing users to explore environmental projects based on their geographical locations.
+
+The map uses Leaflet to display project locations through interactive markers.
+
+Projects that share the same geographical location are grouped together to prevent overlapping markers and make navigation easier.
+
+Selecting a project allows users to navigate to its corresponding map location and view additional information through a project modal.
+
+### Location Grouping
+Projects are grouped by country using their country name, converted to lowercase for comparison. Projects without a country are kept in separate groups. Within each group, projects are sorted by ID, with the newest project displayed first.
+
+### Map Interaction
+Users can click a map marker to open its country folder and view the associated projects. Clicking a project card moves the map to its location. Selecting View Project opens the project details modal, where users can view or edit project information. Available actions depend on the project's status.
+
+## Edge Cases
+
+- **Multiple projects in one country:** Projects are grouped into one marker and displayed in a folder.
+- **Missing coordinates:** Projects require valid coordinates before they can be saved.
+- **Different statuses:** Filters separate projects by status; Donate is only available for projects marked In Progress.
+- **No filter results:** The project list displays no matching projects.
+- **Missing country:** Projects without a country are placed in separate groups.
+- **Invalid map configuration:** The map may fail to load if its tile configuration or API key is incorrect.
+- **Selecting projects:** Each project can be selected individually from its country folder, even when several share a location.
+
+## Entity Relationship Diagram
+
+The following diagram illustrates the database structure used by SeaClear, including its tables and relationships.
+
+\<!-- ERD image to be added once finalized. -->
+
+\<p align="center">   \<img src="" alt="SeaClear Entity Relationship Diagram"> \</p>
+
+## External Libraries & APIs
+
+SeaClear uses several external libraries and services to provide its functionality.
+
+### Leaflet
+
+[Leaflet](https://leafletjs.com/) is an open-source JavaScript library used to create the interactive map on the Projects page.
+
+It handles map rendering, navigation, zooming, and interactive markers.
+
+### CARTO
+
+[CARTO](https://carto.com/) provides the map tile service used to display the geographical map.
+
+The application uses the `VITE_CARTO_API_KEY` environment variable for its map configuration.
+
+If your CARTO configuration requires an API key, make sure to provide a valid key in your local or production `.env` file.
+
+```env
+VITE_CARTO_API_KEY=
+```
+
+Do not commit private API credentials to the repository.
+
+## Troubleshooting
+
+### The map does not load
+
+Check the following:
+
+- Make sure the map configuration is correct.
+- Verify that the required environment variables are present.
+- Check the browser console for JavaScript errors.
+- Ensure the map tile service is accessible.
+
+### Changes are not appearing
+
+Try rebuilding the frontend assets:
+
+```bash
+npm run build
+```
+
+If you are running the development environment, make sure the Vite development server is running correctly.
+
+### Database connection problems
+
+Verify the database credentials in your `.env` file and ensure that the database server is running.
+
+You can also check whether the required migrations have been executed:
+
+```bash
+php artisan migrate:status
+```
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+SeaClear uses the Laravel framework, which is open-source software licensed under the [MIT License](https://opensource.org/licenses/MIT).
