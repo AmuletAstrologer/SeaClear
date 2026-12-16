@@ -6,8 +6,7 @@
 
 # SeaClear
 > **Important:** SeaClear's virtual machine is scheduled to remain available until the end of January 2027. The website may no longer be accessible after this date.
-> 
-<h2 align="center">   <a href="[http://145.24.237.139/](http://145.24.237.139/)" target="\_blank"> SeaClear Website  </a></h2>
+<h3 align="center"> <a href="[http://145.24.237.139/](http://145.24.237.139/)" target="\_blank"> SeaClear's Website</a></h2>
 
 ## Table of Contents
 
@@ -171,9 +170,8 @@ Users can click a map marker to open its country folder and view the associated 
 
 The following diagram illustrates the database structure used by SeaClear, including its tables and relationships.
 
-\<!-- ERD image to be added once finalized. -->
 
-\<p align="center">   \<img src="" alt="SeaClear Entity Relationship Diagram"> \</p>
+<p align="center"><img src="./public/images/ERD/img.png" alt="SeaClear Entity Relationship Diagram"></p>
 
 ## External Libraries & APIs
 
