@@ -21,6 +21,14 @@
         <x-dashboardnav href="{{ route('dashboard.donations') }}" :active="request()->routeIs('dashboard.donations')">
             Donations
         </x-dashboardnav>
+        <span
+                aria-hidden="true"
+                class="h-px w-3/4 bg-[#01CBE1]"
+        ></span>
+
+        <x-dashboardnav href="{{ route('dashboard.questions') }}" :active="request()->routeIs('dashboard.questions')">
+            Questions
+        </x-dashboardnav>
     @else
         <x-dashboardnav href="{{ route('userdashboard') }}" :active="request()->routeIs('userdashboard')">
             Overview

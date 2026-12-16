@@ -94,7 +94,7 @@
                     <div
                             data-home-hero
                             data-home-impact
-                            class="mt-auto mb-10 flex w-fit max-w-full items-center gap-5 rounded-xl border-2 border-[#01CBE1] bg-[#01CBE1]/10 p-5 transition hover:bg-[#01CBE1]/15 motion-reduce:transition-none"
+                            class="mt-auto mb-10 flex w-fit max-w-full items-center gap-5 rounded-xl border-2 border-[#01CBE1] bg-[#01CBE1]/10 p-5"
                     >
 
                         <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[#01CBE1]/15 text-[#01CBE1]">

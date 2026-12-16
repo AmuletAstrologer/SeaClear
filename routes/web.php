@@ -77,6 +77,8 @@ Route::middleware('auth')->group(function () {
         ->name('dashboard.ownuseredithandler');
 
     Route::middleware('can:manage-users')->group(function () {
+        Route::get('/dashboard/questions', [SupportController::class, 'index'])
+            ->name('dashboard.questions');
         Route::get('/dashboard/users', [DashboardController::class, 'users'])->name('dashboard.users');
         Route::delete('/dashboard/users/{user}', [DashboardController::class, 'destroy'])->name('dashboard.delete');
         Route::post('/dashboard/users/{user}/make-support', [DashboardController::class, 'makeSupport'])
@@ -113,4 +115,4 @@ Route::middleware('auth')->group(function () {
     Route::get('/impact', [UserDashboardController::class, 'impact'])->name('impact');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
