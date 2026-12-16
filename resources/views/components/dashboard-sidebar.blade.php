@@ -37,6 +37,14 @@
             </svg>
             Donations
         </x-dashboardnav>
+        <span
+                aria-hidden="true"
+                class="h-px w-3/4 bg-[#01CBE1]"
+        ></span>
+
+        <x-dashboardnav href="{{ route('dashboard.questions') }}" :active="request()->routeIs('dashboard.questions')">
+            Questions
+        </x-dashboardnav>
     @else
         <x-dashboardnav href="{{ route('userdashboard') }}" :active="request()->routeIs('userdashboard')">
             <svg aria-hidden="true" class="h-5 w-5 shrink-0 text-white" viewBox="0 0 24 24" fill="none"
