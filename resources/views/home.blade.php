@@ -72,22 +72,22 @@
 
                 <div class="max-w-4xl">
 
-                    <h1 data-home-hero class="mb-8">
+                    <h1 data-home-hero class="mb-5">
                         Welcome back, {{ auth()->user()->name }}
                     </h1>
 
                     <p
                             data-home-hero
-                            class="mb-6 max-w-3xl"
+                            class="mb-8 max-w-3xl"
                     >
                         With your donation we have successfully cleaned up the seas even more.
                     </p>
 
                     <p
                             data-home-hero
-                            class="mb-10 max-w-3xl"
+                            class="mb-6 max-w-3xl"
                     >
-                        This is where you were able to make the biggest impact with your donation:
+                        This is where you made the biggest impact with your donation:
                     </p>
 
                     {{-- Personal impact highlight --}}
