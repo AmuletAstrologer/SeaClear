@@ -124,7 +124,24 @@
                         </svg>
                     </div>
                     <p class="text-base font-semibold text-white">Top impact area</p>
-                    <h2 class="hmedium text-5xl font-bold text-[#01CBE1]">Sweden</h2>
+                    @if($latestDonatedRegion->region == 'most_needed')
+                        <h2 class="hmedium text-5xl font-bold text-[#01CBE1]">
+
+                            Asia</h2>
+                    @elseif($latestDonatedRegion->region == 'north_america')
+                        <h2 class="hmedium text-5xl font-bold text-[#01CBE1]">
+
+                            South America</h2>
+                    @elseif($latestDonatedRegion->region == 'south_america')
+                        <h2 class="hmedium text-5xl font-bold text-[#01CBE1]">
+
+                            South America</h2>
+                    @else
+                        <h2 class="capitalize hmedium text-5xl font-bold text-[#01CBE1]">
+
+                            {{$latestDonatedRegion->region}}</h2>
+                    @endif
+
                     <p class="mt-1 text-base text-white">is your biggest impact area</p>
                     <div class="mt-auto flex justify-end pt-5">
                         <div x-data="{ open: false }"
@@ -143,7 +160,8 @@
                                  class="impact-help-popover">
                                 <h3 id="impact-help-title-area" class="hsmall text-[#01CBE1]">Info</h3>
                                 <p class="mt-2 text-sm leading-relaxed text-white">Most of your donations have gone to
-                                    Sweden, where you have made the biggest impact.</p>
+                                    this place, where you have made the biggest impact by allowing us to make a
+                                    difference with your donation.</p>
                                 <button type="button" class="mt-3 text-sm font-semibold text-[#01CBE1] hover:text-white"
                                         @click="open = false">Close
                                 </button>
@@ -162,9 +180,9 @@
                             <circle cx="12" cy="12" r="2.5"/>
                         </svg>
                     </div>
-                    <p class="text-base font-semibold text-white">Reach</p>
-                    <h2 class="mt-2 font-bold text-5xl text-[#01CBE1]">100</h2>
-                    <p class="mt-1 text-base text-white">how many people have seen your impact</p>
+                    <p class="text-base font-semibold text-white">Donations</p>
+                    <h2 class="mt-2 font-bold text-5xl text-[#01CBE1]">{{$totalDonations}}</h2>
+                    <p class="mt-1 text-base text-white">how many donations you have made</p>
                     <div class="mt-auto flex justify-end pt-5">
                         <div x-data="{ open: false }"
                              @click.outside="open = false"
@@ -181,8 +199,8 @@
                                  aria-labelledby="impact-help-title-reach"
                                  class="impact-help-popover">
                                 <h3 id="impact-help-title-reach" class="hsmall text-[#01CBE1]">Info</h3>
-                                <p class="mt-2 text-sm leading-relaxed text-white">This is the amount of people that
-                                    clicked your link after you shared it somewhere.</p>
+                                <p class="mt-2 text-sm leading-relaxed text-white">This is the amount of donations you
+                                    have made since first joining our cause, SeaClear thanks you.</p>
                                 <button type="button" class="mt-3 text-sm font-semibold text-[#01CBE1] hover:text-white"
                                         @click="open = false">Close
                                 </button>
@@ -192,8 +210,9 @@
                 </article>
             </section>
 
-            <div class="flex shrink-0 justify-center pb-6">
-                <form action='https://www.instagram.com/'>
+            <div class="grid shrink-0 grid-cols-3 items-center pb-6">
+                <div aria-hidden="true"></div>
+                <form action='https://www.instagram.com/' class="justify-self-center">
                     <button type="submit" class="impact-share-button">
                         <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="2">
@@ -201,6 +220,16 @@
                                   d="M12 16V4m0 0L7 9m5-5 5 5M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>
                         </svg>
                         <span>Share</span>
+                    </button>
+                </form>
+                <form action='{{ route('home') }}' class="justify-self-end">
+                    <button type="submit" class="impact-home-button">
+                        <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M9.5 19.5v-6h5v6"/>
+                        </svg>
+                        <span>Home</span>
                     </button>
                 </form>
             </div>
