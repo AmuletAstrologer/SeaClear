@@ -43,7 +43,13 @@
         ></span>
 
         <x-dashboardnav href="{{ route('dashboard.questions') }}" :active="request()->routeIs('dashboard.questions')">
-            Questions
+            <svg aria-hidden="true" class="h-5 w-5 shrink-0 text-white" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M9.6 9a2.5 2.5 0 1 1 4.5 1.5c-1.1 1-2.1 1.4-2.1 3M12 17h.01"/>
+            </svg>
+            Inquiries
         </x-dashboardnav>
     @else
         <x-dashboardnav href="{{ route('userdashboard') }}" :active="request()->routeIs('userdashboard')">

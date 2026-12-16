@@ -44,6 +44,15 @@
                     {{ __('Donate') }}
                 </x-laravel.nav-link>
 
+                @auth
+                    @if (Auth::user()->role === 'user')
+                        <x-laravel.nav-link :href="route('inquire')" :active="request()->routeIs('inquire')">
+                            {{ __('Contact') }}
+                        </x-laravel.nav-link>
+                    @endif
+                @endif
+
+
             </div>
 
 
@@ -184,6 +193,14 @@
             <x-laravel.responsive-nav-link :href="route('donate.create')" :active="request()->routeIs('donate.create')">
                 {{ __('Donation') }}
             </x-laravel.responsive-nav-link>
+
+            @auth
+                @if (Auth::user()->role === 'user')
+                    <x-laravel.responsive-nav-link :href="route('inquire')" :active="request()->routeIs('inquire')">
+                        {{ __('Contact') }}
+                    </x-laravel.responsive-nav-link>
+                @endif
+            @endauth
 
         </div>
 
