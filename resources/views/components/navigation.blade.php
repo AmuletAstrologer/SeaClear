@@ -82,14 +82,6 @@
 
                         <x-slot name="content">
 
-                            <x-laravel.dropdown-link :href="route('profile.edit')">
-                                {{ __('Profile') }}
-                            </x-laravel.dropdown-link>
-
-                            <x-laravel.dropdown-link :href="route('receipt')">
-                                {{ __('Receipt') }}
-                            </x-laravel.dropdown-link>
-
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
 
