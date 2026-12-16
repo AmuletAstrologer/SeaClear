@@ -175,9 +175,9 @@
                     <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#01CBE1]/15 text-[#01CBE1] transition group-hover:bg-[#01CBE1]/25">
                         <svg aria-hidden="true" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="1.8">
+                            <circle cx="12" cy="12" r="9"/>
                             <path stroke-linecap="round" stroke-linejoin="round"
-                                  d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/>
-                            <circle cx="12" cy="12" r="2.5"/>
+                                  d="M15.5 8.5c-.7-.8-1.8-1.2-3.2-1.2-1.8 0-3.2.9-3.2 2.3s1.3 2 3.2 2.3 3.2.9 3.2 2.3-1.4 2.3-3.2 2.3c-1.4 0-2.6-.5-3.4-1.4M12.3 5.5v13"/>
                         </svg>
                     </div>
                     <p class="text-base font-semibold text-white">Donations</p>
