@@ -194,9 +194,38 @@
                 const action = donateButton.textContent.trim();
                 const formatNumber = new Intl.NumberFormat('en-US', {maximumFractionDigits: 2});
 
+                const MAX_AMOUNT = 100000;
+
+                function clampAmount() {
+                    // Keep the entered amount within the allowed range.
+                    const rawValue = amountInput.value;
+
+                    if (rawValue === '') return 0;
+
+                    const parsed = Number(rawValue);
+
+                    if (!Number.isFinite(parsed)) {
+                        amountInput.value = '';
+                        return 0;
+                    }
+
+                    if (parsed > MAX_AMOUNT) {
+                        amountInput.value = String(MAX_AMOUNT);
+                        return MAX_AMOUNT;
+                    }
+
+                    if (parsed < 0) {
+                        amountInput.value = '1';
+                        return 1;
+                    }
+
+                    return parsed;
+                }
+
                 function update() {
-                    const amount = Math.max(0, Number(amountInput.value) || 0);
-                    const monthly = form.querySelector('input[name="frequency"]:checked').value === 'monthly';
+                    const amount = clampAmount();
+                    const monthlyInput = form.querySelector('input[name="frequency"]:checked');
+                    const monthly = monthlyInput ? monthlyInput.value === 'monthly' : false;
                     const symbol = currencyInput.value === 'USD' ? '$' : '€';
 
                     amountButtons.forEach(button => {
@@ -224,6 +253,26 @@
                 });
 
                 amountInput.addEventListener('input', update);
+                amountInput.addEventListener('change', update);
+                amountInput.addEventListener('blur', update);
+
+                // Final client-side guard; Laravel must still validate on the server.
+                form.addEventListener('submit', event => {
+                    const amount = Number(amountInput.value);
+
+                    if (!Number.isFinite(amount) || amount < 1 || amount > MAX_AMOUNT) {
+                        event.preventDefault();
+                        amountInput.setCustomValidity('Enter an amount between 1 and 100000.');
+                        amountInput.reportValidity();
+                        amountInput.focus();
+                        return;
+                    }
+
+                    amountInput.setCustomValidity('');
+                });
+
+                amountInput.addEventListener('input', () => amountInput.setCustomValidity(''));
+
                 form.querySelectorAll('input[name="frequency"]')
                     .forEach(input => input.addEventListener('change', update));
 

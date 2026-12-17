@@ -52,7 +52,7 @@ class DonateController extends Controller
         $rules = [
             'project_id' => ['nullable', 'integer', 'exists:projects,id'],
             'frequency' => ['required', 'in:one_time,monthly'],
-            'amount' => Donation::AMOUNT_RULES,
+            'amount' => ['required', 'numeric', 'min:1', 'max:100000'],
             'currency' => ['required', 'in:EUR,USD'],
             'region' => ['required', Rule::in(array_keys(Donation::REGIONS))],
             'payment_method' => ['required', Rule::in(array_keys(Donation::PAYMENT_METHODS))],
