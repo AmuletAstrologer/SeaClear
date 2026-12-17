@@ -23,6 +23,7 @@
     },
     "dependencies": {
         "@fontsource-variable/figtree": "^5.3.1",
+        "flag-icons": "^7.9.0",
         "leaflet": "^1.9.4"
     }
 }
