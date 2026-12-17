@@ -35,6 +35,7 @@ Alpine.data('projectMap', (projects) => ({
         title: '',
         location: '',
         country: '',
+        country_code: '',
         year: new Date().getFullYear(),
         status: 'Completed',
         description: '',
@@ -47,6 +48,7 @@ Alpine.data('projectMap', (projects) => ({
         title: '',
         location: '',
         country: '',
+        country_code: '',
         year: '',
         status: 'Completed',
         description: '',
@@ -230,9 +232,8 @@ Alpine.data('projectMap', (projects) => ({
 
             const address = result.address || {};
 
-            if (address.country) {
-                this.newProject.country = address.country;
-            }
+            this.newProject.country = address.country || '';
+            this.newProject.country_code = address.country_code || '';
 
             const latitude = Number(result.lat);
             const longitude = Number(result.lon);
@@ -303,9 +304,8 @@ Alpine.data('projectMap', (projects) => ({
                 result.display_name ||
                 '';
 
-            if (address.country) {
-                this.newProject.country = address.country;
-            }
+            this.newProject.country = address.country || '';
+            this.newProject.country_code = address.country_code || '';
 
             this.updateLocationMarker(latitude, longitude);
 
@@ -414,8 +414,9 @@ Alpine.data('projectMap', (projects) => ({
 
             if (!groups[key]) {
                 groups[key] = {
-                    key: key,
-                    country: country,
+                    key,
+                    country,
+                    country_code: project.country_code || '',
                     projects: []
                 };
             }
@@ -599,9 +600,8 @@ Alpine.data('projectMap', (projects) => ({
 
             const address = result.address || {};
 
-            if (address.country) {
-                this.editProjectData.country = address.country;
-            }
+            this.editProjectData.country = address.country || '';
+            this.editProjectData.country_code = address.country_code || '';
 
             // UPDATE EDIT FORM COORDINATES
             this.editProjectData.latitude = Number(result.lat).toFixed(6);
@@ -658,6 +658,7 @@ Alpine.data('projectMap', (projects) => ({
                     title: this.editProjectData.title,
                     location: this.editProjectData.location,
                     country: this.editProjectData.country,
+                    country_code: this.editProjectData.country_code,
                     year: this.editProjectData.year,
                     status: this.editProjectData.status,
                     description: this.editProjectData.description,
@@ -681,6 +682,7 @@ Alpine.data('projectMap', (projects) => ({
                 title: this.editProjectData.title,
                 location: this.editProjectData.location,
                 country: this.editProjectData.country,
+                country_code: this.editProjectData.country_code,
                 year: String(this.editProjectData.year),
                 status: this.editProjectData.status,
                 description: this.editProjectData.description,
@@ -777,6 +779,7 @@ Alpine.data('projectMap', (projects) => ({
                     title: this.newProject.title,
                     location: this.newProject.location,
                     country: this.newProject.country,
+                    country_code: this.newProject.country_code,
                     year: this.newProject.year,
                     status: this.newProject.status,
                     description: this.newProject.description,

@@ -249,24 +249,49 @@
                     x-for="group in filteredProjectGroups()"
                     :key="group.key"
             >
+                <div class="project-folder relative isolate">
 
-                <article
-                        @click="openFolder(group)"
-                        class="group relative cursor-pointer rounded-xl border border-cyan-400 bg-gray-800 p-6 text-left shadow-lg shadow-cyan-950/30 transition duration-200 hover:border-cyan-300 hover:bg-slate-900/70 hover:shadow-xl motion-safe:hover:-translate-y-0.5 motion-safe:focus-within:-translate-y-0.5 motion-reduce:transition-none"
-                >
-
-                    {{-- FOLDER EFFECT --}}
+                    {{-- FOLDER TAB --}}
                     <div
-                            class="absolute -top-2 left-5 h-2 w-16 rounded-t-md border border-cyan-700 bg-gray-800"
-                    ></div>
+                            class="folder-tab absolute -top-2 left-5 z-0 h-6 w-20 overflow-hidden rounded-t-md border border-cyan-700 bg-gray-800"
+                    >
+                        <template x-if="group.country_code">
+                            <img
+                                    :src="'https://flagcdn.com/w80/' + group.country_code.toLowerCase() + '.png'"
+                                    :alt="group.country + ' flag'"
+                                    class="h-full w-full object-fill"
+                            >
+                        </template>
+                    </div>
+
+                    {{-- PROJECT CARD --}}
+                    <article
+                            @click="openFolder(group)"
+                            class="group relative z-10 cursor-pointer rounded-xl border border-cyan-400 bg-gray-800 p-6 text-left shadow-lg shadow-cyan-950/30 transition duration-200 hover:border-cyan-300 hover:bg-slate-900/70 hover:shadow-xl motion-safe:hover:-translate-y-0.5 motion-safe:focus-within:-translate-y-0.5 motion-reduce:transition-none"
+                    >
+
 
                     {{-- LOCATION AND YEAR --}}
                     <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
 
-                <span
-                        class="text-sm font-medium text-cyan-400"
-                        x-text="group.country"
-                ></span>
+                            <template x-if="group.country_code">
+                                <img
+                                        :src="'https://flagcdn.com/w80/' + group.country_code.toLowerCase() + '.png'"
+                                        :alt="group.country + ' flag'"
+                                        class="h-4 w-6 rounded-sm object-fill shadow-sm"
+                                >
+                            </template>
+
+                            <span
+                                    class="text-sm font-medium text-cyan-400"
+                                    x-text="group.country"
+                            ></span>
+
+                        </div>
+
+
+
 
                         <span
                                 class="rounded-md bg-slate-800 px-2 py-1 text-xs text-white"
@@ -327,8 +352,8 @@
 
                     </div>
 
-                </article>
-
+                    </article>
+                </div>
             </template>
 
         </section>
