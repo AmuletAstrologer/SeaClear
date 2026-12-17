@@ -115,14 +115,6 @@
 
                 <article
                         class="impact-stat-card group relative flex h-full min-h-80 flex-col overflow-visible rounded-xl p-7">
-                    <a href="{{ route('project') }}"
-                       aria-label="View projects"
-                       class="absolute bottom-7 left-7 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-[#01CBE1] transition hover:border-[#01CBE1] hover:bg-[#01CBE1]/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01CBE1]">
-                        <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/>
-                        </svg>
-                    </a>
                     <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#01CBE1]/15 text-[#01CBE1] transition group-hover:bg-[#01CBE1]/25">
                         <svg aria-hidden="true" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="1.8">
@@ -132,10 +124,19 @@
                         </svg>
                     </div>
                     <p class="text-base font-semibold text-white">Top impact area</p>
-                    @if($latestDonatedRegion->region == 'where_needed')
+
+                    @if($latestDonatedRegion == null)
+                        <h2 class="hmedium text-5xl font-bold text-[#01CBE1]">
+
+                            None</h2>
+                        <p class="mt-1 text-base text-white">You have not made any donations yet.</p>
+
+                    @elseif($latestDonatedRegion->region == 'where_needed')
                         <h2 class="hmedium text-5xl font-bold text-[#01CBE1]">
 
                             Asia</h2>
+                        <p class="mt-1 text-base text-white">Is your biggest impact area</p>
+
                     @elseif($latestDonatedRegion->region == 'north_america')
                         <h2 class="hmedium text-5xl font-bold text-[#01CBE1]">
 
@@ -144,14 +145,25 @@
                         <h2 class="hmedium text-5xl font-bold text-[#01CBE1]">
 
                             South America</h2>
+                        <p class="mt-1 text-base text-white">Is your biggest impact area</p>
+
                     @else
                         <h2 class="capitalize hmedium text-5xl font-bold text-[#01CBE1]">
 
                             {{$latestDonatedRegion->region}}</h2>
+                        <p class="mt-1 text-base text-white">Is your biggest impact area</p>
+
                     @endif
 
-                    <p class="mt-1 text-base text-white">Is your biggest impact area</p>
-                    <div class="mt-auto flex justify-end pt-5">
+                    <div class="mt-auto flex items-center justify-between pt-5">
+                        <a href="{{ $latestDonatedRegion == null ? route('donate.create') : route('project') }}"
+                           aria-label="{{ $latestDonatedRegion == null ? 'Make a donation' : 'View projects' }}"
+                           class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#01CBE1] bg-[#01CBE1] text-[#012B3C] transition hover:border-white hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01CBE1]">
+                            <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/>
+                            </svg>
+                        </a>
                         <div x-data="{ open: false }"
                              @click.outside="open = false"
                              @keydown.escape.window="open = false"
