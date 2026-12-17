@@ -423,6 +423,10 @@ Alpine.data('projectMap', (projects, isAdmin) => ({
                 };
             }
 
+            if (!groups[key].country_code && project.country_code) {
+                groups[key].country_code = project.country_code;
+            }
+
             groups[key].projects.push(project);
 
         });
