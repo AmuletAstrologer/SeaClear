@@ -7,8 +7,9 @@ import '@fontsource-variable/figtree';
 const cartoKey = import.meta.env.VITE_CARTO_API_KEY;
 
 // PROJECT MAP COMPONENT
-Alpine.data('projectMap', (projects) => ({
+Alpine.data('projectMap', (projects, isAdmin) => ({
 
+    isAdmin: isAdmin,
     // MAP
     map: null,
     markers: [],
@@ -191,9 +192,10 @@ Alpine.data('projectMap', (projects) => ({
             this.addProjectMarker(group);
         });
 
-        // ADD LOCATION PICKER CONTROL
-        this.addLocationPickerControl();
-
+        // ADD LOCATION PICKER CONTROL FOR ADMINS ONLY
+        if (this.isAdmin) {
+            this.addLocationPickerControl();
+        }
     },
 
 

@@ -45,7 +45,9 @@
 
 
     <div
-            x-data="projectMap(@js($projects))"
+            x-data="projectMap(
+            @js($projects),
+            @js(auth()->check() && auth()->user()->role == 'admin'))"
             @keydown.escape.window="
             modalOpen = false;
             addProjectModalOpen = false;
